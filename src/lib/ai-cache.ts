@@ -1,5 +1,5 @@
 import crypto from 'crypto';
-import { createSupabaseServerClient } from './supabase/server';
+import { createServerSupabaseClient } from './supabase/admin';
 
 export interface CacheOptions {
   requestType: 'course_generation' | 'study_kit_generation' | 'challenge_generation';
@@ -21,7 +21,7 @@ function generateHash(data: Record<string, any>): string {
 
 export async function checkCache(options: CacheOptions): Promise<CachedResponse | null> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createServerSupabaseClient();
     const requestHash = generateHash(options.requestData);
 
     const { data: exactMatch } = await supabase
@@ -89,7 +89,7 @@ export async function saveToCache(
   responseData: any
 ): Promise<void> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createServerSupabaseClient();
     const requestHash = generateHash(options.requestData);
 
     await supabase.from('ai_response_cache').upsert(
@@ -115,7 +115,7 @@ export async function saveToCache(
 
 export async function clearOldCache(daysOld: number = 30): Promise<number> {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createServerSupabaseClient();
     const cutoffDate = new Date();
     cutoffDate.setDate(cutoffDate.getDate() - daysOld);
 

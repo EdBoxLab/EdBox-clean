@@ -81,13 +81,13 @@ export function TextSelectionTooltip({ onAskGenie }: TextSelectionTooltipProps) 
             >
                 <button
                     onMouseDown={handleMouseDown}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-full text-xs font-bold shadow-lg shadow-indigo-500/30 transition-all hover:scale-105 active:scale-95"
+                    className="flex items-center gap-2 px-3 py-1.5 bg-primary hover:bg-primary text-white rounded-full text-xs font-bold shadow-lg transition-all hover:scale-105 active:scale-95"
                 >
                     <Sparkles className="w-3 h-3" />
                     Ask Genie
                 </button>
                 {/* Little triangle arrow at bottom */}
-                <div className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 bg-indigo-600 rotate-45 -z-10"></div>
+                <div className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 bg-primary rotate-45 -z-10"></div>
             </motion.div>
         </AnimatePresence>
     );

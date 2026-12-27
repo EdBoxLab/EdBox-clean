@@ -28,7 +28,7 @@ export default function FloatingShareButton({
         userId={userId}
         variant="icon"
         size="sm"
-        className="bg-gray-900/90 hover:bg-gray-800 text-white border border-gray-600 shadow-lg backdrop-blur-sm transition-all duration-200 hover:scale-105 opacity-0 group-hover:opacity-100"
+        className="bg-card hover:bg-muted text-foreground border border-border shadow-lg transition-all duration-200 hover:scale-105 opacity-0 group-hover:opacity-100"
       />
     </div>
   );

@@ -6,9 +6,9 @@ import { getUserTier } from '@/lib/usage';
 export async function POST(request: NextRequest) {
   try {
     const supabase = await createSupabaseServerClient();
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { user } } = await supabase.auth.getUser();
     
-    if (!session) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
@@ -19,7 +19,6 @@ export async function POST(request: NextRequest) {
 
     const { currentContent, instructions, isMore } = await request.json();
 
-    console.log('📝 NOTES GENERATION REQUEST:', { instructions, isMore, contentLength: currentContent?.length });
 
     const prompt = isMore 
       ? `Based on the following content, generate MORE detailed notes. 
@@ -43,7 +42,6 @@ export async function POST(request: NextRequest) {
         maxTokens: 2000,
       });
 
-    console.log('🤖 AI RETURNED FOR NOTES:', result.text);
 
     return NextResponse.json({ content: result.text });
   } catch (error) {

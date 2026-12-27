@@ -36,7 +36,8 @@ GRANT SELECT, INSERT ON share_events TO anon;
 GRANT SELECT, INSERT ON share_events TO authenticated;
 
 -- Create a view for share statistics
-CREATE OR REPLACE VIEW share_statistics AS
+DROP VIEW IF EXISTS share_statistics;
+CREATE VIEW share_statistics AS
 SELECT 
     content_type,
     content_id,

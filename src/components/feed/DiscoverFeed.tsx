@@ -78,12 +78,12 @@ export const DiscoverFeed: React.FC = () => {
     return (
         <div className="mb-8 w-full">
             {loading ? (
-                <div className="w-full h-64 bg-zinc-900/50 rounded-2xl animate-pulse backdrop-blur-sm border border-white/5" />
+                <div className="w-full h-64 bg-card rounded-2xl animate-pulse border border-border" />
             ) : (
                 <>
                     <motion.div
                         onClick={() => setOverlayOpen(true)}
-                        className="group relative w-full h-64 md:h-80 rounded-3xl overflow-hidden cursor-pointer border border-white/10 shadow-2xl"
+                        className="group relative w-full h-64 md:h-80 rounded-3xl overflow-hidden cursor-pointer border border-border shadow-2xl"
                         whileHover={{ scale: 1.005 }}
                         transition={{ duration: 0.4, ease: "easeOut" }}
                     >
@@ -103,19 +103,19 @@ export const DiscoverFeed: React.FC = () => {
                         <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500" />
 
                         {/* Glass Content Area */}
-                        <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 bg-black/40 backdrop-blur-xl border-t border-white/10">
+                        <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 bg-muted border-t border-border">
                             <motion.div
                                 initial={{ opacity: 0, y: 10 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
                             >
-                                <span className="inline-block px-3 py-1 mb-3 text-[10px] font-bold tracking-widest text-white uppercase border border-white/30 rounded-full backdrop-blur-md shadow-lg bg-white/10">
+                                <span className="inline-block px-3 py-1 mb-3 text-xs font-bold text-foreground border border-border rounded-full shadow-lg bg-muted">
                                     For You
                                 </span>
-                                <h2 className="text-2xl md:text-3xl font-medium text-white leading-tight tracking-tight mb-2">
+                                <h2 className="text-2xl md:text-3xl font-medium text-foreground leading-tight tracking-tight mb-2">
                                     {heroItem?.title}
                                 </h2>
-                                <p className="text-sm text-white/70 line-clamp-1 font-light">
+                                <p className="text-sm text-foreground line-clamp-1 font-light">
                                     Tap to explore this story and more
                                 </p>
                             </motion.div>

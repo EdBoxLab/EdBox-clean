@@ -184,7 +184,7 @@ export const FeedOverlay: React.FC<FeedOverlayProps> = ({
             {/* Close Button */}
             <button
                 onClick={onClose}
-                className="absolute top-6 right-6 z-50 p-2 bg-black/50 hover:bg-zinc-800 rounded-full text-white/70 hover:text-white transition-all backdrop-blur-md border border-white/10 cursor-pointer pointer-events-auto"
+                className="absolute top-6 right-6 z-50 p-2 bg-muted hover:bg-muted rounded-full text-foreground hover:text-foreground transition-all border border-border cursor-pointer pointer-events-auto"
             >
                 <X size={24} />
             </button>
@@ -214,7 +214,7 @@ export const FeedOverlay: React.FC<FeedOverlayProps> = ({
 
                 {loading && (
                     <div className="h-screen w-full snap-start flex items-center justify-center">
-                        <Loader2 className="w-8 h-8 animate-spin text-purple-500" />
+                        <Loader2 className="w-8 h-8 animate-spin text-genie0" />
                     </div>
                 )}
             </div>

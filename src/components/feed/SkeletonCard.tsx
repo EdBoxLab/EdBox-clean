@@ -4,7 +4,7 @@ import { SkeletonLoader } from './SkeletonLoader';
 
 export const SkeletonCard: React.FC = () => {
     return (
-        <div className="bg-zinc-900/50 border border-zinc-800 rounded-xl p-6 min-h-[400px] flex flex-col justify-between">
+        <div className="bg-card border border-border rounded-xl p-6 min-h-[400px] flex flex-col justify-between">
             {/* Main Content Area */}
             <div className="flex-grow flex flex-col justify-center items-center">
                 <SkeletonLoader className="h-8 w-3/4 mb-8 rounded-md" />

@@ -27,7 +27,7 @@ export function GenieIcon({ className = "w-6 h-6" }: { className?: string }) {
         <motion.rect
           x="10" y="10" width="4" height="4" rx="1"
           fill="currentColor"
-          className="text-indigo-500"
+          className="text-primary0"
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.5, 1, 0.5],
@@ -36,9 +36,9 @@ export function GenieIcon({ className = "w-6 h-6" }: { className?: string }) {
           transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
         />
         {/* Connection Nodes */}
-        <circle cx="12" cy="2" r="1" fill="currentColor" className="text-zinc-500" />
-        <circle cx="21" cy="17" r="1" fill="currentColor" className="text-zinc-500" />
-        <circle cx="3" cy="17" r="1" fill="currentColor" className="text-zinc-500" />
+        <circle cx="12" cy="2" r="1" fill="currentColor" className="text-muted-foreground" />
+        <circle cx="21" cy="17" r="1" fill="currentColor" className="text-muted-foreground" />
+        <circle cx="3" cy="17" r="1" fill="currentColor" className="text-muted-foreground" />
       </svg>
     </div>
   );

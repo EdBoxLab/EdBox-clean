@@ -35,23 +35,23 @@ export function NoteNavigation({ content }: NoteNavigationProps) {
 
                 // Determine icon based on "Straight A" protocol keywords
                 let icon = ChevronRight;
-                let iconColor = 'text-zinc-500';
+                let iconColor = 'text-muted-foreground';
 
                 if (text.includes('Missing Lecture') || text.includes('Intuition')) {
                     icon = Lightbulb; // Intuition
-                    iconColor = 'text-yellow-400';
+                    iconColor = 'text-yellow-700';
                 } else if (text.includes('Exam Predictor') || text.includes('Intel')) {
                     icon = Target; // Predictor/Target
-                    iconColor = 'text-red-400';
+                    iconColor = 'text-red-700';
                 } else if (text.includes('Algorithm') || text.includes('Protocol')) {
                     icon = Settings; // Algorithm
-                    iconColor = 'text-blue-400';
+                    iconColor = 'text-primary';
                 } else if (text.includes('Exam') || text.includes('Cheat')) {
                     icon = Zap; // Cheat/Exam
-                    iconColor = 'text-purple-400';
+                    iconColor = 'text-genie';
                 } else if (text.includes('Scenarios') || text.includes('Stakes')) {
                     icon = AlertTriangle; // Scenarios
-                    iconColor = 'text-orange-400';
+                    iconColor = 'text-orange-700';
                 }
 
                 // Inject ID into the DOM elements (handled by ReactMarkdown usually, 
@@ -127,7 +127,7 @@ export function NoteNavigation({ content }: NoteNavigationProps) {
                                     initial={{ opacity: 0, x: 10 }}
                                     animate={{ opacity: 1, x: 0 }}
                                     exit={{ opacity: 0, x: 10 }}
-                                    className={`absolute right-10 whitespace-nowrap text-xs font-bold py-1 px-2 rounded-md bg-zinc-900/90 backdrop-blur border border-zinc-800 shadow-xl ${isActive ? 'text-white' : 'text-zinc-500'}`}
+                                    className={`absolute right-10 whitespace-nowrap text-xs font-bold py-1 px-2 rounded-md bg-card border border-border shadow-xl ${isActive ? 'text-foreground' : 'text-muted-foreground'}`}
                                 >
                                     {item.text.replace(/\(.*\)/, '')} {/* Clean text */}
                                 </motion.span>
@@ -141,7 +141,7 @@ export function NoteNavigation({ content }: NoteNavigationProps) {
                                 ? `bg-zinc-800 border-indigo-500/50 scale-110 shadow-[0_0_15px_rgba(99,102,241,0.3)]`
                                 : `bg-zinc-900/50 border-zinc-800 hover:border-zinc-600 grayscale hover:grayscale-0`}
                         `}>
-                            <Icon className={`w-4 h-4 ${isActive ? item.iconColor : 'text-zinc-500 group-hover:text-zinc-300'}`} />
+                            <Icon className={`w-4 h-4 ${isActive ? item.iconColor : 'text-muted-foreground group-hover:text-foreground'}`} />
                         </div>
                     </button>
                 );

@@ -37,6 +37,16 @@ export async function POST(
       return NextResponse.json({ error: 'Admin privileges required' }, { status: 403 });
     }
 
+    const { data: circle } = await supabase
+      .from('study_circles')
+      .select('creator_id')
+      .eq('id', numericCircleId)
+      .single();
+
+    if (action !== 'promote' && circle?.creator_id === target_user_id) {
+      return NextResponse.json({ error: 'The circle creator cannot be demoted or removed' }, { status: 400 });
+    }
+
     // Perform action
     if (action === 'promote') {
       const { error: updateError } = await supabase

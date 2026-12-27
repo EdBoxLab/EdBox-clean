@@ -3,6 +3,7 @@
 // API endpoints for managing skill configurations
 // ============================================
 
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { skillConfigurationManager } from '@/lib/services/skill-configuration-manager';
 import { skillProgressionDb } from '@/lib/services/skill-progression-db';
@@ -11,6 +12,9 @@ import type { SkillGraph } from '@/lib/services/skill-progression-manager';
 // GET - Retrieve skill configurations
 export async function GET(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const skillIds = searchParams.get('skillIds')?.split(',').filter(Boolean);
 
@@ -34,6 +38,9 @@ export async function GET(request: NextRequest) {
 // POST - Create or update skill configuration
 export async function POST(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
     const { configuration, skillGraph } = body;
 
@@ -79,6 +86,9 @@ export async function POST(request: NextRequest) {
 // PUT - Bulk update configurations
 export async function PUT(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
     const { configurations, skillGraph } = body;
 

@@ -56,7 +56,7 @@ export const InsightCard: React.FC<InsightCardProps> = ({ item, isActive }) => {
             {/* Stunning Background Effects */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(99,102,241,0.15),transparent_80%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(168,85,247,0.1),transparent_70%)]" />
-            <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
+            <div className="absolute top-0 inset-x-0 h-px bg-primary-soft " />
 
             {/* Insight Icon Header */}
             <motion.div
@@ -65,14 +65,14 @@ export const InsightCard: React.FC<InsightCardProps> = ({ item, isActive }) => {
                 className="flex items-center gap-4 mb-8 z-10"
             >
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-indigo-600 to-purple-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                    <div className="relative p-3.5 bg-slate-900 rounded-2xl border border-white/10 shadow-xl">
-                        <MessageSquare className="w-6 h-6 text-indigo-400" />
+                    <div className="absolute -inset-1 bg-primary rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div className="relative p-3.5 bg-card rounded-2xl border border-border shadow-xl">
+                        <MessageSquare className="w-6 h-6 text-primary" />
                     </div>
                 </div>
                 <div className="text-left">
-                    <span className="text-[10px] font-black text-indigo-400 uppercase tracking-[0.2em] block mb-0.5">Deep Dive</span>
-                    <h3 className="text-xl font-bold text-white tracking-tight">Genie's Insight</h3>
+                    <span className="text-xs font-bold text-primary block mb-0.5">Deep Dive</span>
+                    <h3 className="text-xl font-bold text-foreground tracking-tight">Genie's Insight</h3>
                 </div>
             </motion.div>
 
@@ -88,9 +88,9 @@ export const InsightCard: React.FC<InsightCardProps> = ({ item, isActive }) => {
                             className="flex justify-start"
                         >
                             <div className="relative group max-w-[95%]">
-                                <div className="absolute -inset-0.5 bg-gradient-to-r from-indigo-500/10 to-purple-500/10 rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
-                                <div className="relative bg-white/5 backdrop-blur-xl border border-white/10 p-4 rounded-2xl rounded-tl-none shadow-xl">
-                                    <p className="text-sm sm:text-base text-white/90 leading-relaxed font-medium tracking-tight text-left">
+                                <div className="absolute -inset-0.5 bg-primary-soft rounded-2xl blur opacity-0 group-hover:opacity-100 transition duration-500"></div>
+                                <div className="relative bg-muted border border-border p-4 rounded-2xl rounded-tl-none shadow-xl">
+                                    <p className="text-sm sm:text-base text-foreground leading-relaxed font-medium tracking-tight text-left">
                                         {msg.text}
                                     </p>
                                 </div>
@@ -102,7 +102,7 @@ export const InsightCard: React.FC<InsightCardProps> = ({ item, isActive }) => {
                             initial={{ opacity: 0, scale: 0.8 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.8 }}
-                            className="flex justify-start items-center gap-1.5 bg-white/5 backdrop-blur-md border border-white/10 p-3 rounded-2xl rounded-tl-none w-16"
+                            className="flex justify-start items-center gap-1.5 bg-muted border border-border p-3 rounded-2xl rounded-tl-none w-16"
                         >
                             <span className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce [animation-delay:-0.3s]" />
                             <span className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-bounce [animation-delay:-0.15s]" />
@@ -119,17 +119,17 @@ export const InsightCard: React.FC<InsightCardProps> = ({ item, isActive }) => {
                 transition={{ delay: 0.8 }}
                 className="mt-6 flex items-center gap-3 z-10 opacity-30"
             >
-                <Sparkles className="w-4 h-4 text-indigo-400" />
-                <span className="text-[10px] font-black uppercase tracking-[0.4em] text-white">Analysis Active</span>
-                <Sparkles className="w-4 h-4 text-indigo-400" />
+                <Sparkles className="w-4 h-4 text-primary" />
+                <span className="text-xs font-bold text-foreground">Analysis Active</span>
+                <Sparkles className="w-4 h-4 text-primary" />
             </motion.div>
 
             {/* Background Decorations */}
             <div className="absolute bottom-[-10%] left-[-10%] opacity-[0.03] pointer-events-none">
-                <Brain className="w-64 h-64 text-indigo-500" />
+                <Brain className="w-64 h-64 text-primary0" />
             </div>
             <div className="absolute top-[-5%] right-[-5%] opacity-[0.02] pointer-events-none">
-                <Zap className="w-48 h-48 text-purple-500" />
+                <Zap className="w-48 h-48 text-genie0" />
             </div>
 
             {/* Particle field */}
@@ -137,7 +137,7 @@ export const InsightCard: React.FC<InsightCardProps> = ({ item, isActive }) => {
                 {[...Array(8)].map((_, i) => (
                     <motion.div
                         key={i}
-                        className="absolute w-[1px] h-[1px] bg-indigo-400/20 rounded-full"
+                        className="absolute w-[1px] h-[1px] bg-primary/20 rounded-full"
                         style={{
                             left: `${Math.random() * 100}%`,
                             top: `${Math.random() * 100}%`,

@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -58,6 +59,10 @@ export async function GET(request: NextRequest) {
     const unreadOnly = searchParams.get('unreadOnly') === 'true';
 
     if (conversationWith) {
+      if (!z.string().uuid().safeParse(conversationWith).success) {
+        return NextResponse.json({ error: 'Invalid user ID' }, { status: 400 });
+      }
+
       const { data: messages, error } = await supabase
         .from('direct_messages')
         .select('*')

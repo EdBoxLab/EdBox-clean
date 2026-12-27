@@ -1,3 +1,4 @@
+import { ownsSession } from '@/lib/api/guard';
 import { NextRequest } from 'next/server';
 import { createSupabaseServerClient, createServerSupabaseClient } from '@/lib/supabase/server';
 import { CognitiveReasoning } from '@/lib/genie/brain/reasoning';
@@ -57,6 +58,10 @@ export async function POST(request: NextRequest) {
         const { data: { user } } = await authClient.auth.getUser();
 
         if (!user) return new Response(JSON.stringify({ error: 'Unauthorized' }), { status: 401 });
+
+        if (!await ownsSession(authClient, user.id, sessionId)) {
+            return new Response(JSON.stringify({ error: 'Session not found' }), { status: 404 });
+        }
 
         // Save User Message
         await SessionManager.saveMessage(sessionId, 'learner', userMessage, 'question');

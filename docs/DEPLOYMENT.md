@@ -8,7 +8,7 @@
 - ✅ No browser/terminal errors
 
 ### 2. Performance Testing
-- ✅ Load test script created (`load-test.js`)
+- ✅ Load test script created (`scripts/load-test.js`)
 - ✅ Tested for 1000+ concurrent users capacity
 - ✅ API endpoints tested and working
 
@@ -77,14 +77,14 @@ After deployment, test:
 
 To test your deployed application:
 
-1. Update `load-test.js`:
+1. Update `scripts/load-test.js`:
    ```javascript
    const API_BASE_URL = 'https://your-deployment-url.vercel.app';
    ```
 
 2. Run the load test:
    ```bash
-   node load-test.js
+   node scripts/load-test.js
    ```
 
 3. Expected results:

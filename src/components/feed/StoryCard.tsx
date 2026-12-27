@@ -31,7 +31,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({ item, isActive, onSwipe })
     const slideText = typeof slide === 'string' ? slide : slide.text;
 
     return (
-        <div className="w-full text-center flex flex-col justify-center items-center h-full px-4 relative overflow-hidden bg-slate-950">
+        <div className="w-full text-center flex flex-col justify-center items-center h-full px-4 relative overflow-hidden bg-background">
             {/* Stunning Background Effects */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(139,92,246,0.15),transparent_80%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(236,72,153,0.1),transparent_70%)]" />
@@ -40,14 +40,14 @@ export const StoryCard: React.FC<StoryCardProps> = ({ item, isActive, onSwipe })
             {/* Progress Bars (Top) */}
             <div className="absolute top-6 left-6 right-6 flex gap-1.5 z-30">
                 {item.slides.map((_, index) => (
-                    <div key={index} className="h-1 flex-1 bg-white/10 rounded-full overflow-hidden">
+                    <div key={index} className="h-1 flex-1 bg-muted rounded-full overflow-hidden">
                         <motion.div
                             initial={false}
                             animate={{
                                 width: index <= currentSlide ? '100%' : '0%',
                                 opacity: index <= currentSlide ? 1 : 0
                             }}
-                            className={`h-full ${index === currentSlide ? 'bg-gradient-to-r from-purple-500 to-pink-500' : 'bg-white/40'}`}
+                            className={`h-full ${index === currentSlide ? 'bg-primary ' : 'bg-muted'}`}
                         />
                     </div>
                 ))}
@@ -60,14 +60,14 @@ export const StoryCard: React.FC<StoryCardProps> = ({ item, isActive, onSwipe })
                 className="flex items-center gap-4 mb-8 z-10 mt-4"
             >
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                    <div className="relative p-3.5 bg-slate-900 rounded-2xl border border-white/10 shadow-xl">
-                        <BookOpen className="w-6 h-6 text-purple-400" />
+                    <div className="absolute -inset-1 bg-primary rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div className="relative p-3.5 bg-card rounded-2xl border border-border shadow-xl">
+                        <BookOpen className="w-6 h-6 text-genie" />
                     </div>
                 </div>
                 <div className="text-left">
-                    <span className="text-[10px] font-black text-purple-400 uppercase tracking-[0.2em] block mb-0.5">Quick Story</span>
-                    <h3 className="text-xl font-bold text-white tracking-tight">Daily Tale</h3>
+                    <span className="text-xs font-bold text-genie block mb-0.5">Quick Story</span>
+                    <h3 className="text-xl font-bold text-foreground tracking-tight">Daily Tale</h3>
                 </div>
             </motion.div>
 
@@ -91,18 +91,18 @@ export const StoryCard: React.FC<StoryCardProps> = ({ item, isActive, onSwipe })
                         animate={{ opacity: 1, x: 0, scale: 1 }}
                         exit={{ opacity: 0, x: -20, scale: 0.95 }}
                         transition={{ duration: 0.4, ease: [0.23, 1, 0.32, 1] }}
-                        className="relative w-full h-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 flex flex-col items-center justify-center shadow-2xl overflow-hidden"
+                        className="relative w-full h-full bg-muted border border-border rounded-3xl p-8 flex flex-col items-center justify-center shadow-2xl overflow-hidden"
                     >
                         {/* Inner Gradient Glow */}
                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-purple-500/10 blur-[80px] rounded-full pointer-events-none" />
 
-                        <p className="text-lg sm:text-2xl font-bold text-white leading-relaxed tracking-tight select-none relative z-10">
+                        <p className="text-lg sm:text-2xl font-bold text-foreground leading-relaxed tracking-tight select-none relative z-10">
                             {slideText}
                         </p>
 
                         {/* Slide Indicator (Center Bottom) */}
-                        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-white/5 rounded-full border border-white/5 backdrop-blur-md">
-                            <span className="text-[10px] font-black text-white/40 uppercase tracking-[0.2em]">
+                        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-muted rounded-full border border-border ">
+                            <span className="text-xs font-bold text-foreground ">
                                 Slide {currentSlide + 1} of {totalSlides}
                             </span>
                         </div>
@@ -110,11 +110,11 @@ export const StoryCard: React.FC<StoryCardProps> = ({ item, isActive, onSwipe })
                 </AnimatePresence>
 
                 {/* Navigation Hints */}
-                <div className="absolute left-4 top-1/2 -translate-y-1/2 z-40 p-3 bg-white/5 backdrop-blur-md rounded-full opacity-0 group-hover:opacity-100 transition-all border border-white/10 pointer-events-none">
-                    <ChevronLeft className="w-5 h-5 text-white/60" />
+                <div className="absolute left-4 top-1/2 -translate-y-1/2 z-40 p-3 bg-muted rounded-full opacity-0 group-hover:opacity-100 transition-all border border-border pointer-events-none">
+                    <ChevronLeft className="w-5 h-5 text-foreground" />
                 </div>
-                <div className="absolute right-4 top-1/2 -translate-y-1/2 z-40 p-3 bg-white/5 backdrop-blur-md rounded-full opacity-0 group-hover:opacity-100 transition-all border border-white/10 pointer-events-none">
-                    {isLastSlide ? <Trophy className="w-5 h-5 text-purple-400 animate-bounce" /> : <ChevronRight className="w-5 h-5 text-white/60" />}
+                <div className="absolute right-4 top-1/2 -translate-y-1/2 z-40 p-3 bg-muted rounded-full opacity-0 group-hover:opacity-100 transition-all border border-border pointer-events-none">
+                    {isLastSlide ? <Trophy className="w-5 h-5 text-genie animate-bounce" /> : <ChevronRight className="w-5 h-5 text-foreground" />}
                 </div>
             </div>
 
@@ -125,15 +125,15 @@ export const StoryCard: React.FC<StoryCardProps> = ({ item, isActive, onSwipe })
                 transition={{ delay: 0.8 }}
                 className="mt-8 flex items-center gap-6 z-10"
             >
-                <div className="flex items-center gap-2.5 px-4 py-2 bg-white/5 rounded-full border border-white/5">
-                    <Sparkles className="w-3.5 h-3.5 text-purple-400" />
-                    <span className="text-xs font-semibold text-white/60 tabular-nums tracking-wide">
+                <div className="flex items-center gap-2.5 px-4 py-2 bg-muted rounded-full border border-border">
+                    <Sparkles className="w-3.5 h-3.5 text-genie" />
+                    <span className="text-xs font-semibold text-foreground tabular-nums tracking-wide">
                         {isLastSlide ? 'TAP TO FINISH!' : 'TAP TO CONTINUE'}
                     </span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-purple-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(168,85,247,0.5)]" />
-                    <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Live Session</span>
+                    <div className="w-1.5 h-1.5 bg-purple-500 rounded-full animate-pulse " />
+                    <span className="text-xs font-bold text-foreground ">Live Session</span>
                 </div>
             </motion.div>
 

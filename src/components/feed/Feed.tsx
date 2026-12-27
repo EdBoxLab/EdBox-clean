@@ -1,5 +1,6 @@
 'use client';
 
+import { resolveTier } from '@/lib/plans';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Loader2, Sparkles } from 'lucide-react';
 import { useSearchParams } from 'next/navigation';
@@ -135,11 +136,11 @@ const Feed: React.FC<FeedProps> = ({ preferences }) => {
       // Ad injection for free users
       const { data: subscription } = await supabase
         .from('user_subscriptions')
-        .select('plan_id')
+        .select('plan_id, status, current_period_end')
         .eq('user_id', user?.id)
         .single();
 
-      const isPremium = subscription?.plan_id === 'premium';
+      const isPremium = resolveTier(subscription) === 'premium';
       const itemsWithAds: FeedItem[] = [];
       let globalIndex = items.length;
 
@@ -330,7 +331,7 @@ const Feed: React.FC<FeedProps> = ({ preferences }) => {
     return (
       <div className="min-h-screen w-full flex flex-col items-center justify-center bg-black text-white relative overflow-hidden">
         {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-500/10 via-transparent to-blue-500/10" />
+        <div className="absolute inset-0 bg-primary-soft " />
 
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
@@ -338,11 +339,11 @@ const Feed: React.FC<FeedProps> = ({ preferences }) => {
           className="z-10 flex flex-col items-center"
         >
           <div className="relative mb-8">
-            <Loader2 className="w-16 h-16 animate-spin text-purple-500" />
+            <Loader2 className="w-16 h-16 animate-spin text-genie0" />
             <div className="absolute inset-0 blur-xl bg-purple-500/20 animate-pulse" />
           </div>
           <h2 className="text-2xl font-bold tracking-tight mb-2">Loading Your Feed</h2>
-          <div className="flex items-center gap-2 text-gray-500 text-xs font-semibold uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-muted-foreground text-xs font-semibold ">
             <Sparkles className="w-3 h-3" />
             <span>Personalizing content</span>
             <Sparkles className="w-3 h-3" />
@@ -391,8 +392,8 @@ const Feed: React.FC<FeedProps> = ({ preferences }) => {
         {loading && (
           <div className="h-screen snap-start flex items-center justify-center">
             <div className="flex flex-col items-center gap-4">
-              <Loader2 className="w-8 h-8 animate-spin text-purple-500/50" />
-              <span className="text-xs font-semibold text-white/20 uppercase tracking-wider">
+              <Loader2 className="w-8 h-8 animate-spin text-genie0/50" />
+              <span className="text-xs font-semibold text-foreground ">
                 Loading more
               </span>
             </div>

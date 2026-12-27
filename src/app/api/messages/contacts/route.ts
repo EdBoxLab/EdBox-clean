@@ -4,9 +4,9 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 export async function GET(request: NextRequest) {
   try {
     const supabase = await createSupabaseServerClient();
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { user } } = await supabase.auth.getUser();
     
-    if (!session?.user) {
+    if (!user) {
       return NextResponse.json(
         { error: 'Unauthorized' },
         { status: 401 }
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
         profiles!messages_sender_id_fkey(id, full_name, avatar_url),
         profiles!messages_recipient_id_fkey(id, full_name, avatar_url)
       `)
-      .or(`sender_id.eq.${session.user.id},recipient_id.eq.${session.user.id}`)
+      .or(`sender_id.eq.${user.id},recipient_id.eq.${user.id}`)
       .order('created_at', { ascending: false })
       .limit(50);
 
@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
     
     conversations?.forEach((msg: any) => {
       // Add sender if not current user
-      if (msg.sender_id !== session.user.id && !contactsMap.has(msg.sender_id)) {
+      if (msg.sender_id !== user.id && !contactsMap.has(msg.sender_id)) {
         const profile = msg.profiles;
         if (profile) {
           contactsMap.set(msg.sender_id, {
@@ -51,7 +51,7 @@ export async function GET(request: NextRequest) {
       }
       
       // Add recipient if not current user
-      if (msg.recipient_id !== session.user.id && !contactsMap.has(msg.recipient_id)) {
+      if (msg.recipient_id !== user.id && !contactsMap.has(msg.recipient_id)) {
         const profile = msg.profiles;
         if (profile) {
           contactsMap.set(msg.recipient_id, {
@@ -70,7 +70,7 @@ export async function GET(request: NextRequest) {
         user_id,
         profiles(id, full_name, avatar_url)
       `)
-      .neq('user_id', session.user.id);
+      .neq('user_id', user.id);
 
     circleMembers?.forEach((member: any) => {
       if (!contactsMap.has(member.user_id) && member.profiles) {

@@ -24,16 +24,16 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({ item, isActive }) 
                 className="z-10 w-full max-w-sm"
             >
                 <div className="flex justify-center mb-6">
-                    <div className="p-4 bg-orange-500/20 rounded-full border border-orange-500/40 shadow-[0_0_20px_rgba(249,115,22,0.2)]">
-                        <Trophy className="w-8 h-8 text-orange-400" />
+                    <div className="p-4 bg-orange-500/20 rounded-full border border-orange-500/40 ">
+                        <Trophy className="w-8 h-8 text-orange-700" />
                     </div>
                 </div>
 
-                <span className="text-[10px] font-black text-orange-400 uppercase tracking-[0.3em] mb-2 block">Mental Challenge</span>
-                <h3 className="text-xl sm:text-2xl font-black text-white mb-4 sm:mb-6 leading-tight">{item.title}</h3>
+                <span className="text-xs font-bold text-orange-700 mb-2 block">Mental Challenge</span>
+                <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-4 sm:mb-6 leading-tight">{item.title}</h3>
 
-                <div className="bg-white/5 backdrop-blur-xl border border-white/10 p-4 sm:p-6 rounded-3xl mb-4 sm:mb-6 shadow-2xl">
-                    <p className="text-base sm:text-lg text-white/90 font-medium leading-relaxed italic">
+                <div className="bg-muted border border-border p-4 sm:p-6 rounded-3xl mb-4 sm:mb-6 shadow-2xl">
+                    <p className="text-base sm:text-lg text-foreground font-medium leading-relaxed italic">
                         "{item.question}"
                     </p>
                 </div>
@@ -47,13 +47,13 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({ item, isActive }) 
                             exit={{ opacity: 0, scale: 0.9 }}
                             className="space-y-4"
                         >
-                            <div className="flex items-center justify-center gap-2 text-white/40 text-[10px] font-bold bg-white/5 py-2 px-4 rounded-full w-fit mx-auto">
+                            <div className="flex items-center justify-center gap-2 text-foreground text-xs font-bold bg-muted py-2 px-4 rounded-full w-fit mx-auto">
                                 <Lightbulb className="w-3 h-3" />
                                 <span>HINT: {item.hint}</span>
                             </div>
                             <button
                                 onClick={() => setShowAnswer(true)}
-                                className="relative z-50 w-full py-4 bg-orange-500 text-white font-black rounded-2xl shadow-xl hover:bg-orange-400 transition-all active:scale-95 flex items-center justify-center gap-2"
+                                className="relative z-50 w-full py-4 bg-orange-500 text-white font-bold rounded-2xl shadow-xl hover:bg-orange-400 transition-all active:scale-95 flex items-center justify-center gap-2"
                             >
                                 REVEAL SOLUTION
                                 <ChevronRight className="w-5 h-5" />
@@ -66,8 +66,8 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({ item, isActive }) 
                             animate={{ opacity: 1, scale: 1 }}
                             className="bg-green-500/10 border border-green-500/30 p-6 rounded-3xl"
                         >
-                            <span className="text-[10px] font-black text-green-400 uppercase tracking-[0.2em] mb-2 block">The Solution</span>
-                            <p className="text-base text-green-100 font-bold leading-relaxed">
+                            <span className="text-xs font-bold text-green-700 mb-2 block">The Solution</span>
+                            <p className="text-base text-green-700 font-bold leading-relaxed">
                                 {item.answer}
                             </p>
                         </motion.div>

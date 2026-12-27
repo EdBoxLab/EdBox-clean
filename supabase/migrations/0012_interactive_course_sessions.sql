@@ -277,12 +277,12 @@ CREATE POLICY "Users can update loop iterations in their sessions"
 
 -- Function to update updated_at timestamp
 CREATE OR REPLACE FUNCTION update_updated_at_column()
-RETURNS TRIGGER AS $
+RETURNS TRIGGER AS $$
 BEGIN
   NEW.updated_at = NOW();
   RETURN NEW;
 END;
-$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql;
 
 -- Trigger for updated_at column on interactive_course_sessions
 CREATE TRIGGER update_interactive_course_sessions_updated_at
@@ -292,14 +292,14 @@ CREATE TRIGGER update_interactive_course_sessions_updated_at
 
 -- Function to update last_interaction when messages are added
 CREATE OR REPLACE FUNCTION update_session_last_interaction()
-RETURNS TRIGGER AS $
+RETURNS TRIGGER AS $$
 BEGIN
   UPDATE interactive_course_sessions 
   SET last_interaction = NOW()
   WHERE id = NEW.session_id;
   RETURN NEW;
 END;
-$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql;
 
 -- Trigger to update last_interaction on new messages
 CREATE TRIGGER update_session_interaction_on_message
@@ -316,7 +316,7 @@ CREATE OR REPLACE FUNCTION create_or_resume_session(
   p_user_id UUID,
   p_course_id TEXT
 )
-RETURNS UUID AS $
+RETURNS UUID AS $$
 DECLARE
   v_session_id UUID;
   v_existing_session interactive_course_sessions%ROWTYPE;
@@ -344,7 +344,7 @@ BEGIN
     RETURN v_session_id;
   END IF;
 END;
-$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Function to add a conversation message
 CREATE OR REPLACE FUNCTION add_conversation_message(
@@ -354,7 +354,7 @@ CREATE OR REPLACE FUNCTION add_conversation_message(
   p_message_type TEXT,
   p_metadata JSONB DEFAULT '{}'::jsonb
 )
-RETURNS UUID AS $
+RETURNS UUID AS $$
 DECLARE
   v_message_id UUID;
 BEGIN
@@ -366,7 +366,7 @@ BEGIN
   
   RETURN v_message_id;
 END;
-$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Function to record understanding assessment
 CREATE OR REPLACE FUNCTION record_understanding_assessment(
@@ -379,7 +379,7 @@ CREATE OR REPLACE FUNCTION record_understanding_assessment(
   p_comprehension_level DECIMAL DEFAULT NULL,
   p_feedback TEXT DEFAULT NULL
 )
-RETURNS UUID AS $
+RETURNS UUID AS $$
 DECLARE
   v_assessment_id UUID;
 BEGIN
@@ -395,7 +395,7 @@ BEGIN
   
   RETURN v_assessment_id;
 END;
-$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Function to get session conversation history
 CREATE OR REPLACE FUNCTION get_session_conversation(
@@ -408,8 +408,8 @@ RETURNS TABLE (
   content TEXT,
   message_type TEXT,
   metadata JSONB,
-  timestamp TIMESTAMP WITH TIME ZONE
-) AS $
+  "timestamp" TIMESTAMP WITH TIME ZONE
+) AS $$
 BEGIN
   RETURN QUERY
   SELECT 
@@ -424,13 +424,13 @@ BEGIN
   ORDER BY cm.timestamp DESC
   LIMIT p_limit;
 END;
-$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Function to end a session
 CREATE OR REPLACE FUNCTION end_session(
   p_session_id UUID
 )
-RETURNS BOOLEAN AS $
+RETURNS BOOLEAN AS $$
 BEGIN
   UPDATE interactive_course_sessions
   SET is_active = FALSE,
@@ -439,7 +439,7 @@ BEGIN
   
   RETURN FOUND;
 END;
-$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- ============================================
 -- DONE! 🎉

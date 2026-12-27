@@ -58,18 +58,18 @@ export const OnboardingFlow = () => {
                         exit={{ opacity: 0, y: -20 }}
                         className="text-center space-y-8 py-12"
                     >
-                        <div className="inline-flex p-4 rounded-full bg-indigo-500/10 mb-4">
-                            <Brain className="w-12 h-12 text-indigo-400" />
+                        <div className="inline-flex p-4 rounded-full bg-primary/10 mb-4">
+                            <Brain className="w-12 h-12 text-primary" />
                         </div>
-                        <h1 className="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                        <h1 className="text-4xl font-bold text-foreground">
                             Transform How You Learn
                         </h1>
-                        <p className="text-xl text-zinc-400 max-w-lg mx-auto">
+                        <p className="text-xl text-muted-foreground max-w-lg mx-auto">
                             No more boring modules. Tell us what you want to satisfy, and we'll build a custom engine for you to master it.
                         </p>
                         <button
                             onClick={() => setStep(2)}
-                            className="px-8 py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-medium text-lg transition-all shadow-lg hover:shadow-indigo-500/25 flex items-center gap-2 mx-auto"
+                            className="px-8 py-4 bg-primary hover:bg-primary text-white rounded-xl font-medium text-lg transition-all shadow-lg flex items-center gap-2 mx-auto"
                         >
                             Start My Journey <ArrowRight size={20} />
                         </button>
@@ -86,9 +86,9 @@ export const OnboardingFlow = () => {
                         className="space-y-6"
                     >
                         <div className="text-center mb-8">
-                            <Target className="w-10 h-10 text-indigo-400 mx-auto mb-4" />
-                            <h2 className="text-2xl font-bold text-white">What's your mission?</h2>
-                            <p className="text-zinc-400 mt-2">Be specific. "Build a chatbot" is better than "Learn Python".</p>
+                            <Target className="w-10 h-10 text-primary mx-auto mb-4" />
+                            <h2 className="text-2xl font-bold text-foreground">What's your mission?</h2>
+                            <p className="text-muted-foreground mt-2">Be specific. "Build a chatbot" is better than "Learn Python".</p>
                         </div>
 
                         <div className="relative">
@@ -96,14 +96,14 @@ export const OnboardingFlow = () => {
                                 value={goal}
                                 onChange={(e) => setGoal(e.target.value)}
                                 placeholder="I want to learn how to..."
-                                className="w-full h-32 bg-[#1f1f23] border border-zinc-700 rounded-xl p-4 text-lg text-white focus:outline-none focus:border-indigo-500 transition-colors placeholder:text-zinc-600 resize-none"
+                                className="w-full h-32 bg-card border border-border rounded-xl p-4 text-lg text-foreground focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground resize-none"
                                 disabled={isGenerating}
                             />
-                            <Sparkles className="absolute bottom-4 right-4 text-zinc-600 pointer-events-none" size={20} />
+                            <Sparkles className="absolute bottom-4 right-4 text-muted-foreground pointer-events-none" size={20} />
                         </div>
 
                         {error && (
-                            <div className="p-3 bg-red-900/20 border border-red-800 rounded-lg text-red-200 text-sm text-center">
+                            <div className="p-3 bg-red-900/20 border border-red-800 rounded-lg text-red-700 text-sm text-center">
                                 {error}
                             </div>
                         )}
@@ -111,7 +111,7 @@ export const OnboardingFlow = () => {
                         <button
                             onClick={handleSubmit}
                             disabled={!goal.trim() || isGenerating}
-                            className="w-full py-4 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-medium text-lg transition-all shadow-lg flex items-center justify-center gap-2"
+                            className="w-full py-4 bg-primary hover:bg-primary disabled:opacity-50 disabled:cursor-not-allowed text-white rounded-xl font-medium text-lg transition-all shadow-lg flex items-center justify-center gap-2"
                         >
                             {isGenerating ? (
                                 <>
@@ -133,10 +133,10 @@ export const OnboardingFlow = () => {
                         className="text-center py-12"
                     >
                         <div className="inline-flex p-4 rounded-full bg-green-500/10 mb-6">
-                            <Rocket className="w-16 h-16 text-green-400" />
+                            <Rocket className="w-16 h-16 text-green-700" />
                         </div>
-                        <h2 className="text-3xl font-bold text-white mb-4">Mission Accepted!</h2>
-                        <p className="text-zinc-400 mb-8">
+                        <h2 className="text-3xl font-bold text-foreground mb-4">Mission Accepted!</h2>
+                        <p className="text-muted-foreground mb-8">
                             We've constructed a custom skill graph for you.
                             <br /> It contains 12 micro-skills and 3 projects.
                         </p>

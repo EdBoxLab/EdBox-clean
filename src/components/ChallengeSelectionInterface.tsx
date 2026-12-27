@@ -83,7 +83,7 @@ export function ChallengeSelectionInterface({
       case 'Easy': return 'text-green-600 bg-green-100';
       case 'Medium': return 'text-yellow-600 bg-yellow-100';
       case 'Hard': return 'text-red-600 bg-red-100';
-      default: return 'text-gray-600 bg-gray-100';
+      default: return 'text-muted-foreground bg-gray-100';
     }
   };
 
@@ -103,8 +103,8 @@ export function ChallengeSelectionInterface({
   if (loading && challenges.length === 0) {
     return (
       <div className="flex items-center justify-center p-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
-        <span className="ml-2 text-gray-600">Loading challenges...</span>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        <span className="ml-2 text-muted-foreground">Loading challenges...</span>
       </div>
     );
   }
@@ -115,14 +115,14 @@ export function ChallengeSelectionInterface({
       <div className="flex items-center justify-between mb-6">
         <div className="flex-1">
           <h2 className="text-2xl font-bold text-gray-900">{skillTitle}</h2>
-          <p className="text-gray-600 mt-1">Choose a challenge to practice this skill</p>
+          <p className="text-muted-foreground mt-1">Choose a challenge to practice this skill</p>
           
           {/* Progress Tracking UI */}
           {userId && progressData && (
             <div className="mt-3 p-3 bg-gray-50 rounded-lg">
               <div className="flex items-center justify-between mb-2">
                 <span className="text-sm font-medium text-gray-700">Progress to Mastery</span>
-                <span className="text-sm text-gray-600">
+                <span className="text-sm text-muted-foreground">
                   {progressData.challengesCompleted}/{progressData.challengesRequired} challenges
                 </span>
               </div>
@@ -130,12 +130,12 @@ export function ChallengeSelectionInterface({
               {/* Progress Bar */}
               <div className="w-full bg-gray-200 rounded-full h-2 mb-2">
                 <div 
-                  className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                  className="bg-primary h-2 rounded-full transition-all duration-300"
                   style={{ width: `${progressData.progressPercentage}%` }}
                 ></div>
               </div>
               
-              <div className="flex items-center justify-between text-xs text-gray-600">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>Success Rate: {Math.round(progressData.successRate * 100)}%</span>
                 <span>XP Earned: {progressData.xpEarned}</span>
                 {progressData.masteryAchieved && (
@@ -149,7 +149,7 @@ export function ChallengeSelectionInterface({
         {onClose && (
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors ml-4"
+            className="text-muted-foreground hover:text-muted-foreground transition-colors ml-4"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -168,8 +168,8 @@ export function ChallengeSelectionInterface({
       {/* Challenge List */}
       <div className="grid gap-4 mb-6">
         {challenges.length === 0 && !loading ? (
-          <div className="text-center py-8 text-gray-500">
-            <svg className="w-12 h-12 mx-auto mb-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="text-center py-8 text-muted-foreground">
+            <svg className="w-12 h-12 mx-auto mb-4 text-foreground" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
             <p>No challenges available yet.</p>
@@ -185,7 +185,7 @@ export function ChallengeSelectionInterface({
                 key={challenge.id}
                 className={`p-4 border rounded-lg cursor-pointer transition-all relative ${
                   isSelected
-                    ? 'border-blue-500 bg-blue-50'
+                    ? 'border-primary bg-blue-50'
                     : isCompleted
                     ? 'border-green-200 bg-green-50'
                     : 'border-gray-200 hover:border-gray-300 hover:bg-gray-50'
@@ -214,7 +214,7 @@ export function ChallengeSelectionInterface({
                         <span>{challenge.difficultyLevel}</span>
                       </div>
                       
-                      <span className="text-xs text-gray-500 flex items-center gap-1">
+                      <span className="text-xs text-muted-foreground flex items-center gap-1">
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -222,7 +222,7 @@ export function ChallengeSelectionInterface({
                       </span>
                     </div>
                     
-                    <p className={`text-sm mb-2 ${isCompleted ? 'text-green-700' : 'text-gray-600'}`}>
+                    <p className={`text-sm mb-2 ${isCompleted ? 'text-green-700' : 'text-muted-foreground'}`}>
                       {challenge.description}
                     </p>
                     
@@ -230,19 +230,19 @@ export function ChallengeSelectionInterface({
                     {challenge.learningObjectives.length > 0 && (
                       <div className="mb-2">
                         <p className="text-xs font-medium text-gray-700 mb-1">You'll learn:</p>
-                        <ul className="text-xs text-gray-600 list-disc list-inside">
+                        <ul className="text-xs text-muted-foreground list-disc list-inside">
                           {challenge.learningObjectives.slice(0, 2).map((objective, idx) => (
                             <li key={idx}>{objective}</li>
                           ))}
                           {challenge.learningObjectives.length > 2 && (
-                            <li className="text-gray-500">+{challenge.learningObjectives.length - 2} more...</li>
+                            <li className="text-muted-foreground">+{challenge.learningObjectives.length - 2} more...</li>
                           )}
                         </ul>
                       </div>
                     )}
 
                     {/* Challenge Metadata */}
-                    <div className="flex items-center gap-4 text-xs text-gray-500">
+                    <div className="flex items-center gap-4 text-xs text-muted-foreground">
                       <div className="flex items-center gap-1">
                         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -284,12 +284,12 @@ export function ChallengeSelectionInterface({
           <button
             onClick={handleGenerateNew}
             disabled={loading || challenges.length >= 10}
-            className="px-4 py-2 text-blue-600 border border-blue-600 rounded-md hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="px-4 py-2 text-blue-600 border border-primary rounded-md hover:bg-blue-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             title={challenges.length >= 10 ? 'Maximum of 10 challenges reached' : 'Generate a new challenge'}
           >
             {loading ? (
               <div className="flex items-center gap-2">
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-600"></div>
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-primary"></div>
                 <span>Generating...</span>
               </div>
             ) : (
@@ -298,7 +298,7 @@ export function ChallengeSelectionInterface({
           </button>
           
           {challenges.length >= 10 && (
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-muted-foreground">
               Max challenges reached
             </span>
           )}
@@ -308,7 +308,7 @@ export function ChallengeSelectionInterface({
           {onClose && (
             <button
               onClick={onClose}
-              className="px-4 py-2 text-gray-600 border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
+              className="px-4 py-2 text-muted-foreground border border-gray-300 rounded-md hover:bg-gray-50 transition-colors"
             >
               Cancel
             </button>
@@ -316,7 +316,7 @@ export function ChallengeSelectionInterface({
           <button
             onClick={handleStartChallenge}
             disabled={!selectedChallenge}
-            className="px-6 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-6 py-2 bg-primary text-white rounded-md hover:bg-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.828 14.828a4 4 0 01-5.656 0M9 10h1m4 0h1m-6 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -327,7 +327,7 @@ export function ChallengeSelectionInterface({
       </div>
 
       {/* Challenge Count Info */}
-      <div className="mt-4 text-center text-sm text-gray-500">
+      <div className="mt-4 text-center text-sm text-muted-foreground">
         <div className="flex items-center justify-center gap-4">
           <span>
             {challenges.length} challenge{challenges.length !== 1 ? 's' : ''} available

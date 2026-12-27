@@ -40,7 +40,7 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 text-white flex flex-col items-center p-6 relative overflow-y-auto overscroll-contain py-12 scroll-smooth">
+        <div className="min-h-screen bg-background text-foreground flex flex-col items-center p-6 relative overflow-y-auto overscroll-contain py-12 scroll-smooth">
             {/* Stunning Background Effects */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(139,92,246,0.2),transparent_70%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_0%_100%,rgba(59,130,246,0.1),transparent_60%)]" />
@@ -53,20 +53,20 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                         animate={{ scale: 1, opacity: 1 }}
                         className="inline-flex p-3 bg-purple-500/10 rounded-2xl border border-purple-500/20 mb-4"
                     >
-                        <Target className="w-8 h-8 text-purple-400" />
+                        <Target className="w-8 h-8 text-genie" />
                     </motion.div>
                     <motion.h1 
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
-                        className="text-4xl sm:text-5xl font-black tracking-tight"
+                        className="text-4xl sm:text-5xl font-bold tracking-tight"
                     >
-                        Personalize <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">Your Mind</span>
+                        Personalize <span className="     text-foreground">Your Mind</span>
                     </motion.h1>
                     <motion.p 
                         initial={{ y: 20, opacity: 0 }}
                         animate={{ y: 0, opacity: 1 }}
                         transition={{ delay: 0.1 }}
-                        className="text-white/40 font-medium text-lg"
+                        className="text-foreground font-medium text-lg"
                     >
                         Pick at least 3 topics to fuel your daily growth.
                     </motion.p>
@@ -87,20 +87,20 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                                 animate={{ scale: 1, opacity: 1 }}
                                 transition={{ delay: 0.1 + index * 0.03 }}
                                 onClick={() => toggleInterest(interest)}
-                                className={`group relative p-4 rounded-2xl text-sm font-black transition-all duration-500 border overflow-hidden ${
+                                className={`group relative p-4 rounded-2xl text-sm font-bold transition-all duration-500 border overflow-hidden ${
                                     isSelected
-                                        ? 'bg-purple-500/20 border-purple-500/50 text-white shadow-[0_0_20px_rgba(168,85,247,0.2)] scale-105'
-                                        : 'bg-white/5 border-white/10 text-white/40 hover:bg-white/10 hover:border-white/20'
+                                        ? 'bg-purple-500/20 border-purple-500/50 text-foreground scale-105'
+                                        : 'bg-muted border-border text-foreground hover:bg-muted hover:border-border'
                                 }`}
                             >
                                 <div className="relative z-10 flex items-center justify-center gap-2">
                                     {interest}
-                                    {isSelected && <Sparkles className="w-3.5 h-3.5 text-purple-400" />}
+                                    {isSelected && <Sparkles className="w-3.5 h-3.5 text-genie" />}
                                 </div>
                                 {isSelected && (
                                     <motion.div
                                         layoutId="glow"
-                                        className="absolute inset-0 bg-gradient-to-br from-purple-500/10 to-transparent pointer-events-none"
+                                        className="absolute inset-0 bg-primary-soft pointer-events-none"
                                     />
                                 )}
                             </motion.button>
@@ -117,10 +117,10 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                     <button
                         onClick={handleSubmit}
                         disabled={selectedInterests.length < 3 || isSubmitting}
-                        className={`group relative w-full py-5 rounded-[2rem] font-black text-xl transition-all duration-500 overflow-hidden ${
+                        className={`group relative w-full py-5 rounded-[2rem] font-bold text-xl transition-all duration-500 overflow-hidden ${
                             selectedInterests.length >= 3 && !isSubmitting
                                 ? 'bg-white text-black hover:scale-[1.02] active:scale-95 shadow-[0_20px_40px_rgba(255,255,255,0.1)]'
-                                : 'bg-white/5 text-white/20 border border-white/10 cursor-not-allowed'
+                                : 'bg-muted text-foreground border border-border cursor-not-allowed'
                         }`}
                     >
                         <div className="relative z-10 flex items-center justify-center gap-3">
@@ -134,10 +134,10 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                             )}
                         </div>
                         {selectedInterests.length >= 3 && (
-                            <div className="absolute inset-0 bg-gradient-to-r from-purple-400 to-pink-500 opacity-0 group-hover:opacity-10 transition-opacity" />
+                            <div className="absolute inset-0 bg-primary opacity-0 group-hover:opacity-10 transition-opacity" />
                         )}
                     </button>
-                    <p className="text-center mt-6 text-[10px] font-black text-white/20 uppercase tracking-[0.3em]">
+                    <p className="text-center mt-6 text-xs font-bold text-foreground ">
                         {selectedInterests.length < 3 
                             ? `Select ${3 - selectedInterests.length} more to continue`
                             : 'Ready to launch'}
@@ -150,7 +150,7 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                 {[...Array(15)].map((_, i) => (
                     <motion.div
                         key={i}
-                        className="absolute w-1 h-1 bg-white/10 rounded-full"
+                        className="absolute w-1 h-1 bg-muted rounded-full"
                         style={{
                             left: `${Math.random() * 100}%`,
                             top: `${Math.random() * 100}%`,

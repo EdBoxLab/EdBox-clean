@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
 
   productionBrowserSourceMaps: process.env.NODE_ENV === 'development',
 
+  devIndicators: false,
+
   // PostHog reverse proxy configuration
   async rewrites() {
     return [

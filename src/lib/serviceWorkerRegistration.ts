@@ -4,6 +4,11 @@ export const registerServiceWorker = async () => {
     return;
   }
 
+  if (process.env.NODE_ENV !== 'production') {
+    await unregisterServiceWorker();
+    return;
+  }
+
   try {
     const registration = await navigator.serviceWorker.register('/sw.js', {
       scope: '/',
@@ -19,10 +24,6 @@ export const registerServiceWorker = async () => {
         if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
           console.log('[SW] New version available!');
           
-          if (confirm('New version available! Reload to update?')) {
-            newWorker.postMessage({ type: 'SKIP_WAITING' });
-            window.location.reload();
-          }
         }
       });
     });

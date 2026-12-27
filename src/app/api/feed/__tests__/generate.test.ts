@@ -1,3 +1,4 @@
+/** @jest-environment node */
 jest.mock('groq-sdk', () => {
   return jest.fn().mockImplementation(() => ({
     chat: {

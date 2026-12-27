@@ -1,19 +1,20 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { guard } from '@/lib/api/guard';
 
 export async function PATCH(request: NextRequest) {
   try {
-    const body = await request.json();
-    const { userId, skillGraphId, currentSkill } = body;
+    const auth = await guard();
+    if (!auth.ok) return auth.response;
 
-    if (!userId || !skillGraphId) {
+    const { user, supabase } = auth;
+    const { skillGraphId, currentSkill } = await request.json();
+
+    if (!skillGraphId) {
       return NextResponse.json(
         { error: 'Missing required fields' },
         { status: 400 }
       );
     }
-
-    const supabase = await createSupabaseServerClient();
 
     // Update learner state
     const { data, error } = await supabase
@@ -23,7 +24,7 @@ export async function PATCH(request: NextRequest) {
         last_active: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       })
-      .eq('user_id', userId)
+      .eq('user_id', user.id)
       .eq('skill_graph_id', skillGraphId)
       .select()
       .single();

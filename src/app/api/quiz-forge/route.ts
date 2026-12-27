@@ -1,9 +1,15 @@
+import { clampInt, guard } from '@/lib/api/guard';
 import { NextResponse } from 'next/server';
 import { generateWithRetry } from '@/lib/ai-providers';
 
 export async function POST(request: Request) {
 try {
-const { notes, count = 10 } = await request.json();
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
+    const body = await request.json();
+    const notes = String(body.notes ?? '').slice(0, 50000);
+    const count = clampInt(body.count, 1, 30, 10);
 
 const prompt = `
 Generate a multiple-choice quiz with ${count} questions from the following notes. 
@@ -39,7 +45,6 @@ ${notes}
 
     // Clean the text to ensure it is valid JSON
     const cleanedText = result.text.replace(/```json\n|```/g, '').trim();
-    console.log("AI response:", result.text);
     const quiz = JSON.parse(cleanedText);
 
     return NextResponse.json(quiz);

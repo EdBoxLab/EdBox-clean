@@ -3,6 +3,7 @@
 // Provides performance metrics and optimization insights
 // ============================================
 
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { performanceMonitor } from '@/lib/services/performance-monitor';
 import { skillProgressionCache } from '@/lib/services/cache-service';
@@ -10,6 +11,9 @@ import { backgroundChallengeGenerator } from '@/lib/services/background-challeng
 
 export async function GET(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const format = searchParams.get('format') || 'json';
     const operation = searchParams.get('operation');
@@ -61,6 +65,9 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
     const { action, ...params } = body;
 
@@ -115,6 +122,9 @@ export async function POST(request: NextRequest) {
 
 export async function DELETE(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const target = searchParams.get('target');
 

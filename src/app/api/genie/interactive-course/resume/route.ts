@@ -1,3 +1,4 @@
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { InteractiveCourseSessionManager } from '@/lib/services/interactive-course-session-manager';
 
@@ -5,11 +6,15 @@ const sessionManager = new InteractiveCourseSessionManager(true);
 
 export async function POST(request: NextRequest) {
   try {
-    const { userId, courseId } = await request.json();
+    const auth = await guard();
+    if (!auth.ok) return auth.response;
 
-    if (!userId || !courseId) {
+    const { courseId } = await request.json();
+    const userId = auth.user.id;
+
+    if (!courseId) {
       return NextResponse.json(
-        { error: 'Missing required fields: userId and courseId' },
+        { error: 'Missing required field: courseId' },
         { status: 400 }
       );
     }

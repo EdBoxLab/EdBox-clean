@@ -127,30 +127,18 @@ CREATE POLICY "Users can view skill configurations"
   TO authenticated
   USING (true);
 
--- Admin policies for skill_configurations (assuming admin role exists)
-CREATE POLICY "Admins can manage skill configurations"
-  ON skill_configurations FOR ALL
-  TO authenticated
-  USING (
-    EXISTS (
-      SELECT 1 FROM user_subscriptions 
-      WHERE user_id = auth.uid() 
-      AND plan_id = 'admin'
-    )
-  );
-
 -- ============================================
 -- Functions & Triggers
 -- ============================================
 
 -- Function to update updated_at timestamp
 CREATE OR REPLACE FUNCTION update_updated_at_column()
-RETURNS TRIGGER AS $
+RETURNS TRIGGER AS $$
 BEGIN
   NEW.updated_at = NOW();
   RETURN NEW;
 END;
-$ LANGUAGE plpgsql;
+$$ LANGUAGE plpgsql;
 
 -- Triggers for updated_at columns
 CREATE TRIGGER update_user_skill_progress_updated_at
@@ -179,7 +167,7 @@ CREATE OR REPLACE FUNCTION record_challenge_attempt(
   p_feedback TEXT DEFAULT NULL,
   p_difficulty_level TEXT DEFAULT 'Medium'
 )
-RETURNS JSONB AS $
+RETURNS JSONB AS $$
 DECLARE
   v_progress_record user_skill_progress%ROWTYPE;
   v_config_record skill_configurations%ROWTYPE;
@@ -268,14 +256,14 @@ BEGIN
     'challenges_required', v_config_record.challenges_required
   );
 END;
-$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- Function to get user's progress for a skill
 CREATE OR REPLACE FUNCTION get_skill_progress(
   p_user_id UUID,
   p_skill_id TEXT
 )
-RETURNS JSONB AS $
+RETURNS JSONB AS $$
 DECLARE
   v_progress user_skill_progress%ROWTYPE;
   v_config skill_configurations%ROWTYPE;
@@ -302,7 +290,7 @@ BEGIN
     'last_attempt', v_progress.last_attempt
   );
 END;
-$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- ============================================
 -- Seed Data - Default Skill Configurations

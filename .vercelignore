@@ -6,4 +6,4 @@ node_modules
 coverage
 .vscode
 .idea
-load-test.js
+scripts/load-test.js

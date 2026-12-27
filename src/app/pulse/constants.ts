@@ -6,17 +6,17 @@ export const INITIAL_WINDOWS = [];
 const createConfig = (title: string, w = 400, h = 300) => ({ defaultTitle: title, defaultWidth: w, defaultHeight: h });
 
 export const WIDGET_CONFIGS: Record<string, { defaultTitle: string, defaultWidth: number, defaultHeight: number }> = {
-  [WindowType.CUSTOM_GENERATED]: createConfig('Custom Tool', 600, 600),
+  [WindowType.CUSTOM_GENERATED]: createConfig('Activity', 600, 600),
   // Core
-  [WindowType.NEURON_VISUALIZER]: createConfig('Interactive Neuron Model', 600, 450),
-  [WindowType.CODE_EDITOR]: createConfig('Live Code Execution', 500, 500),
+  [WindowType.NEURON_VISUALIZER]: createConfig('Neuron model', 600, 450),
+  [WindowType.CODE_EDITOR]: createConfig('Code', 500, 500),
   [WindowType.QUIZ_CARD]: createConfig('Knowledge Check', 400, 500),
   [WindowType.TEXT_NOTE]: createConfig('Quick Note', 300, 200),
-  [WindowType.BLACKBOARD]: createConfig('SmartBoard', 600, 400),
-  [WindowType.SMART_BOARD]: createConfig('SmartBoard', 600, 600),
+  [WindowType.BLACKBOARD]: createConfig('Lesson', 600, 400),
+  [WindowType.SMART_BOARD]: createConfig('Lesson', 600, 600),
   [WindowType.STUDY_KIT]: createConfig('Study Kit', 800, 600),
   [WindowType.DASHBOARD_SUMMARY]: createConfig('Overview', 400, 500),
-  [WindowType.NOTE_WRITER]: createConfig('Rich Notes', 400, 500),
+  [WindowType.NOTE_WRITER]: createConfig('Notes', 400, 500),
   [WindowType.SKILL_GRAPH]: createConfig('Learning Path', 800, 600),
   [WindowType.SKILL_SESSION]: createConfig('Skill Session', 800, 600),
 

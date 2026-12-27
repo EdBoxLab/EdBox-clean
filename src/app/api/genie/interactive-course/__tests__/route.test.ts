@@ -1,3 +1,4 @@
+/** @jest-environment node */
 // ============================================
 // Interactive Course Genie API Tests
 // Integration tests for the enhanced Genie API
@@ -10,8 +11,8 @@ import { NextRequest } from 'next/server';
 jest.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: jest.fn(() => ({
     auth: {
-      getSession: jest.fn(() => ({
-        data: { session: null }
+      getUser: jest.fn(() => ({
+        data: { user: null }
       }))
     }
   }))

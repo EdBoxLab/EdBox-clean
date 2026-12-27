@@ -3,11 +3,14 @@ import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { generateWithRetry } from '@/lib/ai-providers';
 import { handleAPIError } from '@/lib/utils/errorHandler';
 import { bufferToBase64, extractTextFromPPTX, extractTextFromPDF, isImageType, isPDFType } from '@/lib/utils/fileProcessing';
-import { checkUsageLimit } from '@/lib/usage';
+import { consumeUsage } from '@/lib/usage';
 
 export async function POST(request: NextRequest) {
     try {
         const supabase = await createSupabaseServerClient();
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
         const contentType = request.headers.get('content-type') || '';
 
         let userMessage = '';
@@ -54,29 +57,19 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Message required' }, { status: 400 });
         }
 
-const { data: { session } } = await supabase.auth.getSession();
 
-if (!session) {
-return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-}
+        const limited = await consumeUsage(user.id, 'genie_message');
+        if (limited) return limited;
 
-const { allowed, remaining } = await checkUsageLimit('genie_message');
-if (!allowed) {
-return NextResponse.json({ 
-error: 'Daily limit reached', 
-message: 'You have reached your limit of 50 Genie messages for today. Upgrade to Premium for unlimited access!' 
-}, { status: 429 });
-}
-
-let userProfileContext = '';
+        let userProfileContext = '';
 
         let studySetsContext = '';
         let notesContext = '';
         let competencyContext = '';
         let recentSummaryContext = '';
 
-        if (session) {
-            const userId = session.user.id;
+        if (user) {
+            const userId = user.id;
 
             // 1. Get user profile
             const { data: profile } = await supabase
@@ -228,8 +221,8 @@ Respond naturally as a friendly companion:`;
         const genieResponse = result.text || "Hey! I'm Genie, your study buddy. What would you like to know?";
 
         // Background: Update summary and competency (Supermemory/Anthropic style)
-        if (session && skillTitle) {
-            const userId = session.user.id;
+        if (skillTitle) {
+            const userId = user.id;
             
             // This is a simplified "background" process
             // In a real production app, you might use a queue or a separate edge function

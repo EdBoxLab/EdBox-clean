@@ -1,3 +1,4 @@
+import { consumeUsage } from '@/lib/usage';
 import "@/lib/polyfills";
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
@@ -394,6 +395,9 @@ export async function POST(request: NextRequest) {
     // content inside each chapter's sourceContext, not in prompt/fileContent.
     if (body.useChapters && body.chapters && body.chapters.length > 0) {
       console.log(`[handleChapterGeneration] body.prompt="${body.prompt}", body.fileName="${body.fileName}", body.chapters[0].title="${body.chapters?.[0]?.title}"`);
+      const limited = await consumeUsage(user.id, 'study_kit');
+      if (limited) return limited;
+
       const finalPrompt = body.prompt ?? body.chapters?.[0]?.title ?? 'Generate study materials';
       console.log(`[handleChapterGeneration] finalPrompt="${finalPrompt}"`);
       return handleChapterGeneration(body, user.id, finalPrompt, supabase);
@@ -445,6 +449,9 @@ export async function POST(request: NextRequest) {
     }
 
     // ── Route: single-pass generation ─────────────────────────────────────────
+    const limited = await consumeUsage(user.id, 'study_kit');
+    if (limited) return limited;
+
     return handleSingleGeneration(body, user.id, finalPrompt, contextChunks, supabase);
 
   } catch (error: any) {

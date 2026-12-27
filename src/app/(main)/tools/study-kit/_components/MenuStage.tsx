@@ -13,10 +13,10 @@ export const MenuStage = ({
     handleDeleteStudyKit
 }: any) => {
     return (
-        <div className="max-w-4xl mx-auto space-y-8">
-            <div className="text-center space-y-4">
-                <h2 className="text-3xl font-bold">What would you like to create?</h2>
-                <p className="text-zinc-400">Select one or more tools for your study kit</p>
+        <div className="max-w-4xl space-y-8">
+            <div className="space-y-1">
+                <h2 className="text-xl font-semibold">What should be in it?</h2>
+                <p className="text-muted-foreground">Choose as many as you like</p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -28,23 +28,23 @@ export const MenuStage = ({
                             key={type.id}
                             onClick={() => toggleContentType(type.id)}
                             className={`group p-6 rounded-2xl border-2 transition-all text-left ${isSelected
-                                ? 'border-indigo-500 bg-indigo-500/5'
-                                : 'border-zinc-800 bg-zinc-900/50 hover:border-zinc-700'
+                                ? 'border-primary bg-primary/5'
+                                : 'border-border bg-card hover:border-input'
                                 }`}
                         >
                             <div className="flex items-start justify-between">
                                 <div className="flex items-start gap-4">
-                                    <div className={`p-3 rounded-xl transition-colors ${isSelected ? 'bg-indigo-500/20' : 'bg-zinc-800'}`}>
-                                        <Icon className={`w-6 h-6 ${isSelected ? 'text-indigo-400' : 'text-zinc-400'}`} />
+                                    <div className={`p-3 rounded-xl transition-colors ${isSelected ? 'bg-primary/20' : 'bg-muted'}`}>
+                                        <Icon className={`w-6 h-6 ${isSelected ? 'text-primary' : 'text-muted-foreground'}`} />
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-xl mb-1">{type.label}</h3>
-                                        <p className="text-zinc-400 text-sm">{type.description}</p>
+                                        <p className="text-muted-foreground text-sm">{type.description}</p>
                                     </div>
                                 </div>
-                                <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${isSelected ? 'bg-indigo-500 border-indigo-500' : 'border-zinc-700'
+                                <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${isSelected ? 'bg-primary border-primary' : 'border-border'
                                     }`}>
-                                    {isSelected && <Check className="w-4 h-4 text-white" />}
+                                    {isSelected && <Check className="w-4 h-4 text-primary-foreground" />}
                                 </div>
                             </div>
                         </button>
@@ -52,47 +52,47 @@ export const MenuStage = ({
                 })}
             </div>
 
-            <div className="flex justify-center pt-4">
+            <div className="flex pt-2">
                 <button
                     onClick={() => setCurrentStep('options')}
                     disabled={multiSelectedTypes.length === 0}
-                    className="px-12 py-4 bg-zinc-800 disabled:bg-zinc-800 disabled:text-zinc-600 rounded-xl font-bold transition-all"
+                    className="h-12 px-8 bg-primary text-primary-foreground hover:bg-primary/90 disabled:bg-muted disabled:text-muted-foreground rounded-xl font-semibold transition-colors"
                 >
-                    Continue to Setup
+                    Continue
                 </button>
             </div>
 
             {/* My Study Kits List (Secondary) */}
             <div className="mt-12">
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                    <Library className="w-5 h-5 text-indigo-400" />
-                    Recent Study Kits
+                    <Library className="w-5 h-5 text-primary" />
+                    Recent study kits
                 </h3>
                 {isLoadingKits ? (
                     <div className="flex justify-center py-8">
-                        <Loader2 className="w-6 h-6 animate-spin text-zinc-500" />
+                        <Loader2 className="w-6 h-6 animate-spin text-muted-foreground" />
                     </div>
                 ) : studyKits.length === 0 ? (
-                    <p className="text-sm text-zinc-500 text-center py-8 border border-dashed border-zinc-700 rounded-xl">
-                        No kits yet. Create your first one above!
+                    <p className="text-sm text-muted-foreground text-center py-8 border border-dashed border-border rounded-xl">
+                        Kits you make will show up here.
                     </p>
                 ) : (
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         {studyKits.slice(0, 4).map((kit: any) => (
                             <div
                                 key={kit.id}
-                                className="group relative p-4 bg-zinc-800/30 hover:bg-zinc-800 rounded-xl border border-zinc-700 transition-all cursor-pointer"
+                                className="group relative p-4 bg-card hover:border-primary rounded-xl border border-border transition-all cursor-pointer"
                                 onClick={() => window.location.href = `/tools/study-kit?id=${kit.id}`}
                             >
                                 <div className="pr-10">
-                                    <h4 className="font-semibold text-white truncate">{kit.title}</h4>
-                                    <p className="text-xs text-zinc-400 mt-1">
+                                    <h4 className="font-semibold text-foreground truncate">{kit.title}</h4>
+                                    <p className="text-xs text-muted-foreground mt-1">
                                         {new Date(kit.created_at).toLocaleDateString()}
                                     </p>
                                 </div>
                                 <button
                                     onClick={(e) => handleDeleteStudyKit(e, kit.id)}
-                                    className="absolute top-1/2 -translate-y-1/2 right-3 p-2 text-zinc-500 hover:text-red-400 transition-colors"
+                                    className="absolute top-1/2 -translate-y-1/2 right-3 p-2 text-muted-foreground hover:text-red-700 transition-colors"
                                 >
                                     <Trash2 className="w-4 h-4" />
                                 </button>

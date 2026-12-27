@@ -1,3 +1,4 @@
+import { createServerSupabaseClient } from '@/lib/supabase/admin';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { generateWithRetry } from '@/lib/ai-providers';
@@ -133,7 +134,7 @@ async function personalizeAndSaveCourse(
   originalCourse: any
 ) {
   try {
-    const supabase = await createSupabaseServerClient();
+    const supabase = createServerSupabaseClient();
 
     const { data: recipientProfile } = await supabase
       .from('profiles')

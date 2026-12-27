@@ -165,7 +165,7 @@ export default function NotesPage() {
     };
 
     return (
-        <div className="h-[calc(100vh-64px)] lg:h-screen overflow-hidden bg-background text-zinc-100 flex relative">
+        <div className="h-[calc(100vh-64px)] lg:h-screen overflow-hidden bg-background text-foreground flex relative">
 
             <AnimatePresence mode="wait">
                 {(!isMobile || mobileView === 'list') && (
@@ -173,21 +173,21 @@ export default function NotesPage() {
                         initial={isMobile ? { x: -300, opacity: 0 } : false}
                         animate={{ x: 0, opacity: 1 }}
                         exit={{ x: -300, opacity: 0 }}
-                        className={`${isMobile ? 'w-full' : 'w-80 border-r border-zinc-800/50'} bg-zinc-900/20 backdrop-blur-xl flex flex-col z-20`}
+                        className={`${isMobile ? 'w-full' : 'w-80 border-r border-border'} bg-card flex flex-col z-20`}
                     >
                         {/* Sidebar Header */}
                         <div className="p-6 pb-2 space-y-4">
                             <div className="flex items-center justify-between">
                                 <h2 className="text-xl font-bold flex items-center gap-2">
                                     <div className="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center">
-                                        <BookOpen className="w-4 h-4 text-green-400" />
+                                        <BookOpen className="w-4 h-4 text-green-700" />
                                     </div>
                                     Notes
                                 </h2>
                                 {!isMobile && (
                                     <button
                                         onClick={createNewNote}
-                                        className="p-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors border border-zinc-700/50"
+                                        className="p-2 bg-muted hover:bg-accent rounded-lg transition-colors border border-border"
                                     >
                                         <Plus className="w-4 h-4" />
                                     </button>
@@ -195,13 +195,13 @@ export default function NotesPage() {
                             </div>
 
                             <div className="relative group">
-                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-zinc-500 group-focus-within:text-green-400 transition-colors" />
+                                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground group-focus-within:text-green-700 transition-colors" />
                                 <input
                                     type="text"
                                     placeholder="Search notes..."
                                     value={searchQuery}
                                     onChange={(e) => setSearchQuery(e.target.value)}
-                                    className="w-full bg-zinc-800/50 border border-zinc-800 rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-green-500/50 transition-all"
+                                    className="w-full bg-muted border border-border rounded-xl py-2.5 pl-10 pr-4 text-sm focus:outline-none focus:ring-1 focus:ring-green-500/50 transition-all"
                                 />
                             </div>
                         </div>
@@ -210,12 +210,12 @@ export default function NotesPage() {
                         <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 custom-scrollbar">
                             {isLoading ? (
                                 <div className="flex flex-col items-center justify-center py-12 space-y-3 opacity-50">
-                                    <Loader2 className="w-6 h-6 animate-spin text-green-500" />
+                                    <Loader2 className="w-6 h-6 animate-spin text-green-7000" />
                                     <p className="text-xs">Syncing notes...</p>
                                 </div>
                             ) : filteredNotes.length === 0 ? (
                                 <div className="flex flex-col items-center justify-center py-12 space-y-4 opacity-40 text-center px-6">
-                                    <div className="w-16 h-16 rounded-full bg-zinc-800/50 flex items-center justify-center mb-2">
+                                    <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center mb-2">
                                         <FileText className="w-8 h-8" />
                                     </div>
                                     <div>
@@ -231,28 +231,28 @@ export default function NotesPage() {
                                         onClick={() => loadNote(note)}
                                         className={`p-4 rounded-2xl cursor-pointer group transition-all duration-300 relative overflow-hidden ${currentNoteId === note.id
                                                 ? 'bg-green-500/10 border border-green-500/20 shadow-lg shadow-green-500/5'
-                                                : 'bg-zinc-800/30 border border-zinc-800/50 hover:bg-zinc-800/60 hover:border-zinc-700'
+                                                : 'bg-muted border border-border hover:bg-muted hover:border-border'
                                             }`}
                                     >
                                         <div className="flex justify-between items-start mb-1.5">
-                                            <h3 className={`font-semibold text-[15px] truncate pr-4 ${currentNoteId === note.id ? 'text-green-400' : 'text-zinc-200'
+                                            <h3 className={`font-semibold text-[15px] truncate pr-4 ${currentNoteId === note.id ? 'text-green-700' : 'text-foreground'
                                                 }`}>
                                                 {note.title || 'Untitled'}
                                             </h3>
                                             {!isMobile && (
                                                 <button
                                                     onClick={(e) => handleDelete(note.id, e)}
-                                                    className="opacity-0 group-hover:opacity-100 p-1.5 hover:bg-red-500/10 hover:text-red-400 text-zinc-500 rounded-lg transition-all"
+                                                    className="opacity-0 group-hover:opacity-100 p-1.5 hover:bg-red-500/10 hover:text-red-700 text-muted-foreground rounded-lg transition-all"
                                                 >
                                                     <Trash2 className="w-3.5 h-3.5" />
                                                 </button>
                                             )}
                                         </div>
-                                        <p className="text-xs text-zinc-500 line-clamp-2 leading-relaxed mb-3">
+                                        <p className="text-xs text-muted-foreground line-clamp-2 leading-relaxed mb-3">
                                             {note.content || 'Start writing...'}
                                         </p>
                                         <div className="flex items-center gap-3">
-                                            <div className="flex items-center gap-1.5 text-[10px] text-zinc-600 font-medium">
+                                            <div className="flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
                                                 <Calendar className="w-3 h-3" />
                                                 {formatDate(note.updated_at)}
                                             </div>
@@ -294,12 +294,12 @@ export default function NotesPage() {
                         className="flex-1 flex flex-col h-full bg-background relative z-10"
                     >
                         {/* Editor Header */}
-                        <div className="h-20 md:h-24 border-b border-zinc-800/50 flex items-center justify-between px-4 md:px-10 bg-background/80 backdrop-blur-md sticky top-0">
+                        <div className="h-20 md:h-24 border-b border-border flex items-center justify-between px-4 md:px-10 bg-background/80 sticky top-0">
                             <div className="flex items-center gap-3 md:gap-6 flex-1 min-w-0">
                                 {isMobile && (
                                     <button
                                         onClick={() => setMobileView('list')}
-                                        className="p-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-zinc-400 active:scale-95 transition-all"
+                                        className="p-2.5 bg-card border border-border rounded-xl text-muted-foreground active:scale-95 transition-all"
                                     >
                                         <ChevronLeft className="w-5 h-5" />
                                     </button>
@@ -310,11 +310,11 @@ export default function NotesPage() {
                                         value={title}
                                         onChange={(e) => setTitle(e.target.value)}
                                         placeholder="Note Title"
-                                        className="bg-transparent text-xl md:text-2xl font-bold placeholder-zinc-800 focus:outline-none w-full truncate"
+                                        className="bg-transparent text-xl md:text-2xl font-bold placeholder:text-muted-foreground focus:outline-none w-full truncate"
                                     />
                                     <div className="flex items-center gap-2 mt-1">
                                         <div className={`w-1.5 h-1.5 rounded-full ${isSaving ? 'bg-orange-500 animate-pulse' : 'bg-green-500/50'}`} />
-                                        <p className="text-[10px] text-zinc-600 font-medium uppercase tracking-wider">
+                                        <p className="text-xs text-muted-foreground font-medium ">
                                             {isSaving ? 'Saving Changes...' : 'Changes Saved'}
                                         </p>
                                     </div>
@@ -322,7 +322,7 @@ export default function NotesPage() {
                             </div>
 
                             <div className="flex items-center gap-2 md:gap-4 ml-4">
-                                <button className="p-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-zinc-400 hover:text-zinc-100 transition-colors hidden md:flex">
+                                <button className="p-2.5 bg-card border border-border rounded-xl text-muted-foreground hover:text-foreground transition-colors hidden md:flex">
                                     <Share2 className="w-4 h-4" />
                                 </button>
                                 <button
@@ -336,7 +336,7 @@ export default function NotesPage() {
                                 {isMobile && (
                                     <button
                                         onClick={() => handleDelete(currentNoteId!, undefined)}
-                                        className="p-2.5 bg-zinc-900 border border-zinc-800 rounded-xl text-red-500 active:scale-95"
+                                        className="p-2.5 bg-card border border-border rounded-xl text-red-7000 active:scale-95"
                                     >
                                         <Trash2 className="w-5 h-5" />
                                     </button>
@@ -346,23 +346,23 @@ export default function NotesPage() {
 
                         {/* Editor Area */}
                         <div className="flex-1 p-6 md:p-10 relative overflow-hidden flex flex-col">
-                            <div className="absolute top-0 left-0 w-full h-20 bg-gradient-to-b from-[#09090b] to-transparent z-0 pointer-events-none" />
+                            <div className="absolute top-0 left-0 w-full h-20 bg-primary-soft z-0 pointer-events-none" />
                             <textarea
                                 value={content}
                                 onChange={(e) => setContent(e.target.value)}
                                 placeholder="Write something incredible..."
-                                className="w-full h-full bg-transparent text-base md:text-lg leading-relaxed text-zinc-300 placeholder-zinc-800 focus:outline-none resize-none custom-scrollbar font-medium z-10"
+                                className="w-full h-full bg-transparent text-base md:text-lg leading-relaxed text-foreground placeholder:text-muted-foreground focus:outline-none resize-none custom-scrollbar font-medium z-10"
                                 spellCheck={false}
                             />
                         </div>
 
                         {/* Bottom Toolbar (Mobile Only) */}
                         {isMobile && mobileView === 'editor' && (
-                            <div className="p-4 border-t border-zinc-800 bg-[#09090b] flex items-center justify-around">
-                                <button className="p-2 text-zinc-500"><Tag className="w-5 h-5" /></button>
-                                <button className="p-2 text-zinc-500"><Clock className="w-5 h-5" /></button>
-                                <button className="p-2 text-zinc-500"><Download className="w-5 h-5" /></button>
-                                <button className="p-2 text-zinc-500"><MoreVertical className="w-5 h-5" /></button>
+                            <div className="p-4 border-t border-border bg-card flex items-center justify-around">
+                                <button className="p-2 text-muted-foreground"><Tag className="w-5 h-5" /></button>
+                                <button className="p-2 text-muted-foreground"><Clock className="w-5 h-5" /></button>
+                                <button className="p-2 text-muted-foreground"><Download className="w-5 h-5" /></button>
+                                <button className="p-2 text-muted-foreground"><MoreVertical className="w-5 h-5" /></button>
                             </div>
                         )}
                     </motion.div>

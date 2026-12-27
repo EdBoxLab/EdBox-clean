@@ -132,12 +132,12 @@ export default function ShareModal({
             </div>
             <div>
               <h2 className="text-lg font-semibold text-gray-900">Share {content.type}</h2>
-              <p className="text-sm text-gray-500">Help others discover great content</p>
+              <p className="text-sm text-muted-foreground">Help others discover great content</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="p-2 text-gray-400 hover:text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
+            className="p-2 text-muted-foreground hover:text-muted-foreground hover:bg-gray-100 rounded-lg transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -156,10 +156,10 @@ export default function ShareModal({
             <div className="flex-1 min-w-0">
               <h3 className="font-semibold text-gray-900 truncate">{content.title}</h3>
               {content.creatorName && (
-                <p className="text-sm text-gray-500 mt-1">by {content.creatorName}</p>
+                <p className="text-sm text-muted-foreground mt-1">by {content.creatorName}</p>
               )}
               {content.description && (
-                <p className="text-sm text-gray-600 mt-2 line-clamp-2">
+                <p className="text-sm text-muted-foreground mt-2 line-clamp-2">
                   {content.description}
                 </p>
               )}
@@ -172,13 +172,13 @@ export default function ShareModal({
           <div className="p-6 border-b border-gray-200">
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-green-500" />
+                <TrendingUp className="w-4 h-4 text-green-7000" />
                 <span className="text-sm font-medium text-gray-900">
                   {shareStats.totalShares} shares
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Users className="w-4 h-4 text-blue-500" />
+                <Users className="w-4 h-4 text-primary0" />
                 <span className="text-sm font-medium text-gray-900">
                   {shareStats.uniqueSharers} people
                 </span>
@@ -187,10 +187,10 @@ export default function ShareModal({
             
             {shareStats.recentShares.length > 0 && (
               <div className="mt-4">
-                <p className="text-xs text-gray-500 mb-2">Recent activity:</p>
+                <p className="text-xs text-muted-foreground mb-2">Recent activity:</p>
                 <div className="space-y-1">
                   {shareStats.recentShares.slice(0, 3).map((share, index) => (
-                    <div key={index} className="flex items-center justify-between text-xs text-gray-600">
+                    <div key={index} className="flex items-center justify-between text-xs text-muted-foreground">
                       <span>Shared on {share.platform}</span>
                       <span>{new Date(share.sharedAt).toLocaleDateString()}</span>
                     </div>
@@ -208,8 +208,8 @@ export default function ShareModal({
               onClick={() => setActiveTab('circles')}
               className={`flex-1 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === 'circles'
-                  ? 'border-blue-500 text-blue-600 bg-blue-50'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? 'border-primary text-blue-600 bg-blue-50'
+                  : 'border-transparent text-muted-foreground hover:text-gray-700'
               }`}
             >
               <Users className="w-4 h-4 inline mr-2" />
@@ -219,8 +219,8 @@ export default function ShareModal({
               onClick={() => setActiveTab('messages')}
               className={`flex-1 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === 'messages'
-                  ? 'border-blue-500 text-blue-600 bg-blue-50'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? 'border-primary text-blue-600 bg-blue-50'
+                  : 'border-transparent text-muted-foreground hover:text-gray-700'
               }`}
             >
               <MessageCircle className="w-4 h-4 inline mr-2" />
@@ -230,8 +230,8 @@ export default function ShareModal({
               onClick={() => setActiveTab('external')}
               className={`flex-1 px-4 py-3 text-sm font-medium border-b-2 transition-colors ${
                 activeTab === 'external'
-                  ? 'border-blue-500 text-blue-600 bg-blue-50'
-                  : 'border-transparent text-gray-500 hover:text-gray-700'
+                  ? 'border-primary text-blue-600 bg-blue-50'
+                  : 'border-transparent text-muted-foreground hover:text-gray-700'
               }`}
             >
               <Share2 className="w-4 h-4 inline mr-2" />
@@ -248,12 +248,12 @@ export default function ShareModal({
               
               {/* Custom Message */}
               <div className="mb-4">
-                <label className="block text-xs text-gray-500 mb-2">Add a message (optional)</label>
+                <label className="block text-xs text-muted-foreground mb-2">Add a message (optional)</label>
                 <textarea
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
                   placeholder={`Check out this ${content.type}: "${content.title}"`}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary"
                   rows={2}
                 />
               </div>
@@ -261,7 +261,7 @@ export default function ShareModal({
               {/* Study Circles List */}
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {studyCircles.length === 0 ? (
-                  <p className="text-gray-500 text-center py-4">No study circles found</p>
+                  <p className="text-muted-foreground text-center py-4">No study circles found</p>
                 ) : (
                   studyCircles.map((circle) => (
                     <button
@@ -271,18 +271,18 @@ export default function ShareModal({
                       className="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">
                           {circle.name[0]}
                         </div>
                         <div className="text-left">
                           <p className="font-medium text-gray-900">{circle.name}</p>
-                          <p className="text-xs text-gray-500">{circle.member_count} members</p>
+                          <p className="text-xs text-muted-foreground">{circle.member_count} members</p>
                         </div>
                       </div>
                       {sharing === circle.id ? (
-                        <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                       ) : (
-                        <Send className="w-4 h-4 text-gray-400" />
+                        <Send className="w-4 h-4 text-muted-foreground" />
                       )}
                     </button>
                   ))
@@ -297,12 +297,12 @@ export default function ShareModal({
               
               {/* Custom Message */}
               <div className="mb-4">
-                <label className="block text-xs text-gray-500 mb-2">Add a message (optional)</label>
+                <label className="block text-xs text-muted-foreground mb-2">Add a message (optional)</label>
                 <textarea
                   value={customMessage}
                   onChange={(e) => setCustomMessage(e.target.value)}
                   placeholder={`Hey! Check out this ${content.type}: "${content.title}"`}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary"
                   rows={2}
                 />
               </div>
@@ -310,7 +310,7 @@ export default function ShareModal({
               {/* Contacts List */}
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {contacts.length === 0 ? (
-                  <p className="text-gray-500 text-center py-4">No contacts found</p>
+                  <p className="text-muted-foreground text-center py-4">No contacts found</p>
                 ) : (
                   contacts.map((contact) => (
                     <button
@@ -320,7 +320,7 @@ export default function ShareModal({
                       className="w-full flex items-center justify-between p-3 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-gradient-to-br from-green-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold">
+                        <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white font-bold">
                           {contact.avatar ? (
                             <img src={contact.avatar} alt="" className="w-full h-full rounded-full object-cover" />
                           ) : (
@@ -332,9 +332,9 @@ export default function ShareModal({
                         </div>
                       </div>
                       {sharing === contact.id ? (
-                        <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+                        <div className="w-5 h-5 border-2 border-primary border-t-transparent rounded-full animate-spin" />
                       ) : (
-                        <Send className="w-4 h-4 text-gray-400" />
+                        <Send className="w-4 h-4 text-muted-foreground" />
                       )}
                     </button>
                   ))
@@ -355,14 +355,14 @@ export default function ShareModal({
                     type="text"
                     value={shareUrl}
                     readOnly
-                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-sm text-gray-600 focus:outline-none"
+                    className="flex-1 px-3 py-2 border border-gray-300 rounded-lg bg-gray-50 text-sm text-muted-foreground focus:outline-none"
                   />
                   <button
                     onClick={handleCopyLink}
                     className={`px-4 py-2 rounded-lg font-medium text-sm transition-colors ${
                       copied
                         ? 'bg-green-100 text-green-700 border border-green-200'
-                        : 'bg-blue-600 text-white hover:bg-blue-700'
+                        : 'bg-primary text-white hover:bg-primary'
                     }`}
                   >
                     {copied ? (
@@ -409,13 +409,13 @@ export default function ShareModal({
         </div>
 
         {/* Network Effects Message */}
-        <div className="p-6 bg-gradient-to-r from-blue-50 to-purple-50 rounded-b-xl">
+        <div className="p-6 bg-primary-soft rounded-b-xl">
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mb-3">
-              <Users className="w-5 h-5 text-white" />
+            <div className="inline-flex items-center justify-center w-10 h-10 bg-primary rounded-full mb-3 text-white">
+              <Users className="w-5 h-5 text-foreground" />
             </div>
             <h4 className="font-semibold text-gray-900 mb-1">Spread the Knowledge!</h4>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted-foreground">
               When you share great content, you help build a stronger learning community. 
               Every share helps someone discover something new! 🚀
             </p>

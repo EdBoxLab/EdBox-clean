@@ -1,3 +1,4 @@
+import { getCompetency } from '@/lib/competency';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { getPostHogClient } from '@/lib/posthog-server';
@@ -18,32 +19,19 @@ export async function POST(request: NextRequest) {
         }
 
         const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/$/, '');
-        // Fetch competency data
-        const competencyResponse = await fetch(`${baseUrl}/api/competency/track`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ skillGraphId }),
-        });
+        const competencyData = await getCompetency(supabase, user.id, skillGraphId);
 
-        const competencyData = await competencyResponse.json();
+        if (!competencyData) {
+            return NextResponse.json({ error: 'Skill graph not found' }, { status: 404 });
+        }
 
-        if (!competencyData.success || !competencyData.summary.eligibleForCertificate) {
+        if (!competencyData.summary.eligibleForCertificate) {
             return NextResponse.json({
                 error: 'Not eligible for certificate. Complete at least 80% of skills with mastery.',
             }, { status: 400 });
         }
 
-        // Fetch skill graph details
-        const { data: graph } = await supabase
-            .from('skill_graphs')
-            .select('*')
-            .eq('id', skillGraphId)
-            .eq('user_id', user.id)
-            .single();
-
-        if (!graph) {
-            return NextResponse.json({ error: 'Skill graph not found' }, { status: 404 });
-        }
+        const { graph } = competencyData;
 
         // Fetch user profile
         const { data: profile } = await supabase
@@ -53,7 +41,7 @@ export async function POST(request: NextRequest) {
             .single();
 
         // Generate certificate
-        const certificateId = `cert_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+        const certificateId = `cert_${crypto.randomUUID()}`;
         const certificate = {
             id: certificateId,
             userId: user.id,

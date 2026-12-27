@@ -1,3 +1,4 @@
+/** @jest-environment node */
 jest.mock('@/lib/supabase/server', () => ({
   createSupabaseServerClient: jest.fn(() => ({
     auth: { getUser: jest.fn().mockResolvedValue({ data: { user: { id: 'user-1' } } }) },

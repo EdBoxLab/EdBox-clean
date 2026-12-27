@@ -130,31 +130,31 @@ export const GeneratingView = () => {
     return (
         <div className="flex flex-col items-center justify-center min-h-[500px] text-center space-y-10 max-w-2xl mx-auto">
             <div className="relative">
-                <motion.div className="absolute inset-0 bg-indigo-500/20 rounded-full blur-[60px]" animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }} transition={{ duration: 4, repeat: Infinity }} />
+                <motion.div className="absolute inset-0 bg-primary/20 rounded-full blur-[60px]" animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.6, 0.3] }} transition={{ duration: 4, repeat: Infinity }} />
                 <div className="relative z-10 flex flex-col items-center">
                     <div className="relative w-24 h-24 mb-6">
-                        <Loader2 className="w-full h-full text-indigo-500 animate-spin" />
-                        <div className="absolute inset-0 flex items-center justify-center"><Zap className="w-8 h-8 text-indigo-400 animate-pulse" /></div>
+                        <Loader2 className="w-full h-full text-primary0 animate-spin" />
+                        <div className="absolute inset-0 flex items-center justify-center"><Zap className="w-8 h-8 text-primary animate-pulse" /></div>
                     </div>
-                    <AnimatePresence mode="wait"><motion.h2 key={statusIndex} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">{statusMessages[statusIndex]}</motion.h2></AnimatePresence>
-                    <p className="text-zinc-500 mt-2 text-sm italic">Sit tight, we're doing the heavy lifting...</p>
+                    <AnimatePresence mode="wait"><motion.h2 key={statusIndex} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="text-2xl font-bold text-foreground">{statusMessages[statusIndex]}</motion.h2></AnimatePresence>
+                    <p className="text-muted-foreground mt-2 text-sm italic">Sit tight, we're doing the heavy lifting...</p>
                 </div>
             </div>
             <div className="w-full max-w-md space-y-4">
-                <div className="h-1.5 w-full bg-zinc-800 rounded-full overflow-hidden"><motion.div className="h-full bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 w-full" animate={{ x: ["-100%", "100%"] }} transition={{ duration: 3, repeat: Infinity, ease: "linear" }} /></div>
+                <div className="h-1.5 w-full bg-muted rounded-full overflow-hidden"><motion.div className="h-full bg-primary w-full" animate={{ x: ["-100%", "100%"] }} transition={{ duration: 3, repeat: Infinity, ease: "linear" }} /></div>
                 <div className="grid grid-cols-2 gap-3">{statusMessages.slice(0, 4).map((_, i) => (
-                    <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-zinc-900/50 border border-zinc-800/50">
-                        <div className={`w-1.5 h-1.5 rounded-full ${i <= statusIndex ? 'bg-indigo-500' : 'bg-zinc-700'}`} />
-                        <span className={`text-[10px] uppercase tracking-wider font-bold ${i <= statusIndex ? 'text-indigo-400' : 'text-zinc-600'}`}>{i === statusIndex ? 'In Progress' : i < statusIndex ? 'Complete' : 'Pending'}</span>
+                    <div key={i} className="flex items-center gap-2 px-3 py-2 rounded-lg bg-card border border-border">
+                        <div className={`w-1.5 h-1.5 rounded-full ${i <= statusIndex ? 'bg-primary' : 'bg-accent'}`} />
+                        <span className={`text-xs font-bold ${i <= statusIndex ? 'text-primary' : 'text-muted-foreground'}`}>{i === statusIndex ? 'In Progress' : i < statusIndex ? 'Complete' : 'Pending'}</span>
                     </div>
                 ))}</div>
             </div>
-            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full bg-indigo-600/5 border border-indigo-500/10 rounded-3xl p-6 relative overflow-hidden group">
-                <div className="absolute top-0 right-0 p-3 opacity-20"><Info className="w-12 h-12 text-indigo-500" /></div>
+            <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="w-full bg-primary/5 border border-primary/10 rounded-3xl p-6 relative overflow-hidden group">
+                <div className="absolute top-0 right-0 p-3 opacity-20"><Info className="w-12 h-12 text-primary0" /></div>
                 <div className="relative z-10 flex flex-col items-center">
-                    <span className="text-[10px] font-bold text-indigo-400 uppercase tracking-widest mb-4 flex items-center gap-2"><Zap className="w-3 h-3" /> Pro Study Hack</span>
-                    <AnimatePresence mode="wait"><motion.div key={hackIndex} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col items-center gap-4"><div className="p-3 bg-indigo-500/10 rounded-2xl text-indigo-400">{studyHacks[hackIndex].icon}</div><p className="text-zinc-300 font-medium leading-relaxed max-w-[320px]">{studyHacks[hackIndex].tip}</p></motion.div></AnimatePresence>
-                    <div className="flex gap-1.5 mt-6">{studyHacks.map((_, i) => (<div key={i} className={`h-1 rounded-full transition-all duration-500 ${i === hackIndex ? 'w-6 bg-indigo-500' : 'w-1.5 bg-zinc-800'}`} />))}</div>
+                    <span className="text-xs font-bold text-primary mb-4 flex items-center gap-2"><Zap className="w-3 h-3" /> Pro Study Hack</span>
+                    <AnimatePresence mode="wait"><motion.div key={hackIndex} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="flex flex-col items-center gap-4"><div className="p-3 bg-primary/10 rounded-2xl text-primary">{studyHacks[hackIndex].icon}</div><p className="text-foreground font-medium leading-relaxed max-w-[320px]">{studyHacks[hackIndex].tip}</p></motion.div></AnimatePresence>
+                    <div className="flex gap-1.5 mt-6">{studyHacks.map((_, i) => (<div key={i} className={`h-1 rounded-full transition-all duration-500 ${i === hackIndex ? 'w-6 bg-primary' : 'w-1.5 bg-muted'}`} />))}</div>
                 </div>
             </motion.div>
         </div>
@@ -166,13 +166,13 @@ export const FlashcardItem = ({ card }: { card: any }) => {
     return (
         <div className="h-80 perspective-1000 cursor-pointer group" onClick={() => setIsFlipped(!isFlipped)}>
             <motion.div className="relative w-full h-full" transition={{ duration: 0.6, type: 'spring', stiffness: 260, damping: 20 }} animate={{ rotateY: isFlipped ? 180 : 0 }} style={{ transformStyle: 'preserve-3d' }}>
-                <div className="absolute inset-0 w-full h-full backface-hidden bg-zinc-950 border border-zinc-800 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-2xl" style={{ backfaceVisibility: 'hidden' }}>
-                    <div className="absolute top-4 left-4 text-[10px] uppercase font-bold text-indigo-400">Front</div>
-                    <p className="font-bold text-xl text-white leading-tight break-words">{card.front || card.question}</p>
+                <div className="absolute inset-0 w-full h-full backface-hidden bg-background border border-border rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-lg" style={{ backfaceVisibility: 'hidden' }}>
+                    <div className="absolute top-4 left-4 text-xs font-bold text-primary">Front</div>
+                    <p className="font-bold text-xl text-foreground leading-tight break-words">{card.front || card.question}</p>
                 </div>
-                <div className="absolute inset-0 w-full h-full backface-hidden bg-indigo-950 border border-indigo-500/30 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-2xl" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
-                    <div className="absolute top-4 left-4 text-[10px] uppercase font-bold text-indigo-300">Back</div>
-                    <p className="font-medium text-lg text-indigo-50 leading-relaxed break-words">{card.back || card.answer}</p>
+                <div className="absolute inset-0 w-full h-full backface-hidden bg-indigo-950 border border-primary/30 rounded-2xl p-6 flex flex-col items-center justify-center text-center shadow-lg" style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+                    <div className="absolute top-4 left-4 text-xs font-bold text-primary">Back</div>
+                    <p className="font-medium text-lg text-primary leading-relaxed break-words">{card.back || card.answer}</p>
                 </div>
             </motion.div>
         </div>
@@ -317,7 +317,7 @@ export function StudyKitContent({ kitId: propKitId, embedded = false }: StudyKit
     if (!mounted) return null;
 
     return (
-        <div className={`w-full ${embedded ? '' : 'min-h-screen bg-transparent text-white p-0'}`}>
+        <div className={`w-full ${embedded ? '' : 'min-h-screen bg-transparent text-foreground p-0'}`}>
             <AnimatePresence mode="wait">
                 {currentStep === 'generating' ? <GeneratingView /> : (
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="max-w-7xl mx-auto">
@@ -340,11 +340,11 @@ export function StudyKitContent({ kitId: propKitId, embedded = false }: StudyKit
                                     {activeTab === 'quizzes' && (
                                         <div className="space-y-4">
                                             {getDisplayContent()?.quizzes?.map((q: any, i: number) => (
-                                                <div key={i} className="p-6 bg-zinc-900/50 rounded-2xl border border-zinc-800">
+                                                <div key={i} className="p-6 bg-card rounded-2xl border border-border">
                                                     <p className="text-lg font-medium mb-4">{q.question}</p>
                                                     <div className="grid gap-2">
                                                         {q.options?.map((o: any, oi: number) => (
-                                                            <div key={oi} className="p-3 rounded-xl bg-zinc-950/50 border border-zinc-800">
+                                                            <div key={oi} className="p-3 rounded-xl bg-background border border-border">
                                                                 {o}
                                                             </div>
                                                         ))}
@@ -363,7 +363,7 @@ export function StudyKitContent({ kitId: propKitId, embedded = false }: StudyKit
                                     )}
 
                                     {activeTab === 'notes' && (
-                                        <div className="p-8 bg-zinc-900/50 rounded-3xl border border-zinc-800 prose prose-invert max-w-none">
+                                        <div className="p-8 bg-card rounded-3xl border border-border prose max-w-none">
                                             <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                                 {getDisplayContent()?.notes?.[activeNoteType] || 'No notes available'}
                                             </ReactMarkdown>
@@ -373,11 +373,11 @@ export function StudyKitContent({ kitId: propKitId, embedded = false }: StudyKit
                             </div>
                         ) : (
                             <div className="flex flex-col items-center justify-center py-20 text-center">
-                                <Brain className="w-20 h-20 text-indigo-500 mb-6 opacity-20" />
+                                <Brain className="w-20 h-20 text-primary0 mb-6 opacity-20" />
                                 <h2 className="text-2xl font-bold mb-2">No Content Available</h2>
-                                <p className="text-zinc-500 max-w-sm mb-8">This study kit doesn't have any generated content or it's still being processed.</p>
+                                <p className="text-muted-foreground max-w-sm mb-8">This study kit doesn't have any generated content or it's still being processed.</p>
                                 {!embedded && (
-                                    <Button onClick={() => router.push('/tools/study-kit')} className="bg-indigo-600 hover:bg-indigo-500">
+                                    <Button onClick={() => router.push('/tools/study-kit')} className="bg-primary hover:bg-primary">
                                         Create New Kit
                                     </Button>
                                 )}

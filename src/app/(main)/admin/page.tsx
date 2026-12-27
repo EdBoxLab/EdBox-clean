@@ -608,7 +608,7 @@ export default function AdminDashboard() {
                       }
                     }}
                     disabled={actionLoading === editingSetting.key}
-                    className="w-full py-4 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 rounded-2xl font-black text-lg transition-all shadow-xl shadow-purple-900/40 flex items-center justify-center gap-3"
+                    className="w-full py-4 bg-purple-600 hover:bg-purple-500 disabled:bg-purple-800 rounded-2xl font-black text-lg transition-all shadow-xl shadow-purple-900/40 flex items-center justify-center gap-3 text-white"
                   >
                     {actionLoading === editingSetting.key ? <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" /> : <Save className="w-6 h-6" />}
                     Commit Configuration

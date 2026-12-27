@@ -25,12 +25,12 @@ export const LearningContent: React.FC<LearningContentProps> = ({ content, onCom
                 animate={{ opacity: 1, y: 0 }}
                 className="text-center"
             >
-                <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-500/10 rounded-full mb-4">
-                    <Clock className="w-4 h-4 text-indigo-400" />
-                    <span className="text-sm text-indigo-400">{content.estimatedReadTime} min read</span>
+                <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-4">
+                    <Clock className="w-4 h-4 text-primary" />
+                    <span className="text-sm text-primary">{content.estimatedReadTime} min read</span>
                 </div>
-                <h2 className="text-3xl font-bold text-white mb-4">Let's Learn!</h2>
-                <p className="text-gray-400">Take your time to understand these concepts before practicing</p>
+                <h2 className="text-3xl font-bold text-foreground mb-4">Let's Learn!</h2>
+                <p className="text-muted-foreground">Take your time to understand these concepts before practicing</p>
             </motion.div>
 
             {/* Introduction */}
@@ -38,13 +38,13 @@ export const LearningContent: React.FC<LearningContentProps> = ({ content, onCom
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.1 }}
-                className="p-6 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 rounded-2xl border border-indigo-500/20"
+                className="p-6 bg-primary-soft rounded-2xl border border-primary/20"
             >
                 <div className="flex items-start gap-3">
-                    <BookOpen className="w-6 h-6 text-indigo-400 mt-1 shrink-0" />
+                    <BookOpen className="w-6 h-6 text-primary mt-1 shrink-0" />
                     <div>
-                        <h3 className="text-xl font-bold text-white mb-2">Why This Matters</h3>
-                        <p className="text-gray-300 leading-relaxed">{content.introduction}</p>
+                        <h3 className="text-xl font-bold text-foreground mb-2">Why This Matters</h3>
+                        <p className="text-foreground leading-relaxed">{content.introduction}</p>
                     </div>
                 </div>
             </motion.div>
@@ -56,17 +56,17 @@ export const LearningContent: React.FC<LearningContentProps> = ({ content, onCom
                 transition={{ delay: 0.2 }}
                 className="space-y-4"
             >
-                <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-                    <Lightbulb className="w-6 h-6 text-yellow-400" />
+                <h3 className="text-2xl font-bold text-foreground flex items-center gap-2">
+                    <Lightbulb className="w-6 h-6 text-yellow-700" />
                     Core Concepts
                 </h3>
                 {content.concepts.map((concept, index) => (
                     <div
                         key={index}
-                        className="p-5 bg-gray-800 rounded-xl border border-gray-700 hover:border-indigo-500/50 transition-colors"
+                        className="p-5 bg-muted rounded-xl border border-border hover:border-primary/50 transition-colors"
                     >
-                        <h4 className="text-lg font-bold text-white mb-2">{concept.title}</h4>
-                        <p className="text-gray-300 leading-relaxed">{concept.explanation}</p>
+                        <h4 className="text-lg font-bold text-foreground mb-2">{concept.title}</h4>
+                        <p className="text-foreground leading-relaxed">{concept.explanation}</p>
                     </div>
                 ))}
             </motion.div>
@@ -79,22 +79,22 @@ export const LearningContent: React.FC<LearningContentProps> = ({ content, onCom
                     transition={{ delay: 0.3 }}
                     className="space-y-4"
                 >
-                    <h3 className="text-2xl font-bold text-white flex items-center gap-2">
-                        <CheckCircle className="w-6 h-6 text-green-400" />
+                    <h3 className="text-2xl font-bold text-foreground flex items-center gap-2">
+                        <CheckCircle className="w-6 h-6 text-green-700" />
                         Practical Examples
                     </h3>
                     {content.examples.map((example, index) => (
                         <div
                             key={index}
-                            className="p-5 bg-gray-800 rounded-xl border border-gray-700"
+                            className="p-5 bg-muted rounded-xl border border-border"
                         >
-                            <h4 className="text-lg font-bold text-white mb-3">{example.title}</h4>
+                            <h4 className="text-lg font-bold text-foreground mb-3">{example.title}</h4>
                             {example.code && (
-                                <pre className="p-4 bg-gray-900 rounded-lg mb-3 overflow-x-auto">
-                                    <code className="text-sm text-green-400">{example.code}</code>
+                                <pre className="p-4 bg-card rounded-lg mb-3 overflow-x-auto">
+                                    <code className="text-sm text-green-700">{example.code}</code>
                                 </pre>
                             )}
-                            <p className="text-gray-300 leading-relaxed">{example.explanation}</p>
+                            <p className="text-foreground leading-relaxed">{example.explanation}</p>
                         </div>
                     ))}
                 </motion.div>
@@ -108,14 +108,14 @@ export const LearningContent: React.FC<LearningContentProps> = ({ content, onCom
                     transition={{ delay: 0.4 }}
                     className="p-6 bg-red-500/10 rounded-2xl border border-red-500/20"
                 >
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2 mb-4">
-                        <AlertCircle className="w-6 h-6 text-red-400" />
+                    <h3 className="text-xl font-bold text-foreground flex items-center gap-2 mb-4">
+                        <AlertCircle className="w-6 h-6 text-red-700" />
                         Common Pitfalls to Avoid
                     </h3>
                     <ul className="space-y-2">
                         {content.pitfalls.map((pitfall, index) => (
-                            <li key={index} className="flex items-start gap-2 text-gray-300">
-                                <span className="text-red-400 mt-1">⚠️</span>
+                            <li key={index} className="flex items-start gap-2 text-foreground">
+                                <span className="text-red-700 mt-1">⚠️</span>
                                 <span>{pitfall}</span>
                             </li>
                         ))}
@@ -131,14 +131,14 @@ export const LearningContent: React.FC<LearningContentProps> = ({ content, onCom
                     transition={{ delay: 0.5 }}
                     className="p-6 bg-green-500/10 rounded-2xl border border-green-500/20"
                 >
-                    <h3 className="text-xl font-bold text-white flex items-center gap-2 mb-4">
-                        <Lightbulb className="w-6 h-6 text-green-400" />
+                    <h3 className="text-xl font-bold text-foreground flex items-center gap-2 mb-4">
+                        <Lightbulb className="w-6 h-6 text-green-700" />
                         Quick Tips
                     </h3>
                     <ul className="space-y-2">
                         {content.tips.map((tip, index) => (
-                            <li key={index} className="flex items-start gap-2 text-gray-300">
-                                <span className="text-green-400 mt-1">💡</span>
+                            <li key={index} className="flex items-start gap-2 text-foreground">
+                                <span className="text-green-700 mt-1">💡</span>
                                 <span>{tip}</span>
                             </li>
                         ))}
@@ -155,7 +155,7 @@ export const LearningContent: React.FC<LearningContentProps> = ({ content, onCom
             >
                 <button
                     onClick={onComplete}
-                    className="px-8 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl font-bold text-lg transition-all shadow-lg hover:shadow-indigo-500/50"
+                    className="px-8 py-4 bg-primary text-white rounded-xl font-bold text-lg transition-all shadow-lg "
                 >
                     I'm Ready to Practice! 🚀
                 </button>

@@ -53,7 +53,7 @@ export default function UnavailablePage() {
           >
             <button
               onClick={() => router.push('/dashboard')}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#3B82F6] hover:bg-[#2563EB] text-white font-semibold rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#3B82F6] hover:bg-[#2563EB] text-foreground font-semibold rounded-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
             >
               <ArrowLeft className="w-5 h-5" />
               Return to Dashboard

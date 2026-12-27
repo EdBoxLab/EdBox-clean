@@ -1,3 +1,4 @@
+/** @jest-environment node */
 export {};
 
 jest.mock('next/server', () => ({

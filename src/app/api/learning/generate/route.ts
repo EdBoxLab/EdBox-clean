@@ -1,8 +1,12 @@
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { generateWithFallback, cleanJsonResponse } from '@/lib/ai-providers';
 
 export async function POST(request: NextRequest) {
     try {
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
         const { skillId, skillTitle, skillDescription, engine, level } = await request.json();
 
         if (!skillId || !skillTitle) {

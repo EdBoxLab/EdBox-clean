@@ -83,15 +83,15 @@ export function GenieSidePanel({ isOpen, onClose, contextText }: GenieSidePanelP
                         animate={{ x: 0 }}
                         exit={{ x: '100%' }}
                         transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="fixed right-0 top-0 bottom-0 w-full sm:w-[400px] bg-zinc-950 border-l border-zinc-800 shadow-2xl z-[70] flex flex-col"
+                        className="fixed right-0 top-0 bottom-0 w-full sm:w-[400px] bg-background border-l border-border shadow-2xl z-[70] flex flex-col"
                     >
                         {/* Header */}
-                        <div className="p-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/50">
-                            <div className="flex items-center gap-2 text-indigo-400 font-bold">
+                        <div className="p-4 border-b border-border flex items-center justify-between bg-card">
+                            <div className="flex items-center gap-2 text-primary font-bold">
                                 <Sparkles className="w-4 h-4" />
                                 <span>Genie Explains</span>
                             </div>
-                            <button onClick={onClose} className="p-2 hover:bg-zinc-800 rounded-lg transition text-zinc-400 hover:text-white">
+                            <button onClick={onClose} className="p-2 hover:bg-muted rounded-lg transition text-muted-foreground hover:text-foreground">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -99,21 +99,21 @@ export function GenieSidePanel({ isOpen, onClose, contextText }: GenieSidePanelP
                         {/* Content */}
                         <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
                             <div className="mb-6">
-                                <h4 className="text-xs uppercase tracking-widest text-zinc-500 font-bold mb-2 flex items-center gap-2">
+                                <h4 className="text-xs text-muted-foreground font-bold mb-2 flex items-center gap-2">
                                     <BookOpen className="w-3 h-3" /> Selected Context
                                 </h4>
-                                <div className="p-3 bg-zinc-900 rounded-lg border-l-2 border-indigo-500 text-zinc-300 text-sm italic">
+                                <div className="p-3 bg-card rounded-lg border-l-2 border-primary text-foreground text-sm italic">
                                     "{contextText}"
                                 </div>
                             </div>
 
                             {isLoading ? (
-                                <div className="flex flex-col items-center justify-center py-12 text-zinc-500 gap-3">
-                                    <Loader2 className="w-8 h-8 animate-spin text-indigo-500" />
+                                <div className="flex flex-col items-center justify-center py-12 text-muted-foreground gap-3">
+                                    <Loader2 className="w-8 h-8 animate-spin text-primary0" />
                                     <p className="text-sm">Consulting the library...</p>
                                 </div>
                             ) : (
-                                <div className="prose prose-invert prose-sm max-w-none">
+                                <div className="prose prose-sm max-w-none">
                                     <ReactMarkdown remarkPlugins={[remarkGfm]}>
                                         {explanation}
                                     </ReactMarkdown>

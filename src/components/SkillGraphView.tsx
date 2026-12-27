@@ -87,11 +87,11 @@ export const SkillGraphView: React.FC<SkillGraphViewProps> = ({
             case 'mastered':
                 return { bg: 'from-emerald-500/20 to-green-500/20', border: 'border-emerald-500', glow: 'shadow-emerald-500/50' };
             case 'in-progress':
-                return { bg: 'from-indigo-500/20 to-purple-500/20', border: 'border-indigo-500', glow: 'shadow-indigo-500/50' };
+                return { bg: 'from-indigo-500/20 to-purple-500/20', border: 'border-primary', glow: '' };
             case 'available':
-                return { bg: 'from-blue-500/10 to-cyan-500/10', border: 'border-blue-500/50', glow: 'shadow-blue-500/30' };
+                return { bg: 'from-blue-500/10 to-cyan-500/10', border: 'border-primary/50', glow: '' };
             default:
-                return { bg: 'from-zinc-800/50 to-zinc-900/50', border: 'border-zinc-700', glow: 'shadow-zinc-700/20' };
+                return { bg: 'from-zinc-800/50 to-zinc-900/50', border: 'border-border', glow: 'shadow-zinc-700/20' };
         }
     };
 
@@ -159,7 +159,7 @@ export const SkillGraphView: React.FC<SkillGraphViewProps> = ({
     const nodeRadius = nodeSize / 2;
 
     return (
-        <div ref={containerRef} className="relative w-full bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 rounded-2xl border border-zinc-800 overflow-hidden">
+        <div ref={containerRef} className="relative w-full bg-card rounded-2xl border border-border overflow-hidden">
             <div className="absolute inset-0 opacity-5">
                 <div className="absolute inset-0" style={{
                     backgroundImage: 'radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.15) 1px, transparent 0)',
@@ -203,15 +203,15 @@ export const SkillGraphView: React.FC<SkillGraphViewProps> = ({
                                 whileHover={unlocked ? { scale: 1.05 } : {}}
                                 whileTap={unlocked ? { scale: 0.95 } : {}}
                                 className={`
-                  relative w-full h-full rounded-full border-2 backdrop-blur-md
+                  relative w-full h-full rounded-full border-2 
                   transition-all duration-300 overflow-hidden group
                   ${unlocked ? 'cursor-pointer' : 'cursor-not-allowed opacity-60'}
-                  ${colors.border} bg-gradient-to-br ${colors.bg}
-                  ${hoveredNode === node.id ? `shadow-2xl ${colors.glow}` : 'shadow-lg shadow-black/20'}
+                  ${colors.border} bg-primary-soft ${colors.bg}
+                  ${hoveredNode === node.id ? `shadow-2xl ${colors.glow}` : 'shadow-lg '}
                 `}
                             >
                                 {unlocked && (
-                                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
+                                    <div className="absolute inset-0 bg-primary-soft -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
                                 )}
 
                                 {status === 'available' && (
@@ -228,22 +228,22 @@ export const SkillGraphView: React.FC<SkillGraphViewProps> = ({
                                 <div className="relative z-10 p-2 md:p-4 flex flex-col items-center justify-center h-full text-center">
                                     <div className={`mb-1 ${status === 'locked' ? 'opacity-40' : ''}`}>
                                         {status === 'mastered' ? (
-                                            <CheckCircle2 className={`${isMobile ? 'w-5 h-5' : 'w-8 h-8'} text-emerald-400`} />
+                                            <CheckCircle2 className={`${isMobile ? 'w-5 h-5' : 'w-8 h-8'} text-emerald-700`} />
                                         ) : status === 'locked' ? (
-                                            <Lock className={`${isMobile ? 'w-5 h-5' : 'w-8 h-8'} text-zinc-500`} />
+                                            <Lock className={`${isMobile ? 'w-5 h-5' : 'w-8 h-8'} text-muted-foreground`} />
                                         ) : (
                                             <GenieIcon className={`${isMobile ? 'w-5 h-5' : 'w-8 h-8'}`} />
                                         )}
                                     </div>
 
-                                    <h3 className={`${isMobile ? 'text-[10px]' : 'text-sm'} font-bold mb-1 line-clamp-2 px-1 ${status === 'locked' ? 'text-zinc-500' : 'text-white'
+                                    <h3 className={`${isMobile ? 'text-xs' : 'text-sm'} font-bold mb-1 line-clamp-2 px-1 ${status === 'locked' ? 'text-muted-foreground' : 'text-foreground'
                                         }`}>
                                         {node.title}
                                     </h3>
 
-                                    <span className={`${isMobile ? 'text-[8px] px-1 py-0.5' : 'text-xs px-2 py-0.5'} rounded-full ${status === 'locked'
-                                        ? 'bg-zinc-800 text-zinc-600'
-                                        : 'bg-white/10 text-zinc-300'
+                                    <span className={`${isMobile ? 'text-xs px-1 py-0.5' : 'text-xs px-2 py-0.5'} rounded-full ${status === 'locked'
+                                        ? 'bg-muted text-muted-foreground'
+                                        : 'bg-muted text-foreground'
                                         }`}>
                                         {node.level}
                                     </span>
@@ -276,10 +276,10 @@ export const SkillGraphView: React.FC<SkillGraphViewProps> = ({
                                                 initial={{ opacity: 0, y: 10 }}
                                                 animate={{ opacity: 1, y: 0 }}
                                                 exit={{ opacity: 0, y: 10 }}
-                                                className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-64 bg-zinc-900 border border-zinc-700 rounded-lg p-3 shadow-2xl z-50 pointer-events-none"
+                                                className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-64 bg-card border border-border rounded-lg p-3 shadow-2xl z-50 pointer-events-none"
                                             >
-                                                <p className="text-xs text-zinc-300 mb-2">{node.description}</p>
-                                                <div className="flex items-center gap-3 text-xs text-zinc-400">
+                                                <p className="text-xs text-foreground mb-2">{node.description}</p>
+                                                <div className="flex items-center gap-3 text-xs text-muted-foreground">
                                                     <div className="flex items-center gap-1">
                                                         <Clock className="w-3 h-3" />
                                                         <span>{node.estimatedMinutes}m</span>
@@ -299,23 +299,23 @@ export const SkillGraphView: React.FC<SkillGraphViewProps> = ({
                 })}
             </div>
 
-            <div className="absolute bottom-2 md:bottom-4 right-2 md:right-4 bg-zinc-900/80 backdrop-blur-md border border-zinc-800 rounded-lg p-2 md:p-3 text-xs">
+            <div className="absolute bottom-2 md:bottom-4 right-2 md:right-4 bg-card border border-border rounded-lg p-2 md:p-3 text-xs">
                 <div className="flex flex-col md:flex-row gap-2 md:gap-4">
                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-gradient-to-br from-emerald-500/20 to-green-500/20 border border-emerald-500" />
-                        <span className="text-zinc-400 text-[10px] md:text-xs">Mastered</span>
+                        <div className="w-3 h-3 rounded-full bg-primary-soft border border-emerald-500" />
+                        <span className="text-muted-foreground text-xs md:text-xs">Mastered</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500" />
-                        <span className="text-zinc-400 text-[10px] md:text-xs">In Progress</span>
+                        <div className="w-3 h-3 rounded-full bg-primary-soft border border-primary" />
+                        <span className="text-muted-foreground text-xs md:text-xs">In Progress</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-gradient-to-br from-blue-500/10 to-cyan-500/10 border border-blue-500/50" />
-                        <span className="text-zinc-400 text-[10px] md:text-xs">Available</span>
+                        <div className="w-3 h-3 rounded-full bg-primary-soft border border-primary/50" />
+                        <span className="text-muted-foreground text-xs md:text-xs">Available</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-gradient-to-br from-zinc-800/50 to-zinc-900/50 border border-zinc-700" />
-                        <span className="text-zinc-400 text-[10px] md:text-xs">Locked</span>
+                        <div className="w-3 h-3 rounded-full bg-card border border-border" />
+                        <span className="text-muted-foreground text-xs md:text-xs">Locked</span>
                     </div>
                 </div>
             </div>

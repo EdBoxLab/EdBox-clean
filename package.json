@@ -3,13 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbo",
-    "build": "next build --webpack",
+    "dev": "node scripts/build-widget-runtime.mjs && next dev --turbo",
+    "build": "node scripts/build-widget-runtime.mjs && next build --webpack",
     "start": "next start",
     "lint": "eslint",
     "type-check": "tsc --noEmit",
     "test": "jest",
-    "vercel-build": "next build       --webpack"
+    "vercel-build": "node scripts/build-widget-runtime.mjs && next build --webpack",
+    "local": "node scripts/local.mjs",
+    "build:widgets": "node scripts/build-widget-runtime.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.40.0",
@@ -50,6 +52,7 @@
     "mermaid": "^11.12.2",
     "next": "^16.2.0",
     "office-text-extractor": "^4.0.0",
+    "p-limit": "^3.1.0",
     "pdf-parse": "^1.1.1",
     "posthog-js": "^1.310.1",
     "posthog-node": "^5.18.0",
@@ -71,7 +74,13 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
+    "@babel/standalone": "^7.28.5",
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-pgvector": "^0.2.0",
+    "@electric-sql/pglite-socket": "^0.3.5",
+    "@tailwindcss/browser": "^4.2.2",
     "@tailwindcss/postcss": "^4",
+    "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^6.4.2",
     "@testing-library/react": "^16.0.0",
     "@types/jest": "^30.0.0",
@@ -83,6 +92,7 @@
     "@vitejs/plugin-react": "^5.0.0",
     "babel-plugin-react-compiler": "1.0.0",
     "baseline-browser-mapping": "^2.9.19",
+    "esbuild": "^0.27.4",
     "eslint": "^9",
     "eslint-config-next": "16.0.3",
     "fast-check": "^4.4.0",

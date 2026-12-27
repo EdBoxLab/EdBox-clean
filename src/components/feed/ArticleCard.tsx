@@ -71,18 +71,18 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
 
     return (
         <div className="w-full text-center flex flex-col justify-center items-center h-full px-2 sm:px-4 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-900/20 via-transparent to-purple-900/20" />
-            <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500" />
+            <div className="absolute inset-0 bg-primary-soft " />
+            <div className="absolute top-0 left-0 w-full h-1 bg-primary " />
 
             <motion.div
                 initial={{ y: -30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4"
             >
-                <div className="p-2 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full">
-                    <FileText className="w-5 h-5 text-white" />
+                <div className="p-2 bg-primary rounded-full text-white">
+                    <FileText className="w-5 h-5 text-foreground" />
                 </div>
-                <div className="flex items-center gap-4 text-xs text-gray-400">
+                <div className="flex items-center gap-4 text-xs text-muted-foreground">
                     <div className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         <span>3 min read</span>
@@ -99,7 +99,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
                     transition={{ delay: 0.2 }}
-                    className="w-full max-w-[280px] sm:max-w-sm mb-3 sm:mb-4 rounded-xl overflow-hidden shadow-2xl ring-2 ring-indigo-500/20"
+                    className="w-full max-w-[280px] sm:max-w-sm mb-3 sm:mb-4 rounded-xl overflow-hidden shadow-2xl ring-2 ring-primary/20"
                 >
                     <CardImage
                         generationState={item.imageGenerationState}
@@ -113,7 +113,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                 initial={{ y: 20, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.3 }}
-                className="text-base sm:text-lg lg:text-xl font-bold mb-3 sm:mb-4 drop-shadow-lg px-1 sm:px-2 bg-gradient-to-r from-white to-gray-200 bg-clip-text text-transparent leading-tight"
+                className="text-base sm:text-lg lg:text-xl font-bold mb-3 sm:mb-4 drop-shadow-lg px-1 sm:px-2 leading-tight text-foreground"
             >
                 {item.title}
             </motion.h2>
@@ -124,8 +124,8 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                 transition={{ delay: 0.4 }}
                 className="w-full max-w-sm sm:max-w-md"
             >
-                <div className="bg-gradient-to-r from-black/40 to-black/20 backdrop-blur-sm rounded-xl p-3 sm:p-4 border border-indigo-500/20 mb-4 sm:mb-6">
-                    <p className="text-gray-200 leading-relaxed text-xs sm:text-sm">
+                <div className="bg-card rounded-xl p-3 sm:p-4 border border-primary/20 mb-4 sm:mb-6">
+                    <p className="text-foreground leading-relaxed text-xs sm:text-sm">
                         {item.summary}
                     </p>
                 </div>
@@ -146,7 +146,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                     }}
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
-                    className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-semibold py-2 sm:py-3 px-4 sm:px-6 rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/25 cursor-pointer text-sm sm:text-base"
+                    className="w-full flex items-center justify-center gap-2 bg-primary text-white font-semibold py-2 sm:py-3 px-4 sm:px-6 rounded-xl transition-all duration-200 shadow-lg cursor-pointer text-sm sm:text-base"
                 >
                     <BookOpenIcon />
                     <span>Read Full Article</span>
@@ -159,7 +159,7 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                     onMouseDown={(e) => e.stopPropagation()}
                     onTouchStart={(e) => e.stopPropagation()}
                     disabled={audioState?.state === 'generating'}
-                    className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600/20 to-pink-600/20 hover:from-purple-600/30 hover:to-pink-600/30 border border-purple-400/30 text-purple-300 font-semibold py-2 sm:py-3 px-3 sm:px-4 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-wait cursor-pointer text-sm sm:text-base"
+                    className="w-full flex items-center justify-center gap-2 bg-primary-soft border border-purple-400/30 text-genie font-semibold py-2 sm:py-3 px-3 sm:px-4 rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-wait cursor-pointer text-sm sm:text-base"
                 >
                     {renderListenButtonIcon()}
                     <span className="hidden sm:inline">{isPlaying ? 'Stop' : 'Listen'}</span>
@@ -179,9 +179,9 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                         onClick={(e) => e.stopPropagation()}
                         onMouseDown={(e) => e.stopPropagation()}
                         onTouchStart={(e) => e.stopPropagation()}
-                        className="p-2 bg-indigo-500/20 hover:bg-indigo-500/30 rounded-full transition-colors cursor-pointer"
+                        className="p-2 bg-primary/20 hover:bg-primary/30 rounded-full transition-colors cursor-pointer"
                     >
-                        <Bookmark className="w-4 h-4 text-indigo-400" />
+                        <Bookmark className="w-4 h-4 text-primary" />
                     </motion.button>
 
                     <motion.button
@@ -192,13 +192,13 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                         onTouchStart={(e) => e.stopPropagation()}
                         className="p-2 bg-purple-500/20 hover:bg-purple-500/30 rounded-full transition-colors cursor-pointer"
                     >
-                        <Share2 className="w-4 h-4 text-purple-400" />
+                        <Share2 className="w-4 h-4 text-genie" />
                     </motion.button>
                 </div>
 
                 <div className="flex items-center gap-1 px-3 py-1 bg-yellow-500/20 rounded-full">
-                    <FileText className="w-3 h-3 text-yellow-400" />
-                    <span className="text-xs text-yellow-400 font-bold">{item.xp_reward} XP</span>
+                    <FileText className="w-3 h-3 text-yellow-700" />
+                    <span className="text-xs text-yellow-700 font-bold">{item.xp_reward} XP</span>
                 </div>
             </motion.div>
 
@@ -208,8 +208,8 @@ export const ArticleCard: React.FC<ArticleCardProps> = ({ item, isActive, onView
                     animate={{ scale: 1 }}
                     className="absolute top-4 right-4 flex items-center gap-2 px-3 py-1 bg-purple-500/80 rounded-full"
                 >
-                    <Headphones className="w-4 h-4 text-white animate-pulse" />
-                    <span className="text-white text-xs font-bold">Playing</span>
+                    <Headphones className="w-4 h-4 text-foreground animate-pulse" />
+                    <span className="text-foreground text-xs font-bold">Playing</span>
                 </motion.div>
             )}
         </div>

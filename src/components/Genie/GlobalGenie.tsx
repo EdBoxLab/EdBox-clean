@@ -285,7 +285,7 @@ export const GlobalGenie: React.FC = () => {
           <MotionDiv
             animate={{ width: activeTab === 'genie' ? 'calc(100% - 450px)' : '100%' }}
             transition={{ type: 'spring', damping: 30, stiffness: 200 }}
-            className="h-full bg-slate-950 flex flex-col pointer-events-auto relative overflow-hidden"
+            className="h-full bg-background flex flex-col pointer-events-auto relative overflow-hidden"
           >
             <div className="flex-1 overflow-hidden relative">
               <Canvas
@@ -298,34 +298,34 @@ export const GlobalGenie: React.FC = () => {
               />
             </div>
 
-            <div className="h-16 shrink-0 bg-slate-900/40 backdrop-blur-3xl border-t border-white/5 flex items-center justify-center px-4 relative z-40">
-              <div className="flex items-center gap-2 bg-white/5 p-2 rounded-2xl border border-white/5 shadow-xl overflow-x-auto no-scrollbar max-w-full">
+            <div className="h-16 shrink-0 bg-card border-t border-border flex items-center justify-center px-4 relative z-40">
+              <div className="flex items-center gap-2 bg-muted p-2 rounded-2xl border border-border shadow-xl overflow-x-auto no-scrollbar max-w-full">
                 <button
                   onClick={() => setActiveTab('genie')}
                   className={`flex items-center justify-center w-11 h-11 rounded-xl border transition-all cursor-pointer flex-shrink-0 ${activeTab === 'genie'
-                      ? 'bg-cyan-500/20 border-cyan-500/50 text-cyan-400'
-                      : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10 hover:border-white/20'
+                      ? 'bg-primary/20 border-primary/50 text-primary'
+                      : 'bg-muted border-border text-muted-foreground hover:bg-muted hover:border-border'
                     }`}
                 >
                   <Sparkles size={18} />
                 </button>
 
-                <div className="w-px h-8 bg-white/10 mx-1" />
+                <div className="w-px h-8 bg-muted mx-1" />
 
                 {windows.map((win) => (
                   <button
                     key={win.id}
                     onClick={() => toggleMinimize(win.id)}
                     className={`flex items-center justify-center w-10 h-10 rounded-xl border transition-all cursor-pointer flex-shrink-0 ${!win.isMinimized
-                        ? 'bg-purple-500/20 border-purple-500/50 text-purple-400'
-                        : 'bg-white/5 border-white/10 text-slate-400 hover:bg-white/10 hover:border-white/20'
+                        ? 'bg-purple-500/20 border-purple-500/50 text-genie'
+                        : 'bg-muted border-border text-muted-foreground hover:bg-muted hover:border-border'
                       }`}
                   >
                     {getIconForType(win.type)}
                   </button>
                 ))}
                 {windows.length === 0 && (
-                  <span className="px-4 py-2 text-slate-500 text-[10px] font-bold uppercase tracking-[0.2em]">Workspace Empty</span>
+                  <span className="px-4 py-2 text-muted-foreground text-xs font-bold ">Workspace Empty</span>
                 )}
               </div>
             </div>

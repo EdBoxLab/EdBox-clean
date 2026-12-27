@@ -37,7 +37,7 @@ function StudyKitContent() {
         onComplete: () => setCurrentStep('result')
     });
 
-    const [prompt, setPrompt] = useState('');
+    const [prompt, setPrompt] = useState(() => searchParams.get('prompt') ?? '');
     const [selectedTypes, setSelectedTypes] = useState<string[]>([]);
     const [uploadedFile, setUploadedFile] = useState<File | null>(null);
     const [isGenerating, setIsGenerating] = useState(false);
@@ -451,11 +451,8 @@ function StudyKitContent() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-900 text-white p-4 sm:p-6 md:p-8 relative overflow-hidden">
+        <div className="min-h-screen bg-card text-foreground p-4 sm:p-6 md:p-8 relative overflow-hidden">
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-                <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-indigo-500/10 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px]" />
-                <div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-indigo-500/5 rounded-full blur-[100px]" />
             </div>
 
             <div className="max-w-7xl mx-auto relative z-10">
@@ -463,14 +460,14 @@ function StudyKitContent() {
                     {id && studyKit ? (
                         <div className="flex items-center justify-between mb-4">
                             <div className="flex items-center gap-4">
-                                <button onClick={handleBackToCreate} className="p-2 hover:bg-zinc-800 rounded-lg transition">
+                                <button onClick={handleBackToCreate} className="p-2 hover:bg-muted rounded-lg transition">
                                     <ArrowLeft className="w-5 h-5" />
                                 </button>
                                 <div>
-                                    <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
+                                    <h1 className="text-3xl font-bold text-foreground">
                                         {studyKit.title}
                                     </h1>
-                                    <p className="text-zinc-400 text-sm mt-1">
+                                    <p className="text-muted-foreground text-sm mt-1">
                                         Created {new Date(studyKit.created_at).toLocaleDateString()}
                                     </p>
                                 </div>
@@ -491,18 +488,18 @@ function StudyKitContent() {
                         </div>
                     ) : (
                         <>
-                            <h1 className="text-4xl font-bold mb-2 bg-clip-text text-transparent bg-gradient-to-r from-indigo-400 to-purple-400">
-                                Study Kit Generator
+                            <h1 className="text-4xl font-bold mb-2 text-foreground">
+                                Make a study kit
                             </h1>
-                            <p className="text-zinc-400">
-                                Upload materials or enter a prompt to generate comprehensive study resources.
+                            <p className="text-muted-foreground">
+                                Pick what you want, then add your notes or a topic.
                             </p>
                         </>
                     )}
                 </div>
 
                 {!generatedContent && !id ? (
-                    <div className="max-w-4xl mx-auto">
+                    <div className="max-w-4xl">
                         {showChapterReview && (
                             <ChapterReviewModal
                                 detectedChapters={detectedChapters}
@@ -647,10 +644,10 @@ function StudyKitContent() {
 export default function StudyKitPage() {
     return (
         <Suspense fallback={
-            <div className="min-h-screen bg-slate-900 text-white flex items-center justify-center">
+            <div className="min-h-screen bg-card text-foreground flex items-center justify-center">
                 <div className="text-center">
-                    <Loader2 className="w-12 h-12 animate-spin text-indigo-400 mx-auto mb-4" />
-                    <p className="text-zinc-400">Loading...</p>
+                    <Loader2 className="w-12 h-12 animate-spin text-primary mx-auto mb-4" />
+                    <p className="text-muted-foreground">Loading...</p>
                 </div>
             </div>
         }>

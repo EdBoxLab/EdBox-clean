@@ -116,20 +116,20 @@ export default function InboxPage() {
         <div className="flex items-center gap-4">
           <button
             onClick={() => router.back()}
-            className="p-2 hover:bg-zinc-800 rounded-lg transition-colors"
+            className="p-2 hover:bg-muted rounded-lg transition-colors"
           >
-            <ArrowLeft className="w-6 h-6 text-white" />
+            <ArrowLeft className="w-6 h-6 text-foreground" />
           </button>
           <div>
-            <h1 className="text-3xl md:text-4xl font-extrabold text-white">Messages</h1>
-            <p className="text-gray-400 mt-1 text-sm md:text-base">Connect with your circle members</p>
+            <h1 className="text-3xl md:text-4xl font-extrabold text-foreground">Messages</h1>
+            <p className="text-muted-foreground mt-1 text-sm md:text-base">Connect with your circle members</p>
           </div>
         </div>
       </motion.div>
 
       <div className="flex-1 flex flex-col md:grid md:grid-cols-3 gap-4 min-h-0">
-        <div className={`${showMobileChat ? 'hidden' : 'flex'} md:flex md:col-span-1 bg-zinc-900/50 border border-zinc-800 rounded-xl p-4 flex-col overflow-hidden`}>
-          <h2 className="text-lg font-semibold text-white mb-4 flex items-center gap-2 shrink-0">
+        <div className={`${showMobileChat ? 'hidden' : 'flex'} md:flex md:col-span-1 bg-card border border-border rounded-xl p-4 flex-col overflow-hidden`}>
+          <h2 className="text-lg font-semibold text-foreground mb-4 flex items-center gap-2 shrink-0">
             <MessageCircle className="w-5 h-5" />
             Conversations
           </h2>
@@ -137,10 +137,10 @@ export default function InboxPage() {
           <div className="flex-1 overflow-y-auto min-h-0">
             {loading ? (
               <div className="flex justify-center py-8">
-                <Loader2 className="w-6 h-6 animate-spin text-blue-500" />
+                <Loader2 className="w-6 h-6 animate-spin text-primary0" />
               </div>
             ) : conversations.length === 0 ? (
-              <p className="text-gray-500 text-center py-8">No conversations yet</p>
+              <p className="text-muted-foreground text-center py-8">No conversations yet</p>
             ) : (
               <div className="space-y-2">
                 {conversations.map((conv) => (
@@ -149,17 +149,17 @@ export default function InboxPage() {
                     onClick={() => setSelectedConversation(conv.userId)}
                     className={`w-full text-left p-3 rounded-lg transition-all ${
                       selectedConversation === conv.userId
-                        ? 'bg-blue-600/20 border border-blue-500/50'
-                        : 'bg-zinc-800/50 hover:bg-zinc-800 border border-transparent'
+                        ? 'bg-primary/20 border border-primary/50'
+                        : 'bg-muted hover:bg-muted border border-transparent'
                     }`}
                   >
                     <div className="flex justify-between items-start">
                       <div className="flex-1 min-w-0">
-                        <p className="font-medium text-white truncate">User {conv.userId.slice(0, 8)}</p>
-                        <p className="text-sm text-gray-400 truncate">{conv.lastMessage.message}</p>
+                        <p className="font-medium text-foreground truncate">User {conv.userId.slice(0, 8)}</p>
+                        <p className="text-sm text-muted-foreground truncate">{conv.lastMessage.message}</p>
                       </div>
                       {conv.unreadCount > 0 && (
-                        <span className="ml-2 bg-blue-500 text-white text-xs rounded-full px-2 py-1">
+                        <span className="ml-2 bg-primary text-white text-xs rounded-full px-2 py-1">
                           {conv.unreadCount}
                         </span>
                       )}
@@ -171,17 +171,17 @@ export default function InboxPage() {
           </div>
         </div>
 
-        <div className={`${showMobileChat ? 'flex' : 'hidden'} md:flex md:col-span-2 bg-zinc-900/50 border border-zinc-800 rounded-xl flex-col overflow-hidden`}>
+        <div className={`${showMobileChat ? 'flex' : 'hidden'} md:flex md:col-span-2 bg-card border border-border rounded-xl flex-col overflow-hidden`}>
           {selectedConversation ? (
             <>
-              <div className="p-4 border-b border-zinc-800 flex items-center gap-3">
+              <div className="p-4 border-b border-border flex items-center gap-3">
                 <button
                   onClick={() => setShowMobileChat(false)}
-                  className="md:hidden p-2 -ml-2 hover:bg-zinc-800 rounded-lg transition-colors"
+                  className="md:hidden p-2 -ml-2 hover:bg-muted rounded-lg transition-colors"
                 >
-                  <ArrowLeft className="w-5 h-5 text-white" />
+                  <ArrowLeft className="w-5 h-5 text-foreground" />
                 </button>
-                <h2 className="text-lg font-semibold text-white truncate">
+                <h2 className="text-lg font-semibold text-foreground truncate">
                   Chat with User {selectedConversation.slice(0, 8)}
                 </h2>
               </div>
@@ -199,12 +199,12 @@ export default function InboxPage() {
                       <div
                         className={`max-w-[85%] sm:max-w-[70%] p-3 rounded-lg break-words overflow-wrap-anywhere ${
                           msg.sender_id === currentUserId
-                            ? 'bg-blue-600 text-white'
-                            : 'bg-zinc-800 text-gray-100'
+                            ? 'bg-primary text-white'
+                            : 'bg-muted text-gray-100'
                         }`}
                       >
                         <p className="text-sm whitespace-pre-wrap">{msg.message}</p>
-                        <p className="text-[10px] opacity-70 mt-1">
+                        <p className="text-xs opacity-70 mt-1">
                           {new Date(msg.created_at).toLocaleTimeString()}
                         </p>
                       </div>
@@ -213,7 +213,7 @@ export default function InboxPage() {
                 </AnimatePresence>
               </div>
 
-              <div className="p-4 border-t border-zinc-800 bg-zinc-900/80">
+              <div className="p-4 border-t border-border bg-card">
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -221,12 +221,12 @@ export default function InboxPage() {
                     onChange={(e) => setNewMessage(e.target.value)}
                     onKeyPress={handleKeyPress}
                     placeholder="Type a message..."
-                    className="flex-1 bg-zinc-800 text-white px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
+                    className="flex-1 bg-muted text-foreground px-4 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary text-sm"
                   />
                   <button
                     onClick={sendMessage}
                     disabled={!newMessage.trim() || sending}
-                    className="bg-blue-600 hover:bg-blue-700 disabled:bg-zinc-700 disabled:cursor-not-allowed text-white p-2 sm:px-4 sm:py-2 rounded-lg transition-colors flex items-center gap-2"
+                    className="bg-primary hover:bg-primary disabled:bg-accent disabled:cursor-not-allowed text-white p-2 sm:px-4 sm:py-2 rounded-lg transition-colors flex items-center gap-2"
                   >
                     {sending ? (
                       <Loader2 className="w-5 h-5 animate-spin" />
@@ -243,8 +243,8 @@ export default function InboxPage() {
           ) : (
             <div className="flex-1 flex items-center justify-center">
               <div className="text-center p-6">
-                <MessageCircle className="w-16 h-16 text-gray-600 mx-auto mb-4" />
-                <p className="text-gray-500">Select a conversation to start messaging</p>
+                <MessageCircle className="w-16 h-16 text-muted-foreground mx-auto mb-4" />
+                <p className="text-muted-foreground">Select a conversation to start messaging</p>
               </div>
             </div>
           )}

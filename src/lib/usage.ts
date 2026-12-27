@@ -1,131 +1,53 @@
+import { NextResponse } from 'next/server';
+import { createServerSupabaseClient } from './supabase/admin';
 import { createSupabaseServerClient } from './supabase/server';
-import { PLANS, SubscriptionTier } from './plans';
+import { PLANS, resolveTier, type PlanFeatures, type SubscriptionTier } from './plans';
+
+export type UsageType = 'course' | 'study_kit' | 'genie_message';
+
+const LIMIT_KEYS = {
+  course: 'courses_per_month',
+  study_kit: 'study_kits_per_month',
+  genie_message: 'genie_messages_per_day',
+} as const satisfies Record<UsageType, keyof PlanFeatures>;
+
+const LABELS: Record<UsageType, string> = {
+  course: 'courses this month',
+  study_kit: 'study kits this month',
+  genie_message: 'Genie messages today',
+};
 
 export async function getUserTier(): Promise<SubscriptionTier> {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
-
   if (!user) return 'free';
 
-  const { data: subscription } = await supabase
+  const { data } = await supabase
     .from('user_subscriptions')
-    .select('plan_id')
+    .select('plan_id, status, current_period_end')
     .eq('user_id', user.id)
-    .single();
+    .maybeSingle();
 
-  return (subscription?.plan_id as SubscriptionTier) || 'free';
+  return resolveTier(data);
 }
 
-export async function checkUsageLimit(
-  usageType: 'course' | 'study_kit' | 'genie_message' | 'circle'
-): Promise<{ allowed: boolean; remaining: number | 'unlimited' }> {
-  const supabase = await createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
+export async function consumeUsage(userId: string, type: UsageType): Promise<NextResponse | null> {
+  const limit = PLANS[await getUserTier()][LIMIT_KEYS[type]];
+  if (limit === 'unlimited') return null;
 
-  if (!user) return { allowed: false, remaining: 0 };
-
-  const tier = await getUserTier();
-  const plan = PLANS[tier];
-
-  const { data: usage } = await supabase
-    .from('user_usage')
-    .select('*')
-    .eq('user_id', user.id)
-    .single();
-
-  if (!usage) {
-    // If no usage record exists, create one
-    await supabase.from('user_usage').insert({ user_id: user.id });
-    return { allowed: true, remaining: getLimitForType(plan, usageType) };
-  }
-
-  // Handle resets
-  const now = new Date();
-  const lastResetDaily = new Date(usage.last_reset_daily);
-  const lastResetMonth = new Date(usage.last_reset_month);
-
-  const isNewDay = now.toDateString() !== lastResetDaily.toDateString();
-  const isNewMonth = now.getMonth() !== lastResetMonth.getMonth() || now.getFullYear() !== lastResetMonth.getFullYear();
-
-  let currentUsage = 0;
-  let limit: number | 'unlimited' = getLimitForType(plan, usageType);
-
-  if (usageType === 'genie_message') {
-    if (isNewDay) {
-      await supabase.from('user_usage').update({ genie_messages_daily: 0, last_reset_daily: now.toISOString() }).eq('user_id', user.id);
-      currentUsage = 0;
-    } else {
-      currentUsage = usage.genie_messages_daily;
-    }
-  } else if (usageType === 'course') {
-    if (isNewMonth) {
-      await supabase.from('user_usage').update({ courses_created_month: 0, last_reset_month: now.toISOString() }).eq('user_id', user.id);
-      currentUsage = 0;
-    } else {
-      currentUsage = usage.courses_created_month;
-    }
-} else if (usageType === 'study_kit') {
-      if (isNewMonth) {
-        await supabase.from('user_usage').update({ study_kits_created_week: 0, last_reset_month: now.toISOString() }).eq('user_id', user.id);
-        currentUsage = 0;
-      } else {
-        currentUsage = usage.study_kits_created_week;
-      }
-
-  } else if (usageType === 'circle') {
-     currentUsage = usage.circles_created;
-  }
-
-  if (limit === 'unlimited') return { allowed: true, remaining: 'unlimited' };
-  
-  const allowed = currentUsage < limit;
-  const remaining = Math.max(0, limit - currentUsage);
-
-  return { allowed, remaining };
-}
-
-function getLimitForType(plan: any, type: string): number | 'unlimited' {
-  switch (type) {
-    case 'course': return plan.courses_per_month;
-    case 'study_kit': return plan.study_kits_per_month;
-    case 'genie_message': return plan.genie_messages_per_day;
-    case 'circle': return plan.circles_per_month;
-    default: return 0;
-  }
-}
-
-export async function incrementUsage(usageType: 'course' | 'study_kit' | 'genie_message' | 'circle') {
-  const supabase = await createSupabaseServerClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return;
-
-  const { data, error } = await supabase.rpc('increment_usage', {
-    row_user_id: user.id,
-    usage_type: usageType
+  const { data: allowed, error } = await createServerSupabaseClient().rpc('consume_usage', {
+    p_user_id: userId,
+    p_type: type,
+    p_limit: limit,
   });
 
-  if (error) console.error('Error incrementing usage:', error);
-  return data;
-}
-
-export async function grantAdCredit(userId: string, credits: number = 1) {
-  const supabase = await createSupabaseServerClient();
-  
-  const { data: usage } = await supabase
-    .from('user_usage')
-    .select('ad_credits')
-    .eq('user_id', userId)
-    .single();
-
-  if (!usage) {
-    await supabase.from('user_usage').insert({
-      user_id: userId,
-      ad_credits: credits
-    });
-  } else {
-    await supabase
-      .from('user_usage')
-      .update({ ad_credits: (usage.ad_credits || 0) + credits })
-      .eq('user_id', userId);
+  if (error) {
+    console.error('Usage check failed, allowing request:', error.message);
+    return null;
   }
+
+  if (allowed) return null;
+
+  const message = `You have used all ${limit} ${LABELS[type]}. Upgrade to Premium for unlimited access.`;
+  return NextResponse.json({ error: message, message, code: 'usage_limit' }, { status: 429 });
 }

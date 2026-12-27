@@ -26,13 +26,13 @@ export async function getAdminRole(): Promise<'super_admin' | 'admin' | 'moderat
     try {
         const supabase = await createSupabaseServerClient();
 
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) return null;
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return null;
 
         const { data: admin } = await supabase
             .from('admins')
             .select('role, is_active')
-            .eq('user_id', session.user.id)
+            .eq('user_id', user.id)
             .eq('is_active', true)
             .single();
 
@@ -47,13 +47,13 @@ export async function getAdminPermissions(): Promise<Record<string, boolean> | n
     try {
         const supabase = await createSupabaseServerClient();
 
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) return null;
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return null;
 
         const { data: admin } = await supabase
             .from('admins')
             .select('permissions, is_active')
-            .eq('user_id', session.user.id)
+            .eq('user_id', user.id)
             .eq('is_active', true)
             .single();
 
@@ -82,13 +82,13 @@ export async function updateAdminLastLogin(): Promise<void> {
     try {
         const supabase = await createSupabaseServerClient();
         
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) return;
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return;
 
         await supabase
             .from('admins')
             .update({ last_login: new Date().toISOString() })
-            .eq('user_id', session.user.id);
+            .eq('user_id', user.id);
     } catch (error) {
         console.error('Error updating admin last login:', error);
     }
@@ -98,13 +98,13 @@ export async function getUserRole(): Promise<'admin' | 'user' | null> {
     try {
         const supabase = await createSupabaseServerClient();
 
-        const { data: { session } } = await supabase.auth.getSession();
-        if (!session) return null;
+        const { data: { user } } = await supabase.auth.getUser();
+        if (!user) return null;
 
         const { data: profile } = await supabase
             .from('profiles')
             .select('role')
-            .eq('id', session.user.id)
+            .eq('id', user.id)
             .single();
 
         return profile?.role || 'user';

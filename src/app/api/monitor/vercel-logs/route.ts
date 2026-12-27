@@ -1,8 +1,12 @@
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { logVercelEvent, is4xxPattern, send4xxAlert } from '@/lib/utils/vercel-log-monitor';
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
     const { message, statusCode, path, method, userId, metadata } = body;
 

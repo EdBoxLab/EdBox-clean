@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
 import { logVercelEvent, is4xxPattern, send4xxAlert, LogAlert } from '@/lib/utils/vercel-log-monitor';
 
@@ -16,10 +17,24 @@ interface VercelLogEntry {
   message?: string;
 }
 
+const isSigned = (body: string, signature: string | null) => {
+  const secret = process.env.VERCEL_LOG_DRAIN_SECRET;
+  if (!secret || !signature) return false;
+
+  const expected = Buffer.from(crypto.createHmac('sha1', secret).update(body).digest('hex'));
+  const received = Buffer.from(signature);
+  return expected.length === received.length && crypto.timingSafeEqual(expected, received);
+};
+
 export async function POST(request: NextRequest) {
   try {
-    const body = await request.json();
-    const logs: VercelLogEntry[] = body.logs || [body];
+    const rawBody = await request.text();
+    if (!isSigned(rawBody, request.headers.get('x-vercel-signature'))) {
+      return NextResponse.json({ error: 'Invalid signature' }, { status: 401 });
+    }
+
+    const body = JSON.parse(rawBody);
+    const logs: VercelLogEntry[] = Array.isArray(body) ? body : body.logs || [body];
     
     let alertsSent = 0;
 

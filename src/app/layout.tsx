@@ -1,17 +1,16 @@
 import '@/lib/polyfills';
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { seoConfig } from "@/lib/seo/config";
 import { OrganizationSchema, WebsiteSchema, SoftwareApplicationSchema } from "@/lib/seo/structured-data";
 import ClientLayout from "./ClientLayout";
 import { SpeedInsights } from "@vercel/speed-insights/next"
-const inter = Inter({
+const inter = localFont({
+  src: "../fonts/inter.woff2",
+  weight: "100 900",
   variable: "--font-primary",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
 });
 
 // EdBox Brand System - Single Source of Truth
@@ -126,7 +125,7 @@ export default function RootLayout({
         <WebsiteSchema />
         <SoftwareApplicationSchema />
       </head>
-      <body className={`${inter.variable} font-primary antialiased bg-slate-900 text-white`}>
+      <body className={`${inter.variable} font-sans antialiased bg-background text-foreground`}>
         <ClientLayout>{children}</ClientLayout>
         <Analytics />
         <SpeedInsights />

@@ -103,9 +103,10 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
         }
 
-        const { skillGraphId, skillId, masteryDelta, challengeId } = await request.json();
+        const { skillGraphId, skillId, masteryDelta: requestedDelta, challengeId } = await request.json();
+        const masteryDelta = Math.min(0.25, Math.max(0, Number(requestedDelta)));
 
-        if (!skillGraphId || !skillId || masteryDelta === undefined) {
+        if (!skillGraphId || !skillId || Number.isNaN(masteryDelta)) {
             return NextResponse.json(
                 { error: 'Missing required fields' },
                 { status: 400 }

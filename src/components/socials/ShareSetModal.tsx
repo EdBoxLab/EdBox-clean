@@ -65,19 +65,19 @@ export default function ShareSetModal({ isOpen, onClose, onShare, circleId }: Sh
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-70 flex justify-center items-center z-50 p-4" onClick={onClose}>
-            <div className="bg-gray-800 rounded-lg shadow-2xl p-6 w-full max-w-2xl relative" onClick={e => e.stopPropagation()}>
-                <button onClick={onClose} className="absolute top-3 right-3 text-gray-400 hover:text-white transition-colors">
+            <div className="bg-muted rounded-lg shadow-2xl p-6 w-full max-w-2xl relative" onClick={e => e.stopPropagation()}>
+                <button onClick={onClose} className="absolute top-3 right-3 text-muted-foreground hover:text-foreground transition-colors">
                     <X className="h-6 w-6" />
                 </button>
                 
-                <h2 className="text-2xl font-bold mb-4 text-white">Share a Study Set</h2>
+                <h2 className="text-2xl font-bold mb-4 text-foreground">Share a Study Set</h2>
 
                 {isLoading ? (
-                    <div className="flex justify-center items-center h-64"><Loader2 className="h-8 w-8 animate-spin text-purple-400"/></div>
+                    <div className="flex justify-center items-center h-64"><Loader2 className="h-8 w-8 animate-spin text-genie"/></div>
                 ) : error ? (
-                    <div className="text-red-400 bg-red-900/50 p-4 rounded-lg">Error: {error}</div>
+                    <div className="text-red-700 bg-red-900/50 p-4 rounded-lg">Error: {error}</div>
                 ) : mySets.length === 0 ? (
-                     <div className="text-center text-gray-400 border-2 border-dashed border-gray-700 rounded-lg p-12">
+                     <div className="text-center text-muted-foreground border-2 border-dashed border-border rounded-lg p-12">
                         <h3 className="text-lg font-semibold">No Study Sets Found</h3>
                         <p>You haven't created any study sets yet. Create one to share it!</p>
                     </div>
@@ -87,13 +87,13 @@ export default function ShareSetModal({ isOpen, onClose, onShare, circleId }: Sh
                             <div
                                 key={set.id}
                                 onClick={() => setSelectedSet(set.id)}
-                                className={`p-4 rounded-lg cursor-pointer transition-all border-2 ${selectedSet === set.id ? 'border-purple-500 bg-purple-900/50' : 'border-gray-700 bg-gray-700/50 hover:border-purple-600'}`}>
+                                className={`p-4 rounded-lg cursor-pointer transition-all border-2 ${selectedSet === set.id ? 'border-purple-500 bg-purple-900/50' : 'border-border bg-accent hover:border-purple-600'}`}>
                                 <div className="flex justify-between items-center">
                                      <div>
-                                        <p className="font-bold text-lg text-white">{set.title}</p>
-                                        <p className="text-sm text-gray-400 line-clamp-2">{set.description}</p>
+                                        <p className="font-bold text-lg text-foreground">{set.title}</p>
+                                        <p className="text-sm text-muted-foreground line-clamp-2">{set.description}</p>
                                     </div>
-                                    {selectedSet === set.id && <BookCheck className="h-6 w-6 text-purple-400 flex-shrink-0 ml-4" />} 
+                                    {selectedSet === set.id && <BookCheck className="h-6 w-6 text-genie flex-shrink-0 ml-4" />} 
                                 </div>
                             </div>
                         ))}
@@ -101,8 +101,8 @@ export default function ShareSetModal({ isOpen, onClose, onShare, circleId }: Sh
                 )}
 
                 <div className="mt-6 flex justify-end gap-4">
-                     {error && !isLoading && <p className="text-sm text-red-400 self-center mr-auto">{error}</p>}
-                    <button onClick={onClose} className="py-2 px-4 rounded-lg bg-gray-600 hover:bg-gray-500 text-white font-semibold transition-colors">Cancel</button>
+                     {error && !isLoading && <p className="text-sm text-red-700 self-center mr-auto">{error}</p>}
+                    <button onClick={onClose} className="py-2 px-4 rounded-lg bg-accent hover:bg-gray-500 text-foreground font-semibold transition-colors">Cancel</button>
                     <button 
                         onClick={handleShare}
                         disabled={!selectedSet || isSharing}

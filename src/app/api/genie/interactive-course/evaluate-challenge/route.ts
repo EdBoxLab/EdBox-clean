@@ -1,14 +1,30 @@
+import { guard, ownsIteration, ownsSession } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { generateWithRetry, cleanJsonResponse } from '@/lib/ai-providers';
 import { InteractiveCourseSessionManager } from '@/lib/services/interactive-course-session-manager';
 import { createServerSupabaseClient } from '@/lib/supabase/admin';
 import { SessionManager } from '@/lib/genie/brain/session';
 
+const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+
+const isUploadedImage = (value: string) => {
+    try {
+        const url = new URL(value);
+        const storage = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL!);
+        return url.origin === storage.origin && url.pathname.startsWith('/storage/v1/object/');
+    } catch {
+        return false;
+    }
+};
+
 const sessionManager = new InteractiveCourseSessionManager(true);
 
 export async function POST(request: NextRequest) {
-    const supabase = createServerSupabaseClient();
     try {
+        const auth = await guard({ ai: true });
+        if (!auth.ok) return auth.response;
+
+        const supabase = createServerSupabaseClient();
         const { challenge, answer, sessionId, imageUrl, iterationId } = await request.json();
 
         if (!challenge || (!answer && !imageUrl)) {
@@ -18,11 +34,22 @@ export async function POST(request: NextRequest) {
             );
         }
 
+        if (imageUrl && !isUploadedImage(imageUrl)) {
+            return NextResponse.json({ error: 'Invalid image' }, { status: 400 });
+        }
+
+        const isOwner = (!sessionId || await ownsSession(auth.supabase, auth.user.id, sessionId))
+            && (!iterationId || (sessionId && await ownsIteration(auth.supabase, sessionId, iterationId)));
+        if (!isOwner) {
+            return NextResponse.json({ error: 'Session not found' }, { status: 404 });
+        }
+
         let attachments: any[] = [];
         if (imageUrl) {
             try {
-                const imageRes = await fetch(imageUrl);
+                const imageRes = await fetch(imageUrl, { redirect: 'error' });
                 const arrayBuffer = await imageRes.arrayBuffer();
+                if (!imageRes.ok || arrayBuffer.byteLength > MAX_IMAGE_BYTES) throw new Error('Image unavailable or too large');
                 const base64 = Buffer.from(arrayBuffer).toString('base64');
                 const contentType = imageRes.headers.get('content-type') || 'image/jpeg';
                 

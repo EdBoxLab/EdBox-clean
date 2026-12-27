@@ -31,11 +31,11 @@ interface SkillSessionWidgetProps {
 const STAGE_ORDER = ['Foundation', 'Developing', 'Proficient', 'Advanced', 'Mastery'];
 
 const stageLevelStyles: Record<string, { gradient: string; icon: React.ReactNode; border: string; accent: string }> = {
-    'Foundation': { gradient: 'from-blue-500/20 to-cyan-500/20', icon: <BookOpen className="w-5 h-5" />, border: 'border-blue-500/40', accent: 'text-blue-400' },
-    'Developing': { gradient: 'from-purple-500/20 to-indigo-500/20', icon: <Target className="w-5 h-5" />, border: 'border-purple-500/40', accent: 'text-purple-400' },
-    'Proficient': { gradient: 'from-amber-500/20 to-orange-500/20', icon: <Sparkles className="w-5 h-5" />, border: 'border-amber-500/40', accent: 'text-amber-400' },
-    'Advanced': { gradient: 'from-rose-500/20 to-pink-500/20', icon: <Sparkles className="w-5 h-5" />, border: 'border-rose-500/40', accent: 'text-rose-400' },
-    'Mastery': { gradient: 'from-emerald-500/20 to-green-500/20', icon: <Trophy className="w-5 h-5" />, border: 'border-emerald-500/40', accent: 'text-emerald-400' },
+    'Foundation': { gradient: 'from-blue-500/20 to-cyan-500/20', icon: <BookOpen className="w-5 h-5" />, border: 'border-primary/40', accent: 'text-primary' },
+    'Developing': { gradient: 'from-purple-500/20 to-indigo-500/20', icon: <Target className="w-5 h-5" />, border: 'border-purple-500/40', accent: 'text-genie' },
+    'Proficient': { gradient: 'from-amber-500/20 to-orange-500/20', icon: <Sparkles className="w-5 h-5" />, border: 'border-amber-500/40', accent: 'text-amber-700' },
+    'Advanced': { gradient: 'from-rose-500/20 to-pink-500/20', icon: <Sparkles className="w-5 h-5" />, border: 'border-rose-500/40', accent: 'text-rose-700' },
+    'Mastery': { gradient: 'from-emerald-500/20 to-green-500/20', icon: <Trophy className="w-5 h-5" />, border: 'border-emerald-500/40', accent: 'text-emerald-700' },
 };
 
 const SkillSessionWidget: React.FC<SkillSessionWidgetProps> = ({ window: pulseWindow, onSendGenieMessage }) => {
@@ -266,10 +266,10 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
     // Loading state
     if (loading) {
         return (
-            <div className="flex items-center justify-center h-full bg-slate-950">
+            <div className="flex items-center justify-center h-full bg-background">
                 <div className="text-center">
-                    <Loader2 className="w-10 h-10 animate-spin text-cyan-500 mx-auto mb-4" />
-                    <p className="text-slate-400 text-sm">Loading skill session...</p>
+                    <Loader2 className="w-10 h-10 animate-spin text-primary0 mx-auto mb-4" />
+                    <p className="text-muted-foreground text-sm">Loading skill session...</p>
                 </div>
             </div>
         );
@@ -278,13 +278,13 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
     // Error state
     if (error || !skill || !graph) {
         return (
-            <div className="flex items-center justify-center h-full text-red-400 p-4 text-center bg-slate-950">
+            <div className="flex items-center justify-center h-full text-red-700 p-4 text-center bg-background">
                 <div>
                     <p className="font-semibold mb-2">Unable to load skill session</p>
-                    <p className="text-sm text-slate-400">{error || 'Skill not found'}</p>
+                    <p className="text-sm text-muted-foreground">{error || 'Skill not found'}</p>
                     <button
                         onClick={handleBackToPath}
-                        className="mt-4 px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-sm text-slate-300 transition-colors"
+                        className="mt-4 px-4 py-2 bg-muted hover:bg-accent rounded-lg text-sm text-foreground transition-colors"
                     >
                         Back to Learning Path
                     </button>
@@ -294,14 +294,14 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
     }
 
     return (
-        <div className="h-full overflow-auto bg-slate-950 p-4 md:p-6 relative">
+        <div className="h-full overflow-auto bg-background p-4 md:p-6 relative">
             {/* XP Flash */}
             {xpEarned > 0 && (
                 <motion.div
                     initial={{ opacity: 0, y: -20, scale: 0.8 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: -20 }}
-                    className="absolute top-4 right-4 z-50 bg-emerald-500/20 border border-emerald-500/50 text-emerald-400 font-bold text-sm px-4 py-2 rounded-full shadow-lg shadow-emerald-500/10 flex items-center gap-2"
+                    className="absolute top-4 right-4 z-50 bg-emerald-500/20 border border-emerald-500/50 text-emerald-700 font-bold text-sm px-4 py-2 rounded-full shadow-lg shadow-emerald-500/10 flex items-center gap-2"
                 >
                     <Trophy className="w-4 h-4" /> +{xpEarned} XP
                 </motion.div>
@@ -310,20 +310,20 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
             <div className="flex items-center gap-3 mb-6">
                 <button
                     onClick={handleBackToPath}
-                    className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-800 hover:bg-slate-700 rounded-lg text-xs text-slate-400 hover:text-slate-200 transition-all"
+                    className="flex items-center gap-1.5 px-3 py-1.5 bg-muted hover:bg-accent rounded-lg text-xs text-muted-foreground hover:text-foreground transition-all"
                 >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     Back
                 </button>
                 <div className="flex-1">
-                    <h2 className="text-xl font-bold text-white">{skill.title}</h2>
-                    <p className="text-sm text-slate-400 mt-0.5">{skill.description}</p>
+                    <h2 className="text-xl font-bold text-foreground">{skill.title}</h2>
+                    <p className="text-sm text-muted-foreground mt-0.5">{skill.description}</p>
                 </div>
                 {sessionProgress && (
                     <div className="text-right">
                         <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${sessionProgress.status === 'completed'
-                            ? 'bg-emerald-500/20 text-emerald-400'
-                            : 'bg-cyan-500/20 text-cyan-400'
+                            ? 'bg-emerald-500/20 text-emerald-700'
+                            : 'bg-primary/20 text-primary'
                             }`}>
                             {sessionProgress.current_stage}
                         </span>
@@ -335,15 +335,15 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
             {curriculumLoading ? (
                 <div className="flex items-center justify-center py-12">
                     <div className="text-center">
-                        <Loader2 className="w-8 h-8 animate-spin text-cyan-500 mx-auto mb-3" />
-                        <p className="text-slate-400 text-sm">Generating your learning roadmap...</p>
-                        <p className="text-slate-500 text-xs mt-1">Foundation → Mastery</p>
+                        <Loader2 className="w-8 h-8 animate-spin text-primary0 mx-auto mb-3" />
+                        <p className="text-muted-foreground text-sm">Generating your learning roadmap...</p>
+                        <p className="text-muted-foreground text-xs mt-1">Foundation → Mastery</p>
                     </div>
                 </div>
             ) : curriculum ? (
                 <div className="space-y-3 mb-6">
-                    <h3 className="text-sm font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-cyan-400" />
+                    <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
+                        <Sparkles className="w-4 h-4 text-primary" />
                         Learning Roadmap
                     </h3>
 
@@ -357,34 +357,34 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: index * 0.08 }}
-                                className={`relative bg-slate-900/80 rounded-xl border ${styles.border} p-4 overflow-hidden ${status === 'completed' ? 'opacity-60' : ''
+                                className={`relative bg-card rounded-xl border ${styles.border} p-4 overflow-hidden ${status === 'completed' ? 'opacity-60' : ''
                                     }`}
                             >
-                                <div className={`absolute inset-0 bg-gradient-to-r ${styles.gradient} opacity-30`} />
+                                <div className={`absolute inset-0 bg-primary-soft ${styles.gradient} opacity-30`} />
 
                                 <div className="relative z-10">
                                     <div className="flex items-center gap-3 mb-2">
                                         {/* Status indicator */}
-                                        <div className="text-slate-300">
+                                        <div className="text-foreground">
                                             {status === 'completed' ? (
-                                                <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+                                                <CheckCircle2 className="w-5 h-5 text-emerald-700" />
                                             ) : status === 'current' ? (
                                                 <div className="relative">
                                                     {styles.icon}
                                                     <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-cyan-400 rounded-full animate-pulse" />
                                                 </div>
                                             ) : (
-                                                <Circle className="w-5 h-5 text-slate-600" />
+                                                <Circle className="w-5 h-5 text-muted-foreground" />
                                             )}
                                         </div>
                                         <div className="flex-1">
-                                            <span className="text-xs text-slate-500 uppercase tracking-wider">Stage {index + 1}</span>
-                                            <h4 className="text-base font-bold text-white">{stage.level}</h4>
+                                            <span className="text-xs text-muted-foreground ">Stage {index + 1}</span>
+                                            <h4 className="text-base font-bold text-foreground">{stage.level}</h4>
                                         </div>
-                                        <span className="text-xs text-slate-500">~{stage.estimatedMinutes}min</span>
+                                        <span className="text-xs text-muted-foreground">~{stage.estimatedMinutes}min</span>
                                     </div>
 
-                                    <p className="text-sm text-slate-400 mb-2">{stage.description}</p>
+                                    <p className="text-sm text-muted-foreground mb-2">{stage.description}</p>
 
                                     <div className="space-y-1">
                                         {stage.topics.map((topic, i) => {
@@ -392,11 +392,11 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
                                             return (
                                                 <div key={i} className="flex items-center gap-2 text-sm">
                                                     {isCovered ? (
-                                                        <CheckCircle2 className="w-3 h-3 text-emerald-400 flex-shrink-0" />
+                                                        <CheckCircle2 className="w-3 h-3 text-emerald-700 flex-shrink-0" />
                                                     ) : (
-                                                        <ChevronRight className="w-3 h-3 text-slate-600 flex-shrink-0" />
+                                                        <ChevronRight className="w-3 h-3 text-muted-foreground flex-shrink-0" />
                                                     )}
-                                                    <span className={isCovered ? 'text-slate-500 line-through' : 'text-slate-300'}>{topic}</span>
+                                                    <span className={isCovered ? 'text-muted-foreground line-through' : 'text-foreground'}>{topic}</span>
                                                 </div>
                                             );
                                         })}
@@ -404,7 +404,7 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
                                 </div>
 
                                 {index < curriculum.stages.length - 1 && (
-                                    <div className="absolute left-8 -bottom-3 w-0.5 h-3 bg-slate-700 z-20" />
+                                    <div className="absolute left-8 -bottom-3 w-0.5 h-3 bg-accent z-20" />
                                 )}
                             </motion.div>
                         );
@@ -419,14 +419,14 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
                 transition={{ delay: 0.5 }}
                 onClick={handleStartLearning}
                 disabled={!curriculum || !onSendGenieMessage}
-                className="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold rounded-xl text-lg transition-all shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
+                className="w-full py-4 bg-primary text-white font-bold rounded-xl text-lg transition-all shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-3"
             >
                 <Play className="w-5 h-5" />
                 {sessionStarted ? 'Continue Learning with Genie' : 'Start Learning with Genie'}
             </motion.button>
 
             {sessionStarted && (
-                <p className="text-center text-xs text-slate-500 mt-3">
+                <p className="text-center text-xs text-muted-foreground mt-3">
                     Genie is guiding you through the curriculum. Check the chat panel to continue.
                 </p>
             )}

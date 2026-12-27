@@ -62,20 +62,20 @@ const NeuronVisualizer: React.FC<NeuronVisualizerProps> = ({ data, onUpdate }) =
   }, [inputs, weights, bias]);
 
   return (
-    <div className="flex flex-col h-full bg-slate-900 text-slate-200 p-4 select-none overflow-y-auto">
+    <div className="flex flex-col h-full bg-card text-foreground p-4 select-none overflow-y-auto">
       <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-4">
         
         {/* Left: Interactive Controls */}
         <div className="space-y-6">
-          <div className="bg-slate-800/50 rounded-xl p-4 border border-white/5 relative group">
+          <div className="bg-muted rounded-xl p-4 border border-border relative group">
              <div className="absolute top-2 right-2 w-2 h-2 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" title="Live Sync Active" />
 
-            <h4 className="text-xs font-bold text-cyan-400 uppercase mb-3">Inputs (X)</h4>
+            <h4 className="text-xs font-bold text-primary mb-3">Inputs (X)</h4>
             {inputs.map((val, idx) => (
               <div key={`input-${idx}`} className="mb-3">
                 <div className="flex justify-between text-xs mb-1">
                   <span>Input x<sub>{idx}</sub></span>
-                  <span className="text-cyan-300">{val.toFixed(2)}</span>
+                  <span className="text-primary">{val.toFixed(2)}</span>
                 </div>
                 <input
                   type="range"
@@ -89,19 +89,19 @@ const NeuronVisualizer: React.FC<NeuronVisualizerProps> = ({ data, onUpdate }) =
                     setInputs(newInputs);
                     syncState(newInputs, weights, bias, `Input[${idx}] to ${newInputs[idx]}`);
                   }}
-                  className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-cyan-500"
+                  className="w-full h-1 bg-accent rounded-lg appearance-none cursor-pointer accent-cyan-500"
                 />
               </div>
             ))}
           </div>
 
-          <div className="bg-slate-800/50 rounded-xl p-4 border border-white/5 relative group">
+          <div className="bg-muted rounded-xl p-4 border border-border relative group">
             <div className="absolute top-2 right-2 w-2 h-2 bg-green-500 rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
-            <h4 className="text-xs font-bold text-purple-400 uppercase mb-3">Parameters</h4>
+            <h4 className="text-xs font-bold text-genie mb-3">Parameters</h4>
             <div className="mb-3">
                <div className="flex justify-between text-xs mb-1">
                   <span>Weight w<sub>0</sub></span>
-                  <span className="text-purple-300">{weights[0].toFixed(2)}</span>
+                  <span className="text-genie">{weights[0].toFixed(2)}</span>
                 </div>
                 <input type="range" min="-2" max="2" step="0.1" value={weights[0]}
                   onChange={(e) => { 
@@ -110,14 +110,14 @@ const NeuronVisualizer: React.FC<NeuronVisualizerProps> = ({ data, onUpdate }) =
                       setWeights(w); 
                       syncState(inputs, w, bias, `Weight[0] to ${w[0]}`);
                   }}
-                  className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-purple-500"
+                  className="w-full h-1 bg-accent rounded-lg appearance-none cursor-pointer accent-purple-500"
                 />
             </div>
             
             <div className="mb-3">
                <div className="flex justify-between text-xs mb-1">
                   <span>Bias (b)</span>
-                  <span className="text-yellow-300">{bias.toFixed(2)}</span>
+                  <span className="text-yellow-700">{bias.toFixed(2)}</span>
                 </div>
                 <input type="range" min="-5" max="5" step="0.1" value={bias}
                   onChange={(e) => {
@@ -125,7 +125,7 @@ const NeuronVisualizer: React.FC<NeuronVisualizerProps> = ({ data, onUpdate }) =
                       setBias(b);
                       syncState(inputs, weights, b, `Bias to ${b}`);
                   }}
-                  className="w-full h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-yellow-500"
+                  className="w-full h-1 bg-accent rounded-lg appearance-none cursor-pointer accent-yellow-500"
                 />
             </div>
           </div>
@@ -134,7 +134,7 @@ const NeuronVisualizer: React.FC<NeuronVisualizerProps> = ({ data, onUpdate }) =
         {/* Right: Visualization */}
         <div className="flex flex-col space-y-4">
           {/* Neuron Diagram */}
-          <div className="flex-1 bg-black/40 rounded-xl relative flex items-center justify-center border border-white/5 overflow-hidden min-h-[200px]">
+          <div className="flex-1 bg-muted rounded-xl relative flex items-center justify-center border border-border overflow-hidden min-h-[200px]">
              <svg className="absolute inset-0 w-full h-full opacity-30 pointer-events-none">
                 <line x1="20%" y1="30%" x2="50%" y2="50%" stroke="white" strokeWidth={Math.abs(weights[0]) + 1} />
                 <line x1="20%" y1="70%" x2="50%" y2="50%" stroke="white" strokeWidth={Math.abs(weights[1]) + 1} />
@@ -142,10 +142,10 @@ const NeuronVisualizer: React.FC<NeuronVisualizerProps> = ({ data, onUpdate }) =
              </svg>
 
              <div className="absolute left-[15%] top-[25%] text-xs text-center">
-                <div className="w-8 h-8 rounded-full bg-slate-700 border border-slate-500 flex items-center justify-center mb-1">x0</div>
+                <div className="w-8 h-8 rounded-full bg-accent border border-slate-500 flex items-center justify-center mb-1">x0</div>
              </div>
              <div className="absolute left-[15%] top-[65%] text-xs text-center">
-                <div className="w-8 h-8 rounded-full bg-slate-700 border border-slate-500 flex items-center justify-center mb-1">x1</div>
+                <div className="w-8 h-8 rounded-full bg-accent border border-slate-500 flex items-center justify-center mb-1">x1</div>
              </div>
 
              <motion.div 
@@ -156,14 +156,14 @@ const NeuronVisualizer: React.FC<NeuronVisualizerProps> = ({ data, onUpdate }) =
                     boxShadow: `0 0 ${output * 30}px rgba(34, 211, 238, 0.6)`
                 }}
              >
-                <div className="text-center text-white font-bold drop-shadow-md">
-                   <div className="text-[10px] opacity-70">Output</div>
+                <div className="text-center text-foreground font-bold drop-shadow-md">
+                   <div className="text-xs opacity-70">Output</div>
                    {output.toFixed(2)}
                 </div>
              </motion.div>
           </div>
 
-          <div className="h-32 bg-slate-900/50 rounded-xl border border-white/5 p-2">
+          <div className="h-32 bg-card rounded-xl border border-border p-2">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={graphData}>
                 <defs>

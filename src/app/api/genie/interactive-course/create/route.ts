@@ -2,31 +2,36 @@ import { NextRequest, NextResponse } from 'next/server';
 import { KnowledgeManager } from '@/lib/genie/brain/knowledge';
 import { SessionManager } from '@/lib/genie/brain/session';
 import { VectorBrain } from '@/lib/genie/brain/vector';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
+import { guard } from '@/lib/api/guard';
 
 export async function POST(request: NextRequest) {
   try {
-    const { userId, courseId, content, timeLimit } = await request.json();
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
 
-    if (!userId || !courseId) {
+    const { courseId, content, timeLimit } = await request.json();
+    const userId = auth.user.id;
+
+    if (!courseId) {
       return NextResponse.json(
-        { error: 'Missing required fields: userId and courseId' },
+        { error: 'Missing required field: courseId' },
         { status: 400 }
       );
     }
 
     // 1. Extract Hierarchical Knowledge Graph (HKG)
-    // If content is not provided, fetch it from study_kit_content
-    let courseContent = content;
-    if (!courseContent) {
-      const supabase = await createSupabaseServerClient();
-      const { data: kit } = await supabase
-        .from('study_kit_content')
-        .select('source_content')
-        .eq('id', courseId)
-        .single();
-      courseContent = kit?.source_content;
+    const { data: kit } = await auth.supabase
+      .from('study_kit_content')
+      .select('source_content')
+      .eq('id', courseId)
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    if (!kit) {
+      return NextResponse.json({ error: 'Course not found' }, { status: 404 });
     }
+
+    const courseContent = content || kit.source_content;
 
     if (!courseContent) {
       return NextResponse.json({ error: 'Course content not found' }, { status: 404 });

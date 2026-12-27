@@ -13,10 +13,13 @@ declare const process: { env: Record<string, string | undefined> };
 
 import { VoyageAIClient } from 'voyageai';
 
+export const isLocalAI = () => process.env.NODE_ENV === 'development' && process.env.LOCAL_AI === 'claude';
+
 // ============= KEY HELPERS =============
 
 export function getGeminiKeys(): string[] {
   return [
+    process.env.GEMINI_API_KEY,
     process.env.GEMINI_API_KEY_1,
     process.env.GEMINI_API_KEY_2,
     process.env.GEMINI_API_KEY_3,
@@ -200,6 +203,12 @@ Original Request: ${originalPrompt}`;
  * Robust streaming with automatic failover and continuity preservation
  */
 export async function* streamWithFallback(options: GenerateOptions): AsyncGenerator<string> {
+  if (isLocalAI()) {
+    const { streamLocal } = await import('./local-ai');
+    yield* streamLocal(options);
+    return;
+  }
+
   const { prompt, systemPrompt, temperature = 0.7, maxTokens = 4000, attachments = [] }: GenerateOptions = options;
   const model = options.model || 'oss';
   const hasImages = attachments.some(a => a.mimeType.startsWith('image/')) || model === 'vision';
@@ -406,6 +415,8 @@ export async function* streamWithFallback(options: GenerateOptions): AsyncGenera
  * VOYAGE AI is the primary provider for high-quality embeddings
  */
 export async function embedText(text: string): Promise<number[]> {
+  if (isLocalAI()) return (await import('./local-ai')).embedLocal(text);
+
   // 1. Try Voyage AI (Primary)
   const voyageKey = process.env.VOYAGE_API_KEY;
   if (voyageKey) {
@@ -485,8 +496,9 @@ export function cleanJsonResponse(text: string): string {
   if (jsonMatch && jsonMatch[1]) {
     cleaned = jsonMatch[1].trim();
   } else {
-    const firstBrace = cleaned.indexOf('{');
-    const lastBrace = cleaned.lastIndexOf('}');
+    const isArray = /^[^{]*\[/.test(cleaned);
+    const firstBrace = cleaned.indexOf(isArray ? '[' : '{');
+    const lastBrace = cleaned.lastIndexOf(isArray ? ']' : '}');
     if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
       cleaned = cleaned.substring(firstBrace, lastBrace + 1);
     }
@@ -498,6 +510,11 @@ export function cleanJsonResponse(text: string): string {
  * Generate AI content with prioritized Gemini Loop then Groq Loop
  */
 export async function generateWithFallback(options: GenerateOptions): Promise<GenerateResult> {
+  if (isLocalAI()) {
+    const { generateLocal } = await import('./local-ai');
+    return { text: await generateLocal(options), provider: 'local', success: true };
+  }
+
   const { prompt, systemPrompt, schema, temperature = 0.7, maxTokens = 4000, attachments = [] }: GenerateOptions = options;
   const model = options.model || 'oss';
   const hasImages = attachments.some(a => a.mimeType.startsWith('image/')) || model === 'vision';
@@ -765,6 +782,14 @@ export async function generateChat(options: ChatOptions): Promise<GenerateResult
 
   const systemMsg = messages.find(m => m.role === 'system')?.content;
   const nonSystemMessages = messages.filter(m => m.role !== 'system');
+
+  if (isLocalAI()) {
+    const { generateLocal } = await import('./local-ai');
+    const prompt = nonSystemMessages.length === 1
+      ? nonSystemMessages[0].content
+      : `Conversation so far:\n${nonSystemMessages.map(m => `${m.role}: ${m.content}`).join('\n\n')}\n\nReply as the assistant to the last user message.`;
+    return { text: await generateLocal({ prompt, systemPrompt: systemMsg, schema: jsonMode || undefined }), provider: 'local', success: true };
+  }
 
   // 1. TRY ALL GEMINI KEYS FIRST (Primary)
   const geminiKeys = getGeminiKeys();

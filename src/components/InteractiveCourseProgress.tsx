@@ -45,13 +45,13 @@ const ProgressBarComponent = forwardRef<ProgressBarHandle, ProgressBarProps>(
 
     return (
       <div className="flex items-center gap-3">
-        <span ref={labelRef} className="text-sm font-semibold text-white">0%</span>
-        <div className="w-24 h-1.5 bg-gray-800 rounded-full overflow-hidden">
+        <span ref={labelRef} className="text-sm font-semibold text-foreground">0%</span>
+        <div className="w-24 h-1.5 bg-muted rounded-full overflow-hidden">
           <motion.div
             ref={displayRef}
             initial={{ width: 0 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
-            className="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full"
+            className="h-full bg-primary rounded-full"
           />
         </div>
       </div>
@@ -76,10 +76,10 @@ export const StepProgress = ({ goals }: StepProgressProps) => {
   if (!goals || goals.length === 0) return null;
 
   return (
-    <div className="flex items-center gap-3 p-4 bg-gray-950/80 backdrop-blur-xl border-b border-gray-800 sticky top-0 z-30 overflow-x-auto no-scrollbar shadow-xl">
+    <div className="flex items-center gap-3 p-4 bg-background border-b border-border sticky top-0 z-30 overflow-x-auto no-scrollbar shadow-xl">
       <div className="flex-shrink-0 mr-2">
-        <div className="p-2 bg-gradient-to-br from-blue-500/10 to-purple-500/10 rounded-lg border border-blue-500/20">
-          <svg className="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="p-2 bg-primary-soft rounded-lg border border-primary/20">
+          <svg className="w-4 h-4 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
           </svg>
         </div>
@@ -88,9 +88,9 @@ export const StepProgress = ({ goals }: StepProgressProps) => {
         {goals.map((goal, idx) => (
           <React.Fragment key={goal.id}>
             <div className="flex items-center gap-2">
-              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold transition-all duration-500 ${goal.status === 'mastered' ? 'bg-green-500 text-white shadow-[0_0_12px_rgba(34,197,94,0.4)]' :
-                goal.status === 'in_progress' ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white animate-pulse shadow-[0_0_12px_rgba(96,165,250,0.4)]' :
-                  'bg-gray-800 text-gray-500 border border-gray-700'
+              <div className={`w-7 h-7 rounded-full flex items-center justify-center text-xs font-semibold transition-all duration-500 ${goal.status === 'mastered' ? 'bg-green-500 text-white ' :
+                goal.status === 'in_progress' ? 'bg-primary text-white animate-pulse ' :
+                  'bg-muted text-muted-foreground border border-border'
                 }`}>
                 {goal.status === 'mastered' ? (
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -99,23 +99,23 @@ export const StepProgress = ({ goals }: StepProgressProps) => {
                 ) : idx + 1}
               </div>
               <div className="flex flex-col">
-                <span className={`text-[9px] font-semibold uppercase tracking-wider truncate max-w-[80px] ${goal.status === 'mastered' ? 'text-green-400' :
-                  goal.status === 'in_progress' ? 'text-blue-400' :
-                    'text-gray-500'
+                <span className={`text-xs font-semibold truncate max-w-[80px] ${goal.status === 'mastered' ? 'text-green-700' :
+                  goal.status === 'in_progress' ? 'text-primary' :
+                    'text-muted-foreground'
                   }`}>
                   {goal.text}
                 </span>
-                <div className="h-0.5 w-full bg-gray-800 rounded-full mt-0.5 overflow-hidden">
+                <div className="h-0.5 w-full bg-muted rounded-full mt-0.5 overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${goal.confidence || 0}%` }}
-                    className={`h-full ${goal.status === 'mastered' ? 'bg-green-500' : 'bg-gradient-to-r from-blue-500 to-purple-500'}`}
+                    className={`h-full ${goal.status === 'mastered' ? 'bg-green-500' : 'bg-primary '}`}
                   />
                 </div>
               </div>
             </div>
             {idx < goals.length - 1 && (
-              <div className={`h-[1px] w-6 flex-shrink-0 ${goals[idx + 1].status !== 'pending' ? 'bg-gradient-to-r from-blue-500/50 to-purple-500/50' : 'bg-gray-800'
+              <div className={`h-[1px] w-6 flex-shrink-0 ${goals[idx + 1].status !== 'pending' ? 'bg-primary-soft ' : 'bg-muted'
                 }`} />
             )}
           </React.Fragment>

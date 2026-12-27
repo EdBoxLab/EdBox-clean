@@ -3,6 +3,7 @@
 // Endpoint to initialize the skill progression system
 // ============================================
 
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { 
   initializeSkillProgressionSystem, 
@@ -12,6 +13,9 @@ import {
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     // Verify tables exist first
     const tablesExist = await verifySkillProgressionTables();
     
@@ -48,6 +52,9 @@ export async function POST(request: NextRequest) {
 
 export async function GET(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     // Get current system stats
     const stats = await getSkillProgressionStats();
     const tablesExist = await verifySkillProgressionTables();

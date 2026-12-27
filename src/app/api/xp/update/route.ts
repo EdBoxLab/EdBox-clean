@@ -1,3 +1,5 @@
+import { isRateLimited } from '@/lib/rate-limit';
+import { clampInt } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 
@@ -10,7 +12,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { xpGained, activity, skillGraphId } = await request.json();
+    const body = await request.json();
+    const { activity, skillGraphId } = body;
+    const xpGained = clampInt(body.xpGained, 0, 200, 0);
+
+    if (await isRateLimited('xp', user.id, 30, '1 m')) {
+      return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+    }
 
     if (!xpGained || !activity) {
       return NextResponse.json(

@@ -11,7 +11,7 @@ const SkillGraphRenderer = dynamic(() => import('@/app/learning-path/[id]/SkillG
   ssr: false,
   loading: () => (
     <div className="flex items-center justify-center h-full">
-      <Loader2 className="w-8 h-8 animate-spin text-cyan-500" />
+      <Loader2 className="w-8 h-8 animate-spin text-primary0" />
     </div>
   ),
 });
@@ -75,24 +75,24 @@ const SkillGraphWidget: React.FC<SkillGraphWidgetProps> = ({ window: pulseWindow
   if (loading) {
     return (
       <div className="flex items-center justify-center h-full">
-        <Loader2 className="w-8 h-8 animate-spin text-cyan-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-primary0" />
       </div>
     );
   }
 
   if (error || !graph) {
     return (
-      <div className="flex items-center justify-center h-full text-red-400 p-4 text-center">
+      <div className="flex items-center justify-center h-full text-red-700 p-4 text-center">
         <div>
           <p className="font-semibold mb-2">Unable to load learning path</p>
-          <p className="text-sm text-slate-400">{error || 'Graph not found'}</p>
+          <p className="text-sm text-muted-foreground">{error || 'Graph not found'}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="h-full overflow-auto bg-slate-950">
+    <div className="h-full overflow-auto bg-background">
       <SkillGraphRenderer graph={graph} challenges={challenges} />
     </div>
   );

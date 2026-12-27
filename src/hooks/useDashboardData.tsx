@@ -1,120 +1,99 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { createSupabaseBrowserClient } from '@/lib/supabase/client';
-import React from 'react';
-import { Zap } from 'lucide-react';
+import { supabase } from '@/lib/supabase/client';
 
-export interface DashboardItem {
-    id: string;
-    title: string;
-    type: string;
-    href?: string;
-    icon?: React.ReactNode;
-    progress?: number;
+export interface StudyKitSummary {
+  id: string;
+  title: string;
+  createdAt: string;
+  contents: string[];
 }
 
+export interface DashboardItem {
+  id: string;
+  title: string;
+  type: string;
+  href?: string;
+  icon?: React.ReactNode;
+  progress?: number;
+}
+
+interface Profile {
+  id: string;
+  full_name?: string | null;
+  username?: string | null;
+  onboarding_completed?: boolean | null;
+}
+
+const LABELS: Record<string, [string, string]> = {
+  flashcards: ['flashcard', 'flashcards'],
+  quizzes: ['question', 'questions'],
+};
+
+const describeContents = (content: Record<string, unknown> | null): string[] => {
+  if (!content) return [];
+  if (Array.isArray(content.chapters)) return [`${content.chapters.length} chapters`];
+
+  const counts = Object.entries(LABELS).flatMap(([key, [one, many]]) => {
+    const items = content[key];
+    return Array.isArray(items) && items.length ? [`${items.length} ${items.length === 1 ? one : many}`] : [];
+  });
+  return [...counts, ...(content.notes ? ['notes'] : []), ...(content.mindmaps ? ['mind map'] : [])];
+};
+
+const loadStudyKits = async (): Promise<StudyKitSummary[]> => {
+  const response = await fetch('/api/study-kit/list');
+  if (!response.ok) throw new Error('Could not load study kits');
+  const { studyKits = [] } = await response.json();
+  return studyKits.map((kit: Record<string, any>) => ({
+    id: kit.id,
+    title: kit.title || 'Untitled study kit',
+    createdAt: kit.created_at,
+    contents: describeContents(kit.generated_content),
+  }));
+};
+
 export const useDashboardData = () => {
-    const supabase = createSupabaseBrowserClient();
-    const router = useRouter();
+  const router = useRouter();
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [studyKits, setStudyKits] = useState<StudyKitSummary[]>([]);
+  const [kitsStatus, setKitsStatus] = useState<'loading' | 'ready' | 'error'>('loading');
 
-    const [user, setUser] = useState<any>(null);
-    const [profile, setProfile] = useState<any>(null);
-    const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    let isCurrent = true;
 
-    const [studyKits, setStudyKits] = useState<DashboardItem[]>([]);
+    const loadProfile = async () => {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return router.replace('/login');
 
-    const [kitsLoading, setKitsLoading] = useState(true);
-
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const { data: { user } } = await supabase.auth.getUser();
-                if (!user) {
-                    router.push('/login');
-                    return;
-                }
-                setUser(user);
-
-                const { data: profileData, error: profileError } = await supabase
-                    .from('profiles')
-                    .select('*')
-                    .eq('id', user.id)
-                    .single();
-
-                if (profileData) {
-                    setProfile(profileData);
-                } else if (!profileError || profileError.code === 'PGRST116') {
-                    const { data: newProfile } = await supabase
-                        .from('profiles')
-                        .insert([{ id: user.id, email: user.email }])
-                        .select()
-                        .single();
-                    if (newProfile) setProfile(newProfile);
-                }
-
-                setLoading(false);
-
-                const fetchStudyKits = async () => {
-                    try {
-                        const kitsRes = await fetch('/api/study-kit/list');
-                        const kitsJson = await kitsRes.json();
-                        if (kitsJson.studyKits) {
-                            setStudyKits(kitsJson.studyKits.map((kit: any) => ({
-                                id: kit.id,
-                                title: kit.title || 'Untitled Study Kit',
-                                type: 'Study Kit',
-                                href: `/tools/study-kit?id=${kit.id}`,
-                                icon: <Zap className="w-8 h-8 text-yellow-300" />
-                            })));
-                        }
-                    } catch (error) {
-                        console.error("Error fetching study kits:", error);
-                    } finally {
-                        setKitsLoading(false);
-                    }
-                };
-
-                fetchStudyKits();
-
-            } catch (error) {
-                console.error("Error loading dashboard data:", error);
-                setLoading(false);
-            }
-        };
-
-        fetchData();
-    }, [supabase, router]);
-
-    const handleDelete = async (id: string, type: string) => {
-        if (!confirm(`Are you sure you want to delete this ${type}?`)) return;
-
-        let endpoint = '';
-        if (type === 'Study Kit') endpoint = `/api/study-kit/${id}`;
-
-        if (!endpoint) return;
-
-        try {
-            const res = await fetch(endpoint, { method: 'DELETE' });
-            if (res.ok || res.status === 204) {
-                if (type === 'Study Kit') {
-                    setStudyKits(prev => prev.filter(k => k.id !== id));
-                }
-            } else {
-                alert(`Failed to delete ${type}`);
-            }
-        } catch (error) {
-            console.error(`Error deleting ${type}:`, error);
-            alert(`Error deleting ${type}`);
-        }
+      const { data, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle();
+      const saved = data || error
+        ? data
+        : (await supabase.from('profiles').insert({ id: user.id, email: user.email }).select().single()).data;
+      if (!isCurrent) return;
+      setProfile(saved);
+      setLoading(false);
     };
 
-    return {
-        user,
-        profile,
-        setProfile,
-        loading,
-        studyKits,
-        kitsLoading,
-        handleDelete
-    };
+    loadProfile().catch(() => isCurrent && setLoading(false));
+    loadStudyKits()
+      .then((kits) => {
+        if (!isCurrent) return;
+        setStudyKits(kits);
+        setKitsStatus('ready');
+      })
+      .catch(() => isCurrent && setKitsStatus('error'));
+
+    return () => { isCurrent = false; };
+  }, [router]);
+
+  const deleteStudyKit = async (id: string) => {
+    const response = await fetch(`/api/study-kit/${id}`, { method: 'DELETE' });
+    if (!response.ok) return false;
+    setStudyKits((kits) => kits.filter((kit) => kit.id !== id));
+    return true;
+  };
+
+  return { profile, setProfile, loading, studyKits, kitsStatus, deleteStudyKit };
 };

@@ -38,7 +38,7 @@ export default function InternalShareButtons({
       <div className={`flex items-center gap-2 ${className}`}>
         <button
           onClick={() => handleQuickShare('circle')}
-          className="p-2 text-gray-500 hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
+          className="p-2 text-muted-foreground hover:text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
           title="Share to Study Circle"
         >
           <Users className="w-4 h-4" />
@@ -46,7 +46,7 @@ export default function InternalShareButtons({
         
         <button
           onClick={() => handleQuickShare('message')}
-          className="p-2 text-gray-500 hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+          className="p-2 text-muted-foreground hover:text-green-600 hover:bg-green-50 rounded-lg transition-colors"
           title="Send to Friend"
         >
           <MessageCircle className="w-4 h-4" />
@@ -93,7 +93,7 @@ export function QuickCircleShare({
     <button
       onClick={handleShare}
       disabled={sharing}
-      className="inline-flex items-center gap-2 px-3 py-1.5 bg-purple-100 hover:bg-purple-200 text-purple-700 rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
+      className="inline-flex items-center gap-2 px-3 py-1.5 bg-purple-100 hover:bg-purple-200 text-genie rounded-lg text-sm font-medium transition-colors disabled:opacity-50"
     >
       {sharing ? (
         <div className="w-4 h-4 border-2 border-purple-600 border-t-transparent rounded-full animate-spin" />

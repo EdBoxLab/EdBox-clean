@@ -1,3 +1,4 @@
+import { guard, ownsIteration, ownsSession } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { understandingAssessment } from '@/lib/services/understanding-assessment';
 import { adaptiveResponseSystem } from '@/lib/services/adaptive-response-system';
@@ -8,6 +9,9 @@ const sessionManager = new InteractiveCourseSessionManager(true);
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
     const { sessionId, questionId, answer, iterationId } = await request.json();
 
     if (!sessionId || !questionId || !answer) {
@@ -15,6 +19,12 @@ export async function POST(request: NextRequest) {
         { error: 'Missing required fields: sessionId, questionId, and answer' },
         { status: 400 }
       );
+    }
+
+    const isOwner = await ownsSession(auth.supabase, auth.user.id, sessionId)
+      && (!iterationId || await ownsIteration(auth.supabase, sessionId, iterationId));
+    if (!isOwner) {
+      return NextResponse.json({ error: 'Session not found' }, { status: 404 });
     }
 
     // Evaluate the response

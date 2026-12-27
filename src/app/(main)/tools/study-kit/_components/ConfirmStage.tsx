@@ -22,29 +22,29 @@ export const ConfirmStage = ({
     return (
         <div className="max-w-xl mx-auto space-y-8">
             <div className="text-center mb-8">
-                <button onClick={() => setCurrentStep('options')} className="text-zinc-500 hover:text-white flex items-center gap-2 mx-auto mb-4">
+                <button onClick={() => setCurrentStep('options')} className="text-muted-foreground hover:text-foreground flex items-center gap-2 mx-auto mb-4">
                     <ArrowLeft className="w-4 h-4" /> Back to Setup
                 </button>
                 <h2 className="text-3xl font-bold">Ready to Generate?</h2>
-                <p className="text-zinc-400 mt-2">Finalize your input and confirm the study kit generation.</p>
+                <p className="text-muted-foreground mt-2">Finalize your input and confirm the study kit generation.</p>
             </div>
 
             <div className="space-y-6">
                 {/* Prompt Input */}
-                <div className="bg-zinc-900/50 border border-zinc-800 rounded-3xl p-6">
-                    <h3 className="text-sm font-bold text-zinc-500 uppercase tracking-widest mb-4">Topic or PDF Context</h3>
+                <div className="bg-card border border-border rounded-3xl p-6">
+                    <h3 className="text-sm font-bold text-muted-foreground mb-4">Topic or PDF Context</h3>
 
                     {uploadedFile ? (
-                        <div className="flex items-center justify-between bg-zinc-950 p-4 rounded-2xl border border-zinc-800">
+                        <div className="flex items-center justify-between bg-background p-4 rounded-2xl border border-border">
                             <div className="flex items-center gap-3">
-                                <FileText className="w-6 h-6 text-indigo-400" />
+                                <FileText className="w-6 h-6 text-primary" />
                                 <div className="text-left">
-                                    <p className="font-medium text-white truncate max-w-[200px]">{uploadedFile.name}</p>
-                                    <p className="text-xs text-zinc-500">{(uploadedFile.size / 1024).toFixed(2)} KB</p>
+                                    <p className="font-medium text-foreground truncate max-w-[200px]">{uploadedFile.name}</p>
+                                    <p className="text-xs text-muted-foreground">{(uploadedFile.size / 1024).toFixed(2)} KB</p>
                                 </div>
                             </div>
-                            <button onClick={() => setUploadedFile(null)} className="p-2 hover:bg-zinc-800 rounded-lg">
-                                <X className="w-4 h-4 text-zinc-500" />
+                            <button onClick={() => setUploadedFile(null)} className="p-2 hover:bg-muted rounded-lg">
+                                <X className="w-4 h-4 text-muted-foreground" />
                             </button>
                         </div>
                     ) : (
@@ -53,7 +53,7 @@ export const ConfirmStage = ({
                                 value={prompt}
                                 onChange={(e) => setPrompt(e.target.value)}
                                 placeholder="Enter topic here..."
-                                className="w-full h-32 bg-zinc-950 border border-zinc-800 rounded-2xl p-4 text-white placeholder-zinc-700 resize-none focus:outline-none focus:border-indigo-500 transition"
+                                className="w-full h-32 bg-background border border-border rounded-2xl p-4 text-foreground placeholder:text-muted-foreground resize-none focus:outline-none focus:border-primary transition"
                             />
                             <div className="flex items-center gap-3">
                                 <input
@@ -64,7 +64,7 @@ export const ConfirmStage = ({
                                 />
                                 <button
                                     onClick={() => fileInputRef.current?.click()}
-                                    className="flex-1 py-3 border border-dashed border-zinc-800 hover:border-indigo-500 text-zinc-500 hover:text-indigo-400 rounded-xl transition flex items-center justify-center gap-2 text-sm"
+                                    className="flex-1 py-3 border border-dashed border-border hover:border-primary text-muted-foreground hover:text-primary rounded-xl transition flex items-center justify-center gap-2 text-sm"
                                 >
                                     <Upload className="w-4 h-4" /> Upload Material
                                 </button>
@@ -74,13 +74,13 @@ export const ConfirmStage = ({
                 </div>
 
                 {/* Summary Card */}
-                <div className="bg-indigo-600/10 border border-indigo-500/20 rounded-3xl p-6 flex flex-col items-center text-center">
-                    <Zap className="w-8 h-8 text-indigo-400 mb-3" />
-                    <div className="text-zinc-300">
+                <div className="bg-primary/10 border border-primary/20 rounded-3xl p-6 flex flex-col items-center text-center">
+                    <Zap className="w-8 h-8 text-primary mb-3" />
+                    <div className="text-foreground">
                         I will generate:
                         <div className="flex flex-wrap justify-center gap-2 mt-2">
                             {types.map((t: string) => (
-                                <span key={t} className="px-3 py-1 bg-indigo-500/20 text-indigo-400 rounded-full text-xs font-bold uppercase">
+                                <span key={t} className="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs font-bold ">
                                     {t}
                                 </span>
                             ))}
@@ -95,7 +95,7 @@ export const ConfirmStage = ({
                 <button
                     onClick={handleGenerate}
                     disabled={(!prompt.trim() && !uploadedFile) || isGenerating}
-                    className="w-full py-5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-2xl font-bold text-lg shadow-xl shadow-indigo-950/50 transition-all flex items-center justify-center gap-3"
+                    className="w-full py-5 bg-primary rounded-2xl font-bold text-lg shadow-xl transition-all flex items-center justify-center gap-3 text-white"
                 >
                     {isGenerating ? <Loader2 className="w-6 h-6 animate-spin" /> : <Zap className="w-6 h-6" />}
                     Generate Study Kit

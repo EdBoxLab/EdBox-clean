@@ -159,9 +159,9 @@ export function ChapterReviewScreen({
   };
 
   const getConfidenceColor = (confidence: number) => {
-    if (confidence >= 0.8) return 'text-green-400';
-    if (confidence >= 0.6) return 'text-yellow-400';
-    return 'text-orange-400';
+    if (confidence >= 0.8) return 'text-green-700';
+    if (confidence >= 0.6) return 'text-yellow-700';
+    return 'text-orange-700';
   };
 
   const getConfidenceLabel = (confidence: number) => {
@@ -172,15 +172,15 @@ export function ChapterReviewScreen({
 
   return (
     <div className="w-full max-w-4xl mx-auto space-y-6">
-      <div className="bg-gradient-to-br from-indigo-950/80 via-zinc-900 to-purple-950/50 border border-indigo-500/20 rounded-3xl p-6 sm:p-8">
+      <div className="bg-primary-soft border border-primary/20 rounded-3xl p-6 sm:p-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-indigo-500/20 rounded-2xl flex items-center justify-center">
-              <BookOpen className="w-6 h-6 text-indigo-400" />
+            <div className="w-12 h-12 bg-primary/20 rounded-2xl flex items-center justify-center">
+              <BookOpen className="w-6 h-6 text-primary" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Chapter Detection Results</h2>
-              <p className="text-sm text-zinc-400">
+              <h2 className="text-xl font-bold text-foreground">Chapter Detection Results</h2>
+              <p className="text-sm text-muted-foreground">
                 We detected {chapters.length} chapters. Review and adjust before generation.
               </p>
             </div>
@@ -188,7 +188,7 @@ export function ChapterReviewScreen({
           <button
             onClick={onRegenerate}
             disabled={isRegenerating}
-            className="flex items-center gap-2 px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
+            className="flex items-center gap-2 px-4 py-2 bg-muted hover:bg-accent rounded-xl text-sm font-medium transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`w-4 h-4 ${isRegenerating ? 'animate-spin' : ''}`} />
             Regenerate
@@ -196,21 +196,21 @@ export function ChapterReviewScreen({
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
-          <div className="bg-zinc-800/50 rounded-xl p-3">
-            <p className="text-xs text-zinc-500 uppercase tracking-wider">Document Type</p>
-            <p className="text-sm font-medium text-white capitalize">{documentAnalysis.detectedType}</p>
+          <div className="bg-muted rounded-xl p-3">
+            <p className="text-xs text-muted-foreground ">Document Type</p>
+            <p className="text-sm font-medium text-foreground capitalize">{documentAnalysis.detectedType}</p>
           </div>
-          <div className="bg-zinc-800/50 rounded-xl p-3">
-            <p className="text-xs text-zinc-500 uppercase tracking-wider">Structure</p>
-            <p className="text-sm font-medium text-white capitalize">{documentAnalysis.structuralPattern}</p>
+          <div className="bg-muted rounded-xl p-3">
+            <p className="text-xs text-muted-foreground ">Structure</p>
+            <p className="text-sm font-medium text-foreground capitalize">{documentAnalysis.structuralPattern}</p>
           </div>
-          <div className="bg-zinc-800/50 rounded-xl p-3">
-            <p className="text-xs text-zinc-500 uppercase tracking-wider">Complexity</p>
-            <p className="text-sm font-medium text-white capitalize">{documentAnalysis.complexity}</p>
+          <div className="bg-muted rounded-xl p-3">
+            <p className="text-xs text-muted-foreground ">Complexity</p>
+            <p className="text-sm font-medium text-foreground capitalize">{documentAnalysis.complexity}</p>
           </div>
-          <div className="bg-zinc-800/50 rounded-xl p-3">
-            <p className="text-xs text-zinc-500 uppercase tracking-wider">Est. Study Time</p>
-            <p className="text-sm font-medium text-white">
+          <div className="bg-muted rounded-xl p-3">
+            <p className="text-xs text-muted-foreground ">Est. Study Time</p>
+            <p className="text-sm font-medium text-foreground">
               {Object.values(recommendations.estimatedStudyTime).reduce((total, time) => {
                 const mins = parseInt(time.match(/\d+/)?.[0] || '0');
                 return total + mins;
@@ -226,15 +226,15 @@ export function ChapterReviewScreen({
             className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 mb-4 flex items-center justify-between"
           >
             <div className="flex items-center gap-3">
-              <Merge className="w-5 h-5 text-amber-400" />
-              <span className="text-amber-200">
+              <Merge className="w-5 h-5 text-amber-700" />
+              <span className="text-amber-700">
                 {selectedForMerge.length} chapters selected for merging
               </span>
             </div>
             <div className="flex gap-2">
               <button
                 onClick={() => setSelectedForMerge([])}
-                className="px-3 py-1.5 bg-zinc-700 hover:bg-zinc-600 rounded-lg text-sm transition-colors"
+                className="px-3 py-1.5 bg-accent hover:bg-accent rounded-lg text-sm transition-colors"
               >
                 Cancel
               </button>
@@ -258,44 +258,44 @@ export function ChapterReviewScreen({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, x: -100 }}
-              className={`bg-zinc-900 border rounded-2xl overflow-hidden transition-all ${
+              className={`bg-card border rounded-2xl overflow-hidden transition-all ${
                 selectedForMerge.includes(chapter.id) 
                   ? 'border-amber-500/50 ring-1 ring-amber-500/30' 
                   : editingId === chapter.id
-                    ? 'border-indigo-500/50 ring-1 ring-indigo-500/30'
-                    : 'border-zinc-800 hover:border-zinc-700'
+                    ? 'border-primary/50 ring-1 ring-primary/30'
+                    : 'border-border hover:border-border'
               }`}
             >
               {editingId === chapter.id ? (
                 <div className="p-5 space-y-4">
                   <div>
-                    <label className="text-xs text-zinc-500 uppercase tracking-wider mb-1 block">Title</label>
+                    <label className="text-xs text-muted-foreground mb-1 block">Title</label>
                     <input
                       type="text"
                       value={editTitle}
                       onChange={(e) => setEditTitle(e.target.value)}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-indigo-500"
+                      className="w-full bg-muted border border-border rounded-xl px-4 py-2 text-foreground focus:outline-none focus:border-primary"
                     />
                   </div>
                   <div>
-                    <label className="text-xs text-zinc-500 uppercase tracking-wider mb-1 block">Summary</label>
+                    <label className="text-xs text-muted-foreground mb-1 block">Summary</label>
                     <textarea
                       value={editSummary}
                       onChange={(e) => setEditSummary(e.target.value)}
                       rows={3}
-                      className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-indigo-500 resize-none"
+                      className="w-full bg-muted border border-border rounded-xl px-4 py-2 text-foreground focus:outline-none focus:border-primary resize-none"
                     />
                   </div>
                   <div className="flex justify-end gap-2">
                     <button
                       onClick={handleEditCancel}
-                      className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-xl text-sm transition-colors"
+                      className="px-4 py-2 bg-accent hover:bg-accent rounded-xl text-sm transition-colors"
                     >
                       <X className="w-4 h-4" />
                     </button>
                     <button
                       onClick={handleEditSave}
-                      className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-medium transition-colors"
+                      className="px-4 py-2 bg-primary hover:bg-primary rounded-xl text-sm font-medium transition-colors text-white"
                     >
                       <Check className="w-4 h-4" />
                     </button>
@@ -308,17 +308,17 @@ export function ChapterReviewScreen({
                       <button
                         onClick={() => handleMoveUp(index)}
                         disabled={index === 0}
-                        className="p-1 text-zinc-500 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="p-1 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         <ChevronUp className="w-4 h-4" />
                       </button>
-                      <div className="w-8 h-8 bg-indigo-500/20 rounded-lg flex items-center justify-center text-indigo-400 font-bold text-sm">
+                      <div className="w-8 h-8 bg-primary/20 rounded-lg flex items-center justify-center text-primary font-bold text-sm">
                         {chapter.chapterNumber}
                       </div>
                       <button
                         onClick={() => handleMoveDown(index)}
                         disabled={index === chapters.length - 1}
-                        className="p-1 text-zinc-500 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                        className="p-1 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                       >
                         <ChevronDown className="w-4 h-4" />
                       </button>
@@ -327,11 +327,11 @@ export function ChapterReviewScreen({
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
-                          <h3 className="font-bold text-white text-lg mb-1">{chapter.title}</h3>
-                          <p className="text-zinc-400 text-sm line-clamp-2">{chapter.summary}</p>
+                          <h3 className="font-bold text-foreground text-lg mb-1">{chapter.title}</h3>
+                          <p className="text-muted-foreground text-sm line-clamp-2">{chapter.summary}</p>
                         </div>
                         <div className="flex items-center gap-2">
-                          <span className={`text-xs px-2 py-1 rounded-full bg-zinc-800 ${getConfidenceColor(chapter.confidence)}`}>
+                          <span className={`text-xs px-2 py-1 rounded-full bg-muted ${getConfidenceColor(chapter.confidence)}`}>
                             {getConfidenceLabel(chapter.confidence)} confidence
                           </span>
                         </div>
@@ -342,7 +342,7 @@ export function ChapterReviewScreen({
                           {chapter.keyTopics.slice(0, 5).map((topic, i) => (
                             <span
                               key={i}
-                              className="text-xs px-2 py-1 bg-zinc-800 rounded-lg text-zinc-400"
+                              className="text-xs px-2 py-1 bg-muted rounded-lg text-muted-foreground"
                             >
                               {topic}
                             </span>
@@ -350,7 +350,7 @@ export function ChapterReviewScreen({
                         </div>
                       )}
 
-                      <div className="flex items-center gap-4 mt-3 text-xs text-zinc-500">
+                      <div className="flex items-center gap-4 mt-3 text-xs text-muted-foreground">
                         <span className="flex items-center gap-1">
                           <BookOpen className="w-3 h-3" />
                           {Math.round((chapter.endPosition - chapter.startPosition) / 3000)} pages
@@ -371,8 +371,8 @@ export function ChapterReviewScreen({
                         onClick={() => toggleMergeSelect(chapter.id)}
                         className={`p-2 rounded-lg transition-colors ${
                           selectedForMerge.includes(chapter.id)
-                            ? 'bg-amber-500/20 text-amber-400'
-                            : 'text-zinc-500 hover:text-white hover:bg-zinc-800'
+                            ? 'bg-amber-500/20 text-amber-700'
+                            : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                         }`}
                         title="Select for merge"
                       >
@@ -380,7 +380,7 @@ export function ChapterReviewScreen({
                       </button>
                       <button
                         onClick={() => handleEditStart(chapter)}
-                        className="p-2 text-zinc-500 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+                        className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
                         title="Edit chapter"
                       >
                         <Edit3 className="w-4 h-4" />
@@ -388,7 +388,7 @@ export function ChapterReviewScreen({
                       <button
                         onClick={() => handleDelete(chapter.id)}
                         disabled={chapters.length <= 1}
-                        className="p-2 text-zinc-500 hover:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
+                        className="p-2 text-muted-foreground hover:text-red-700 hover:bg-red-500/10 rounded-lg transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                         title="Delete chapter"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -403,13 +403,13 @@ export function ChapterReviewScreen({
       </div>
 
       <div className="flex justify-between items-center pt-4">
-        <div className="text-sm text-zinc-500">
+        <div className="text-sm text-muted-foreground">
           <AlertCircle className="w-4 h-4 inline mr-1" />
           Chapters will generate all content types (quizzes, flashcards, notes, mindmaps)
         </div>
         <button
           onClick={handleConfirm}
-          className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 rounded-xl font-bold text-sm transition-all shadow-lg"
+          className="flex items-center gap-2 px-6 py-3 bg-primary rounded-xl font-bold text-sm transition-all shadow-lg text-white"
         >
           <Sparkles className="w-4 h-4" />
           Generate Study Kit ({chapters.length} Chapters)
@@ -429,18 +429,18 @@ export function ChapterReviewScreen({
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 max-w-md mx-4"
+              className="bg-card border border-border rounded-2xl p-6 max-w-md mx-4"
               onClick={(e) => e.stopPropagation()}
             >
-              <h3 className="text-lg font-bold text-white mb-2">Merge Chapters</h3>
-              <p className="text-zinc-400 mb-4">
+              <h3 className="text-lg font-bold text-foreground mb-2">Merge Chapters</h3>
+              <p className="text-muted-foreground mb-4">
                 Are you sure you want to merge {selectedForMerge.length} chapters into one? 
                 This will combine all their content.
               </p>
               <div className="flex justify-end gap-2">
                 <button
                   onClick={() => setShowMergeConfirm(false)}
-                  className="px-4 py-2 bg-zinc-700 hover:bg-zinc-600 rounded-xl text-sm transition-colors"
+                  className="px-4 py-2 bg-accent hover:bg-accent rounded-xl text-sm transition-colors"
                 >
                   Cancel
                 </button>

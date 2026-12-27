@@ -19,7 +19,7 @@ export const FlashcardsView = ({
     }
     
     if (!Array.isArray(flashcardData) || flashcardData.length === 0) {
-        return <div className="col-span-full p-6 bg-zinc-900 rounded-xl text-center text-zinc-400">No flashcards available</div>;
+        return <div className="col-span-full p-6 bg-card rounded-xl text-center text-muted-foreground">No flashcards available</div>;
     }
 
     return (
@@ -37,7 +37,7 @@ export const FlashcardsView = ({
                         <button
                             onClick={() => handleGenerateMore('flashcards')}
                             disabled={isGeneratingMore}
-                            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-zinc-700 disabled:to-zinc-700 rounded-xl font-bold text-sm transition-all shadow-lg"
+                            className="flex items-center gap-2 px-6 py-3 bg-primary rounded-xl font-bold text-sm transition-all shadow-lg text-white"
                         >
                             {isGeneratingMore ? (
                                 <>
@@ -56,7 +56,7 @@ export const FlashcardsView = ({
                         <button
                             onClick={() => handleWatchAd('flashcards')}
                             disabled={isGeneratingMore}
-                            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:from-zinc-700 disabled:to-zinc-700 rounded-xl font-bold text-sm transition-all shadow-lg"
+                            className="flex items-center gap-2 px-6 py-3 bg-primary rounded-xl font-bold text-sm transition-all shadow-lg text-white"
                         >
                             {isGeneratingMore ? (
                                 <>

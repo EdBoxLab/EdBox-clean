@@ -156,21 +156,21 @@ export default function ProfilePage() {
   const currentAvatar = selectedEmoji || avatarUrl;
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#09090b] via-[#0f0f14] to-[#09090b] p-4 sm:p-6 md:p-8">
+    <div className="min-h-screen bg-primary-soft p-4 sm:p-6 md:p-8">
 <div className="max-w-4xl mx-auto space-y-6">
           <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="flex items-center gap-3"
         >
-          <div className="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-xl flex items-center justify-center">
-            <UserIcon className="w-7 h-7 text-white" />
+          <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white">
+            <UserIcon className="w-7 h-7 text-foreground" />
           </div>
           <div>
-            <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-400">
+            <h1 className="text-3xl font-bold text-foreground">
               Your Profile
             </h1>
-            <p className="text-zinc-400">Customize your avatar and personal info</p>
+            <p className="text-muted-foreground">Customize your avatar and personal info</p>
           </div>
         </motion.div>
 
@@ -179,9 +179,9 @@ export default function ProfilePage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
         >
-          <Card className="bg-zinc-900/50 border-zinc-800">
+          <Card className="bg-card border-border">
             <CardHeader>
-              <CardTitle className="text-white">Profile Information</CardTitle>
+              <CardTitle className="text-foreground">Profile Information</CardTitle>
               <CardDescription>Update your profile details</CardDescription>
             </CardHeader>
 
@@ -189,13 +189,13 @@ export default function ProfilePage() {
               <form onSubmit={handleSaveProfile} className="space-y-6">
                 {/* Avatar Section */}
                 <div className="space-y-4">
-                  <label className="block text-sm font-medium text-zinc-200">
+                  <label className="block text-sm font-medium text-foreground">
                     Profile Avatar
                   </label>
 
                   {/* Current Avatar Display */}
                   <div className="flex items-center gap-4">
-                    <div className="w-24 h-24 bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-2xl flex items-center justify-center border-2 border-zinc-700 overflow-hidden">
+                    <div className="w-24 h-24 bg-card rounded-2xl flex items-center justify-center border-2 border-border overflow-hidden">
                       {currentAvatar ? (
                         currentAvatar.length <= 2 ? (
                           <span className="text-5xl">{currentAvatar}</span>
@@ -203,12 +203,12 @@ export default function ProfilePage() {
                           <img src={currentAvatar} alt="Avatar" className="w-full h-full object-cover" />
                         )
                       ) : (
-                        <UserIcon className="w-12 h-12 text-zinc-500" />
+                        <UserIcon className="w-12 h-12 text-muted-foreground" />
                       )}
                     </div>
                     <div>
-                      <p className="text-sm text-zinc-300 font-medium">{fullName || 'Your Name'}</p>
-                      <p className="text-xs text-zinc-500">{user?.email}</p>
+                      <p className="text-sm text-foreground font-medium">{fullName || 'Your Name'}</p>
+                      <p className="text-xs text-muted-foreground">{user?.email}</p>
                     </div>
                   </div>
 
@@ -239,7 +239,7 @@ export default function ProfilePage() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="p-4 bg-zinc-800/50 rounded-xl border border-zinc-700"
+                        className="p-4 bg-muted rounded-xl border border-border"
                       >
                         <div className="grid grid-cols-6 sm:grid-cols-8 gap-3 max-h-[400px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-zinc-900">
                           {AVAILABLE_AVATARS.map((emoji, idx) => (
@@ -256,8 +256,8 @@ export default function ProfilePage() {
                                 relative w-14 h-14 flex items-center justify-center text-3xl rounded-xl
                                 transition-all duration-200
                                 ${selectedEmoji === emoji 
-                                  ? 'bg-gradient-to-br from-blue-500 to-purple-600 ring-2 ring-blue-400 shadow-lg shadow-blue-500/50' 
-                                  : 'bg-zinc-700/50 hover:bg-zinc-600/60'}
+                                  ? 'bg-primary ring-2 ring-primary shadow-lg ' 
+                                  : 'bg-accent hover:bg-accent'}
                               `}
                             >
                               {emoji}
@@ -265,9 +265,9 @@ export default function ProfilePage() {
                                 <motion.div
                                   initial={{ scale: 0 }}
                                   animate={{ scale: 1 }}
-                                  className="absolute -top-1 -right-1 bg-green-500 rounded-full p-1"
+                                  className="absolute -top-1 -right-1 bg-green-500 rounded-full p-1 text-white"
                                 >
-                                  <Check className="w-3 h-3 text-white" />
+                                  <Check className="w-3 h-3 text-foreground" />
                                 </motion.div>
                               )}
                             </motion.button>
@@ -280,12 +280,12 @@ export default function ProfilePage() {
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="p-6 bg-zinc-800/50 rounded-xl border-2 border-dashed border-zinc-700 hover:border-blue-500 transition-colors"
+                        className="p-6 bg-muted rounded-xl border-2 border-dashed border-border hover:border-primary transition-colors"
                       >
                         <label className="flex flex-col items-center cursor-pointer">
-                          <Upload className="w-10 h-10 text-zinc-400 mb-2" />
-                          <p className="text-sm text-zinc-300 font-medium mb-1">Upload custom avatar</p>
-                          <p className="text-xs text-zinc-500">PNG, JPG up to 2MB</p>
+                          <Upload className="w-10 h-10 text-muted-foreground mb-2" />
+                          <p className="text-sm text-foreground font-medium mb-1">Upload custom avatar</p>
+                          <p className="text-xs text-muted-foreground">PNG, JPG up to 2MB</p>
                           <input
                             type="file"
                             onChange={handleFileUpload}
@@ -300,22 +300,22 @@ export default function ProfilePage() {
 
                 {/* Name Input */}
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-zinc-200">Full Name</label>
+                  <label className="block text-sm font-medium text-foreground">Full Name</label>
                   <Input
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="Enter your name"
-                    className="bg-zinc-800/50 border-zinc-700 text-white"
+                    className="bg-muted border-border text-foreground"
                   />
                 </div>
 
                 {/* Email (Read-only) */}
                 <div className="space-y-2">
-                  <label className="block text-sm font-medium text-zinc-200">Email</label>
+                  <label className="block text-sm font-medium text-foreground">Email</label>
                   <Input
                     value={user?.email ?? ''}
                     disabled
-                    className="bg-zinc-800/30 border-zinc-700 text-zinc-400 cursor-not-allowed"
+                    className="bg-muted border-border text-muted-foreground cursor-not-allowed"
                   />
                 </div>
 
@@ -323,7 +323,7 @@ export default function ProfilePage() {
                 <Button
                   type="submit"
                   disabled={loading}
-                  className="w-full bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-500 hover:to-blue-500 text-white font-semibold py-3"
+                  className="w-full bg-primary text-white font-semibold py-3"
                 >
                   {loading ? 'Saving...' : 'Save Changes'}
                 </Button>

@@ -1,18 +1,4 @@
 export const PAYSTACK_PLANS = {
-  PREMIUM_MONTHLY_USD: {
-    name: 'EdBox Premium Monthly (Global)',
-    amount: 999, // $9.99 in cents
-    currency: 'USD',
-    interval: 'monthly',
-    plan_code: process.env.PAYSTACK_PLAN_USD_MONTHLY,
-  },
-  PREMIUM_YEARLY_USD: {
-    name: 'EdBox Premium Yearly (Global)',
-    amount: 10188, // $101.88 in cents (15% discount)
-    currency: 'USD',
-    interval: 'annually',
-    plan_code: process.env.PAYSTACK_PLAN_USD_YEARLY,
-  },
   PREMIUM_MONTHLY_NGN: {
     name: 'EdBox Premium Monthly (Nigeria)',
     amount: 250000, // ₦2,500 in kobo
@@ -29,12 +15,13 @@ export const PAYSTACK_PLANS = {
   },
 };
 
-const PAYSTACK_SECRET_KEY = process.env.PAYSTACK_SECRET_KEY;
 const PAYSTACK_BASE_URL = 'https://api.paystack.co';
 
-if (!PAYSTACK_SECRET_KEY) {
-  throw new Error('PAYSTACK_SECRET_KEY is not defined in environment variables');
-}
+const getSecretKey = () => {
+  const key = process.env.PAYSTACK_SECRET_KEY;
+  if (!key) throw new Error('Payments are not configured');
+  return key;
+};
 
 interface PaystackResponse {
   status: boolean;
@@ -136,7 +123,7 @@ export async function initializeTransaction(
     const response = await fetch(`${PAYSTACK_BASE_URL}/transaction/initialize`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
+        Authorization: `Bearer ${getSecretKey()}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(payload),
@@ -170,7 +157,7 @@ export async function verifyTransaction(reference: string): Promise<PaystackResp
       {
         method: 'GET',
         headers: {
-          Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
+          Authorization: `Bearer ${getSecretKey()}`,
         },
       }
     );
@@ -212,7 +199,7 @@ export async function createPlan(
     const response = await fetch(`${PAYSTACK_BASE_URL}/plan`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
+        Authorization: `Bearer ${getSecretKey()}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({
@@ -248,7 +235,7 @@ export async function getSubscription(
       {
         method: 'GET',
         headers: {
-          Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
+          Authorization: `Bearer ${getSecretKey()}`,
         },
       }
     );
@@ -278,7 +265,7 @@ export async function cancelSubscription(
     const response = await fetch(`${PAYSTACK_BASE_URL}/subscription/disable`, {
       method: 'POST',
       headers: {
-        Authorization: `Bearer ${PAYSTACK_SECRET_KEY}`,
+        Authorization: `Bearer ${getSecretKey()}`,
         'Content-Type': 'application/json',
       },
       body: JSON.stringify({

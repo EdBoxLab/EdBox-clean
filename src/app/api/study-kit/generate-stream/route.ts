@@ -1,3 +1,4 @@
+import { consumeUsage } from '@/lib/usage';
 import "@/lib/polyfills";
 import { NextRequest } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -59,6 +60,9 @@ export async function POST(request: NextRequest) {
   if (!finalPrompt && !confirmedChapters) {
     return new Response('Missing data', { status: 400 });
   }
+
+  const limited = await consumeUsage(user.id, 'study_kit');
+  if (limited) return limited;
 
   const stream = new ReadableStream({
     async start(controller) {

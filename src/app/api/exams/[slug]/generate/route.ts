@@ -1,3 +1,6 @@
+import { isRateLimited } from '@/lib/rate-limit';
+import { clampInt } from '@/lib/api/guard';
+import { isAdmin } from '@/lib/auth/admin';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { createServerSupabaseClient } from '@/lib/supabase/admin';
@@ -15,7 +18,8 @@ export async function POST(request: NextRequest, context: { params: Promise<{ sl
 
     const body = await request.json().catch(() => ({}));
     const domainSlug = String(body.domainSlug ?? '').trim();
-    const count = Number(body.count ?? 10);
+    const count = clampInt(body.count, 1, 30, 10);
+    const force = body.force === true && await isAdmin();
 
     const runtime = await getExamRuntimeBySlug(slug);
     const adminClient = createServerSupabaseClient();
@@ -32,13 +36,17 @@ export async function POST(request: NextRequest, context: { params: Promise<{ sl
       .eq('domain_id', targetDomain.id)
       .order('created_at', { ascending: false });
 
-    if (existingQuestions && existingQuestions.length > 0 && !body.force) {
+    if (existingQuestions && existingQuestions.length > 0 && !force) {
       return NextResponse.json({
         success: true,
         generated: false,
         questions: existingQuestions,
         domain: targetDomain,
       });
+    }
+
+    if (await isRateLimited('ai', user.id, 60, '10 m')) {
+      return NextResponse.json({ error: 'Too many requests. Please wait a few minutes.' }, { status: 429 });
     }
 
     const domainMaterials = runtime.materials.filter((material) => material.domain_id === targetDomain.id || material.domain_id === null);

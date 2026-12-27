@@ -79,22 +79,22 @@ export function ChapterEditor({
           initial={{ scale: 0.95, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.95, opacity: 0 }}
-          className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
+          className="bg-card border border-border rounded-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between p-4 border-b border-zinc-800">
+          <div className="flex items-center justify-between p-4 border-b border-border">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center">
-                <BookOpen className="w-5 h-5 text-indigo-400" />
+              <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center">
+                <BookOpen className="w-5 h-5 text-primary" />
               </div>
               <div>
-                <h2 className="font-bold text-white">Edit Chapter {chapter.chapterNumber}</h2>
-                <p className="text-sm text-zinc-400">Modify chapter details</p>
+                <h2 className="font-bold text-foreground">Edit Chapter {chapter.chapterNumber}</h2>
+                <p className="text-sm text-muted-foreground">Modify chapter details</p>
               </div>
             </div>
             <button
               onClick={onClose}
-              className="p-2 text-zinc-400 hover:text-white hover:bg-zinc-800 rounded-lg transition-colors"
+              className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
@@ -102,8 +102,8 @@ export function ChapterEditor({
 
           <div className="p-6 space-y-5 overflow-y-auto max-h-[calc(90vh-140px)]">
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-zinc-300 mb-2">
-                <BookOpen className="w-4 h-4 text-indigo-400" />
+              <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <BookOpen className="w-4 h-4 text-primary" />
                 Chapter Title
               </label>
               <input
@@ -111,12 +111,12 @@ export function ChapterEditor({
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Enter a descriptive chapter title"
-                className={`w-full bg-zinc-800 border rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 ${
-                  errors.title ? 'border-red-500' : 'border-zinc-700'
+                className={`w-full bg-muted border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 ${
+                  errors.title ? 'border-red-500' : 'border-border'
                 }`}
               />
               {errors.title && (
-                <p className="mt-1 text-sm text-red-400 flex items-center gap-1">
+                <p className="mt-1 text-sm text-red-700 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
                   {errors.title}
                 </p>
@@ -124,8 +124,8 @@ export function ChapterEditor({
             </div>
 
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-zinc-300 mb-2">
-                <FileText className="w-4 h-4 text-indigo-400" />
+              <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <FileText className="w-4 h-4 text-primary" />
                 Summary
               </label>
               <textarea
@@ -133,24 +133,24 @@ export function ChapterEditor({
                 onChange={(e) => setSummary(e.target.value)}
                 placeholder="Write a brief summary of what this chapter covers"
                 rows={4}
-                className={`w-full bg-zinc-800 border rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-none ${
-                  errors.summary ? 'border-red-500' : 'border-zinc-700'
+                className={`w-full bg-muted border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none ${
+                  errors.summary ? 'border-red-500' : 'border-border'
                 }`}
               />
               {errors.summary && (
-                <p className="mt-1 text-sm text-red-400 flex items-center gap-1">
+                <p className="mt-1 text-sm text-red-700 flex items-center gap-1">
                   <AlertCircle className="w-3 h-3" />
                   {errors.summary}
                 </p>
               )}
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-muted-foreground">
                 {summary.length} characters
               </p>
             </div>
 
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-zinc-300 mb-2">
-                <Target className="w-4 h-4 text-indigo-400" />
+              <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <Target className="w-4 h-4 text-primary" />
                 Key Topics
               </label>
               <input
@@ -158,16 +158,16 @@ export function ChapterEditor({
                 value={keyTopics}
                 onChange={(e) => setKeyTopics(e.target.value)}
                 placeholder="topic1, topic2, topic3"
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
+                className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
               />
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-muted-foreground">
                 Separate topics with commas
               </p>
             </div>
 
             <div>
-              <label className="flex items-center gap-2 text-sm font-medium text-zinc-300 mb-2">
-                <Lightbulb className="w-4 h-4 text-indigo-400" />
+              <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-2">
+                <Lightbulb className="w-4 h-4 text-primary" />
                 Learning Objectives
               </label>
               <textarea
@@ -175,37 +175,37 @@ export function ChapterEditor({
                 onChange={(e) => setLearningObjectives(e.target.value)}
                 placeholder="What will students learn from this chapter?&#10;One objective per line..."
                 rows={4}
-                className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/50 resize-none"
+                className="w-full bg-muted border border-border rounded-xl px-4 py-3 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
               />
-              <p className="mt-1 text-xs text-zinc-500">
+              <p className="mt-1 text-xs text-muted-foreground">
                 One objective per line
               </p>
             </div>
 
-            <div className="bg-zinc-800/50 rounded-xl p-4 border border-zinc-700">
-              <h4 className="text-sm font-medium text-zinc-300 mb-2">Chapter Info</h4>
+            <div className="bg-muted rounded-xl p-4 border border-border">
+              <h4 className="text-sm font-medium text-foreground mb-2">Chapter Info</h4>
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <span className="text-zinc-500">Position:</span>
-                  <span className="text-white ml-2">
+                  <span className="text-muted-foreground">Position:</span>
+                  <span className="text-foreground ml-2">
                     {chapter.startPosition.toLocaleString()} - {chapter.endPosition.toLocaleString()}
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500">Length:</span>
-                  <span className="text-white ml-2">
+                  <span className="text-muted-foreground">Length:</span>
+                  <span className="text-foreground ml-2">
                     {(chapter.endPosition - chapter.startPosition).toLocaleString()} chars
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500">Confidence:</span>
-                  <span className="text-white ml-2">
+                  <span className="text-muted-foreground">Confidence:</span>
+                  <span className="text-foreground ml-2">
                     {Math.round(chapter.confidence * 100)}%
                   </span>
                 </div>
                 <div>
-                  <span className="text-zinc-500">Detection:</span>
-                  <span className="text-white ml-2 capitalize">
+                  <span className="text-muted-foreground">Detection:</span>
+                  <span className="text-foreground ml-2 capitalize">
                     {chapter.detectionMethod}
                   </span>
                 </div>
@@ -213,16 +213,16 @@ export function ChapterEditor({
             </div>
           </div>
 
-          <div className="flex justify-end gap-3 p-4 border-t border-zinc-800 bg-zinc-900/50">
+          <div className="flex justify-end gap-3 p-4 border-t border-border bg-card">
             <button
               onClick={onClose}
-              className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-xl text-sm font-medium transition-colors"
+              className="px-4 py-2 bg-muted hover:bg-accent rounded-xl text-sm font-medium transition-colors"
             >
               Cancel
             </button>
             <button
               onClick={handleSave}
-              className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-sm font-medium transition-colors"
+              className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary rounded-xl text-sm font-medium transition-colors text-white"
             >
               <Save className="w-4 h-4" />
               Save Changes

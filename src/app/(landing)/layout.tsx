@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import { Inter, Spline_Sans } from 'next/font/google';
+import localFont from 'next/font/local';
 import '../globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const splineSans = Spline_Sans({ subsets: ['latin'], variable: '--font-spline' });
+const inter = localFont({ src: '../../fonts/inter.woff2', weight: '100 900', variable: '--font-inter' });
+const splineSans = localFont({ src: '../../fonts/spline-sans.woff2', weight: '300 700', variable: '--font-spline' });
 
 export const metadata: Metadata = {
     title: 'EdBox - Study Smarter. Grade Better.',

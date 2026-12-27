@@ -45,7 +45,7 @@ export const GenieBubble: React.FC<GenieBubbleProps> = ({
     >
       {/* Halo Effect */}
       <MotionDiv
-        className="absolute inset-0 rounded-full bg-cyan-400/20 blur-2xl"
+        className="absolute inset-0 rounded-full bg-primary/20 blur-2xl"
         animate={{
           scale: [1, 1.5, 1],
           opacity: [0.2, 0.5, 0.2]
@@ -54,7 +54,7 @@ export const GenieBubble: React.FC<GenieBubbleProps> = ({
       />
 
       {/* Main Bubble Container */}
-      <div className="relative w-16 h-16 bg-slate-900/40 backdrop-blur-xl rounded-full border border-white/20 shadow-[0_0_30px_rgba(0,0,0,0.5)] flex items-center justify-center overflow-hidden transition-all group-hover:border-cyan-500/50">
+      <div className="relative w-16 h-16 bg-card rounded-full border border-border flex items-center justify-center overflow-hidden transition-all group-hover:border-primary/50">
         <Orb state={orbState} size="md" />
         
         {/* Status indicator for live mode */}
@@ -71,7 +71,7 @@ export const GenieBubble: React.FC<GenieBubbleProps> = ({
         <MotionDiv
           initial={{ opacity: 0, x: 20 }}
           whileHover={{ opacity: 1, x: 0 }}
-          className="absolute right-20 top-1/2 -translate-y-1/2 bg-slate-900/80 backdrop-blur-md border border-white/10 px-4 py-2 rounded-2xl whitespace-nowrap text-sm font-medium text-white shadow-xl pointer-events-none"
+          className="absolute right-20 top-1/2 -translate-y-1/2 bg-card border border-border px-4 py-2 rounded-2xl whitespace-nowrap text-sm font-medium text-foreground shadow-xl pointer-events-none"
         >
           Ask Genie Chat
         </MotionDiv>

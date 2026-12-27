@@ -60,9 +60,9 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
     };
 
     const getTimerColor = () => {
-        if (timeLeft > 20) return 'text-green-400';
-        if (timeLeft > 10) return 'text-yellow-400';
-        return 'text-red-400';
+        if (timeLeft > 20) return 'text-green-700';
+        if (timeLeft > 10) return 'text-yellow-700';
+        return 'text-red-700';
     };
 
     return (
@@ -80,17 +80,17 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                 className="flex items-center gap-4 mb-6 z-10"
             >
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                    <div className="relative p-3.5 bg-slate-900 rounded-2xl border border-white/10 shadow-xl">
-                        <Brain className="w-6 h-6 text-purple-400" />
+                    <div className="absolute -inset-1 bg-primary rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div className="relative p-3.5 bg-card rounded-2xl border border-border shadow-xl">
+                        <Brain className="w-6 h-6 text-genie" />
                     </div>
                 </div>
                 <div className="text-left">
-                    <span className="text-[10px] font-black text-purple-400 uppercase tracking-[0.2em] block mb-0.5 flex items-center gap-2">
+                    <span className="text-xs font-bold text-genie block mb-0.5 flex items-center gap-2">
                         Pulse Check
                         {timeLeft < 10 && <span className={`animate-pulse ${getTimerColor()}`}>• {timeLeft}s</span>}
                     </span>
-                    <h3 className="text-xl font-bold text-white tracking-tight">Genie's Quiz</h3>
+                    <h3 className="text-xl font-bold text-foreground tracking-tight">Genie's Quiz</h3>
                 </div>
             </motion.div>
 
@@ -99,9 +99,9 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                 <motion.div
                     initial={{ scale: 0.8, opacity: 0 }}
                     animate={{ scale: 1, opacity: 1 }}
-                    className="w-full max-w-sm mb-6 rounded-2xl overflow-hidden shadow-2xl z-10 border border-white/10 relative group"
+                    className="w-full max-w-sm mb-6 rounded-2xl overflow-hidden shadow-2xl z-10 border border-border relative group"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/60 to-transparent z-10" />
+                    <div className="absolute inset-0 bg-card z-10" />
                     <CardImage
                         generationState={item.imageGenerationState}
                         imageUrl={item.imageUrl}
@@ -117,7 +117,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                 transition={{ delay: 0.2 }}
                 className="w-full max-w-sm mb-8 z-10 px-2"
             >
-                <h2 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70 leading-[1.2] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold leading-[1.2] tracking-tight text-foreground">
                     {item.question}
                 </h2>
             </motion.div>
@@ -138,11 +138,11 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                             disabled={answered}
                             className={`group relative w-full p-4.5 rounded-2xl border transition-all duration-500 overflow-hidden ${answered
                                 ? isCorrectOption
-                                    ? 'border-green-500/50 bg-green-500/10 shadow-[0_0_20px_rgba(34,197,94,0.15)]'
+                                    ? 'border-green-500/50 bg-green-500/10 '
                                     : isSelected
-                                        ? 'border-red-500/50 bg-red-500/10 shadow-[0_0_20px_rgba(239,68,68,0.15)]'
-                                        : 'border-white/5 bg-white/5 opacity-40'
-                                : 'border-white/10 bg-white/5 hover:border-purple-500/30 hover:bg-white/10 active:scale-[0.98]'
+                                        ? 'border-red-500/50 bg-red-500/10 '
+                                        : 'border-border bg-muted opacity-40'
+                                : 'border-border bg-muted hover:border-purple-500/30 hover:bg-muted active:scale-[0.98]'
                                 }`}
                         >
                             {/* Sliding Progress Bar */}
@@ -161,11 +161,11 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                             <div className="relative flex items-center justify-between z-20">
                                 <span className={`font-semibold text-base transition-colors duration-300 ${answered
                                     ? isCorrectOption
-                                        ? 'text-green-300'
+                                        ? 'text-green-700'
                                         : isSelected
-                                            ? 'text-red-300'
-                                            : 'text-white/40'
-                                    : 'text-white/90'
+                                            ? 'text-red-700'
+                                            : 'text-foreground'
+                                    : 'text-foreground'
                                     }`}>
                                     {option}
                                 </span>
@@ -177,7 +177,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                                             animate={{ scale: 1 }}
                                             className="bg-green-500/20 p-1 rounded-full border border-green-500/50"
                                         >
-                                            <CheckCircle2 className="w-4 h-4 text-green-400" />
+                                            <CheckCircle2 className="w-4 h-4 text-green-700" />
                                         </motion.div>
                                     )}
                                     {answered && isSelected && !isCorrectOption && (
@@ -186,7 +186,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                                             animate={{ scale: 1 }}
                                             className="bg-red-500/20 p-1 rounded-full border border-red-500/50"
                                         >
-                                            <XCircle className="w-4 h-4 text-red-400" />
+                                            <XCircle className="w-4 h-4 text-red-700" />
                                         </motion.div>
                                     )}
                                 </div>
@@ -204,7 +204,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                         animate={{ opacity: 1, y: 0 }}
                         className="mt-8 z-10 w-full max-w-sm"
                     >
-                        <div className={`text-xl font-black uppercase tracking-[0.2em] mb-4 ${isCorrect ? 'text-green-400' : 'text-red-400'}`}>
+                        <div className={`text-xl font-bold mb-4 ${isCorrect ? 'text-green-700' : 'text-red-700'}`}>
                             {isCorrect ? 'Stunning!' : 'Nice try!'}
                         </div>
 
@@ -212,12 +212,12 @@ export const QuizCard: React.FC<QuizCardProps> = ({ item, isActive, onCorrect, o
                             <motion.div
                                 initial={{ opacity: 0, scale: 0.95 }}
                                 animate={{ opacity: 1, scale: 1 }}
-                                className="text-sm font-medium text-white/70 bg-white/5 p-5 rounded-2xl border border-white/10 backdrop-blur-sm leading-relaxed"
+                                className="text-sm font-medium text-foreground bg-muted p-5 rounded-2xl border border-border leading-relaxed"
                             >
                                 {item.explanation}
                             </motion.div>
                         )}
-                        <p className="mt-6 text-white/30 text-[10px] font-black uppercase tracking-[0.3em] animate-pulse">Next card incoming</p>
+                        <p className="mt-6 text-foreground text-xs font-bold animate-pulse">Next card incoming</p>
                     </motion.div>
                 )}
             </AnimatePresence>

@@ -1,6 +1,7 @@
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { SYSTEM_INSTRUCTION, GENIE_TOOLS } from '@/app/pulse/services/genie-tooling';
-import { getNextGeminiKey, getGeminiKeys } from '@/lib/ai-providers';
+import { getNextGeminiKey, getGeminiKeys, isLocalAI } from '@/lib/ai-providers';
 
 interface ChatMessage {
   role: 'user' | 'model';
@@ -66,7 +67,7 @@ export async function POST(request: NextRequest) {
     }
 
     const geminiKeys = getGeminiKeys();
-    if (geminiKeys.length === 0 || demoMode) {
+    if ((geminiKeys.length === 0 && !isLocalAI()) || demoMode) {
       log('PULSE-CHAT', 'Running in demo mode');
       if (message.toLowerCase().includes('neuron') || message.toLowerCase().includes('brain')) {
         return NextResponse.json({
@@ -80,10 +81,14 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    let history = sessionMessages.get(sessionId);
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
+    const historyKey = `${auth.user.id}:${sessionId}`;
+    let history = sessionMessages.get(historyKey);
     if (!history) {
       history = [];
-      sessionMessages.set(sessionId, history);
+      sessionMessages.set(historyKey, history);
       log('PULSE-CHAT', 'New session initialized', { sessionId });
     }
 
@@ -106,6 +111,16 @@ export async function POST(request: NextRequest) {
 
     const fullPrompt = `${cleanMessage}\n\n${activityContext || ''}${stateContext}`;
     history.push({ role: 'user', parts: [{ text: fullPrompt }] });
+
+    if (isLocalAI()) {
+      const { generateLocalWithTools } = await import('@/lib/local-ai');
+      const transcript = history.slice(-20)
+        .map(({ role, parts }) => `${role}: ${parts.map((part) => part.text ?? '').join('')}`)
+        .join('\n\n');
+      const result = await generateLocalWithTools({ prompt: transcript, systemPrompt: SYSTEM_INSTRUCTION, tools: GENIE_TOOLS });
+      history.push({ role: 'model', parts: [{ text: result.response }] });
+      return NextResponse.json(result);
+    }
 
     const apiKey = getNextGeminiKey();
     log('PULSE-CHAT', 'Using Gemini 2.5 Flash');
@@ -214,8 +229,10 @@ export async function DELETE(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const sessionId = searchParams.get('sessionId');
 
-  if (sessionId && sessionMessages.has(sessionId)) {
-    sessionMessages.delete(sessionId);
+  const auth = await guard();
+  if (!auth.ok) return auth.response;
+
+  if (sessionId && sessionMessages.delete(`${auth.user.id}:${sessionId}`)) {
     return NextResponse.json({ success: true });
   }
 

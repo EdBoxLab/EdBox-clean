@@ -1,9 +1,15 @@
+import { clampInt, guard } from '@/lib/api/guard';
 import { NextResponse } from 'next/server';
 import { generateWithRetry } from '@/lib/ai-providers';
 
 export async function POST(request: Request) {
 try {
-const { notes, count = 10 } = await request.json();
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
+    const body = await request.json();
+    const notes = String(body.notes ?? '').slice(0, 50000);
+    const count = clampInt(body.count, 1, 30, 10);
 
 const prompt = `
 Generate ${count} flashcards from the following notes. Each flashcard should be a question and an answer, separated by a colon.

@@ -33,3 +33,17 @@ export const PLANS: Record<SubscriptionTier, PlanFeatures> = {
     advanced_notes_details: true,
   },
 };
+
+export interface SubscriptionRecord {
+  plan_id?: string | null;
+  status?: string | null;
+  current_period_end?: string | null;
+}
+
+export function resolveTier(subscription?: SubscriptionRecord | null): SubscriptionTier {
+  if (!subscription?.plan_id?.startsWith('premium')) return 'free';
+  if (!subscription.status || subscription.status === 'active') return 'premium';
+
+  const paidUntil = subscription.current_period_end;
+  return paidUntil && new Date(paidUntil).getTime() > Date.now() ? 'premium' : 'free';
+}

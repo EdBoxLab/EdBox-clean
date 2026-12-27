@@ -1,3 +1,5 @@
+import { resolveTier } from '@/lib/plans';
+import { isRateLimited } from '@/lib/rate-limit';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { generateSingleContent } from '@/lib/study-kit/service';
@@ -17,14 +19,18 @@ export async function POST(request: NextRequest) {
 
     const { data: subscription } = await supabase
       .from('user_subscriptions')
-      .select('plan_id, status')
+      .select('plan_id, status, current_period_end')
       .eq('user_id', user.id)
       .single();
 
-    const isPremium = subscription?.plan_id === 'premium' && subscription?.status === 'active';
+    const isPremium = resolveTier(subscription) === 'premium';
 
     if (!isPremium && !isAdReward) {
       return NextResponse.json({ error: 'Premium subscription or ad reward required' }, { status: 403 });
+    }
+
+    if (!isPremium && await isRateLimited('ad-reward', user.id, 3, '1 d')) {
+      return NextResponse.json({ error: 'You have used all your ad rewards for today' }, { status: 429 });
     }
 
     if (!studyKitId || !contentType) {

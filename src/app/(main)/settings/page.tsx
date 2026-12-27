@@ -539,7 +539,7 @@ import { motion, AnimatePresence } from 'framer-motion';
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
             >
-              <Card className="border-2 border-primary/10 bg-gradient-to-br from-primary/5 to-transparent">
+              <Card className="border-2 border-primary/10 bg-primary-soft from-primary/5 ">
                 <CardHeader>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="p-2 bg-primary/10 rounded-lg text-primary">
@@ -629,18 +629,18 @@ import { motion, AnimatePresence } from 'framer-motion';
                     {paginatedItems.map((item) => {
                       const type = item.content?.type?.toLowerCase();
                       const iconMap: Record<string, React.ReactNode> = {
-                        'quiz': <HelpCircle className="w-4 h-4 text-purple-400" />,
-                        'fact': <Lightbulb className="w-4 h-4 text-yellow-400" />,
-                        'article': <FileText className="w-4 h-4 text-blue-400" />,
-                        'poll': <BarChart3 className="w-4 h-4 text-green-400" />,
-                        'meme': <Sparkles className="w-4 h-4 text-pink-400" />,
-                        'lesson': <BookOpen className="w-4 h-4 text-indigo-400" />,
-                        'debate': <MessageSquare className="w-4 h-4 text-orange-400" />,
-                        'insight': <Brain className="w-4 h-4 text-cyan-400" />,
-                        'media': <Play className="w-4 h-4 text-red-400" />,
-                        'challenge': <Zap className="w-4 h-4 text-amber-400" />,
+                        'quiz': <HelpCircle className="w-4 h-4 text-genie" />,
+                        'fact': <Lightbulb className="w-4 h-4 text-yellow-700" />,
+                        'article': <FileText className="w-4 h-4 text-primary" />,
+                        'poll': <BarChart3 className="w-4 h-4 text-green-700" />,
+                        'meme': <Sparkles className="w-4 h-4 text-pink-700" />,
+                        'lesson': <BookOpen className="w-4 h-4 text-primary" />,
+                        'debate': <MessageSquare className="w-4 h-4 text-orange-700" />,
+                        'insight': <Brain className="w-4 h-4 text-primary" />,
+                        'media': <Play className="w-4 h-4 text-red-700" />,
+                        'challenge': <Zap className="w-4 h-4 text-amber-700" />,
                       };
-                      const typeIcon = iconMap[type] || <Bookmark className="w-4 h-4 text-zinc-400" />;
+                      const typeIcon = iconMap[type] || <Bookmark className="w-4 h-4 text-muted-foreground" />;
                       
                       return (
                         <motion.div
@@ -652,16 +652,16 @@ import { motion, AnimatePresence } from 'framer-motion';
                         >
                           {/* Image Header */}
                           {item.content?.imageUrl && (
-                            <div className="relative h-32 bg-zinc-900">
+                            <div className="relative h-32 bg-card">
                               <img 
                                 src={item.content.imageUrl} 
                                 alt={item.content.title}
                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                               />
-                              <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                              <div className="absolute inset-0 bg-card " />
                               <div className="absolute bottom-2 left-2 right-2">
                                 <div className="flex items-center gap-2">
-                                  <span className="px-2 py-0.5 bg-black/50 backdrop-blur-sm rounded-full text-[10px] font-medium uppercase text-white/80 flex items-center gap-1">
+                                  <span className="px-2 py-0.5 bg-muted rounded-full text-xs font-medium text-foreground flex items-center gap-1">
                                     {typeIcon}
                                     {item.content?.type}
                                   </span>
@@ -677,7 +677,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                                 <span className="p-1.5 bg-secondary rounded-lg">
                                   {typeIcon}
                                 </span>
-                                <span className="text-[10px] font-medium uppercase text-muted-foreground">
+                                <span className="text-xs font-medium text-muted-foreground">
                                   {item.content?.type}
                                 </span>
                               </div>
@@ -688,7 +688,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                             </h3>
                             
                             {item.content?.topic && (
-                              <p className="text-xs text-purple-400 font-medium">
+                              <p className="text-xs text-genie font-medium">
                                 @{item.content.topic.toLowerCase().replace(/\s+/g, '')}
                               </p>
                             )}
@@ -696,7 +696,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                             <div className="flex items-center justify-between pt-2 border-t border-border/50">
                               <div className="flex items-center gap-2 text-xs text-muted-foreground">
                                 {item.content?.xp_reward > 0 && (
-                                  <span className="flex items-center gap-1 text-purple-400">
+                                  <span className="flex items-center gap-1 text-genie">
                                     <Zap className="w-3 h-3" /> {item.content.xp_reward}
                                   </span>
                                 )}
@@ -775,7 +775,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <BookOpen className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <BookOpen className="w-8 h-8 text-blue-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <BookOpen className="w-8 h-8 text-primary0 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{studyAnalytics?.totalKits || 0}</CardTitle>
                       <CardDescription className="font-medium">Study Kits Created</CardDescription>
                     </CardHeader>
@@ -788,7 +788,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <Calendar className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Calendar className="w-8 h-8 text-green-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <Calendar className="w-8 h-8 text-green-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{studyAnalytics?.currentStreak || 0} days</CardTitle>
                       <CardDescription className="font-medium">Learning Streak</CardDescription>
                     </CardHeader>
@@ -801,7 +801,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <Award className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Award className="w-8 h-8 text-yellow-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <Award className="w-8 h-8 text-yellow-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{studyAnalytics?.totalXP.toLocaleString() || 0} XP</CardTitle>
                       <CardDescription className="font-medium">Total Experience</CardDescription>
                     </CardHeader>
@@ -814,7 +814,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <TrendingUp className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <TrendingUp className="w-8 h-8 text-purple-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <TrendingUp className="w-8 h-8 text-genie0 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{(studyAnalytics?.averageMasteryLevel || 0).toFixed(1)}%</CardTitle>
                       <CardDescription className="font-medium">Average Mastery</CardDescription>
                     </CardHeader>
@@ -827,7 +827,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <Brain className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Brain className="w-8 h-8 text-red-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <Brain className="w-8 h-8 text-red-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{studyAnalytics?.skillsLearned || 0}</CardTitle>
                       <CardDescription className="font-medium">Skills Unlocked</CardDescription>
                     </CardHeader>
@@ -840,7 +840,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <Target className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Target className="w-8 h-8 text-orange-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <Target className="w-8 h-8 text-orange-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{studyAnalytics?.badges.length || 0}</CardTitle>
                       <CardDescription className="font-medium">Badges Collected</CardDescription>
                     </CardHeader>
@@ -873,7 +873,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <MessageSquare className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <MessageSquare className="w-8 h-8 text-blue-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <MessageSquare className="w-8 h-8 text-primary0 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{chatAnalytics?.totalMessages || 0}</CardTitle>
                       <CardDescription className="font-medium">Total Messages Sent</CardDescription>
                     </CardHeader>
@@ -886,7 +886,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <Target className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Target className="w-8 h-8 text-green-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <Target className="w-8 h-8 text-green-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{chatAnalytics?.totalCircles || 0}</CardTitle>
                       <CardDescription className="font-medium">Study Circles Joined</CardDescription>
                     </CardHeader>
@@ -899,7 +899,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <TrendingUp className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <TrendingUp className="w-8 h-8 text-purple-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <TrendingUp className="w-8 h-8 text-genie0 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{chatAnalytics?.messagesLast7Days || 0}</CardTitle>
                       <CardDescription className="font-medium">Messages (7 Days)</CardDescription>
                     </CardHeader>
@@ -912,7 +912,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <BarChart3 className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <BarChart3 className="w-8 h-8 text-orange-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <BarChart3 className="w-8 h-8 text-orange-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{(chatAnalytics?.averageMessagesPerDay || 0).toFixed(1)}</CardTitle>
                       <CardDescription className="font-medium">Avg Messages/Day</CardDescription>
                     </CardHeader>
@@ -925,7 +925,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <Calendar className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Calendar className="w-8 h-8 text-red-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <Calendar className="w-8 h-8 text-red-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{chatAnalytics?.mostActiveDay || 'N/A'}</CardTitle>
                       <CardDescription className="font-medium">Most Active Day</CardDescription>
                     </CardHeader>
@@ -933,12 +933,12 @@ import { motion, AnimatePresence } from 'framer-motion';
                 </motion.div>
 
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
-                  <Card className="border-2 hover:border-primary/30 transition-all group overflow-hidden relative bg-gradient-to-br from-primary/5 to-transparent">
+                  <Card className="border-2 hover:border-primary/30 transition-all group overflow-hidden relative bg-primary-soft from-primary/5 ">
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
                       <Sparkles className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Sparkles className="w-8 h-8 text-yellow-500 mb-2 group-hover:scale-110 transition-transform" />
+                      <Sparkles className="w-8 h-8 text-yellow-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-xl font-bold">Keep Chatting!</CardTitle>
                       <CardDescription className="font-medium">Engagement is key to learning</CardDescription>
                     </CardHeader>
@@ -958,23 +958,23 @@ import { motion, AnimatePresence } from 'framer-motion';
                 {(() => {
                   const type = previewItem?.content?.type?.toLowerCase();
                   const iconMap: Record<string, React.ReactNode> = {
-                    'quiz': <HelpCircle className="w-5 h-5 text-purple-400" />,
-                    'fact': <Lightbulb className="w-5 h-5 text-yellow-400" />,
-                    'article': <FileText className="w-5 h-5 text-blue-400" />,
-                    'poll': <BarChart3 className="w-5 h-5 text-green-400" />,
-                    'meme': <Sparkles className="w-5 h-5 text-pink-400" />,
-                    'lesson': <BookOpen className="w-5 h-5 text-indigo-400" />,
-                    'debate': <MessageSquare className="w-5 h-5 text-orange-400" />,
-                    'insight': <Brain className="w-5 h-5 text-cyan-400" />,
-                    'media': <Play className="w-5 h-5 text-red-400" />,
-                    'challenge': <Zap className="w-5 h-5 text-amber-400" />,
+                    'quiz': <HelpCircle className="w-5 h-5 text-genie" />,
+                    'fact': <Lightbulb className="w-5 h-5 text-yellow-700" />,
+                    'article': <FileText className="w-5 h-5 text-primary" />,
+                    'poll': <BarChart3 className="w-5 h-5 text-green-700" />,
+                    'meme': <Sparkles className="w-5 h-5 text-pink-700" />,
+                    'lesson': <BookOpen className="w-5 h-5 text-primary" />,
+                    'debate': <MessageSquare className="w-5 h-5 text-orange-700" />,
+                    'insight': <Brain className="w-5 h-5 text-primary" />,
+                    'media': <Play className="w-5 h-5 text-red-700" />,
+                    'challenge': <Zap className="w-5 h-5 text-amber-700" />,
                   };
-                  return iconMap[type] || <Bookmark className="w-5 h-5 text-zinc-400" />;
+                  return iconMap[type] || <Bookmark className="w-5 h-5 text-muted-foreground" />;
                 })()}
                 {previewItem?.content?.title || 'Saved Item'}
               </DialogTitle>
               <DialogDescription className="flex items-center gap-2">
-                <span className="px-2 py-0.5 bg-primary/10 text-primary rounded-full text-xs font-medium uppercase">
+                <span className="px-2 py-0.5 bg-primary/10 text-primary rounded-full text-xs font-medium ">
                   {previewItem?.content?.type || 'Content'}
                 </span>
                 <span className="text-xs text-muted-foreground">
@@ -986,20 +986,20 @@ import { motion, AnimatePresence } from 'framer-motion';
             <div className="mt-4 space-y-4">
               {/* Image if available */}
               {previewItem?.content?.imageUrl && (
-                <div className="relative rounded-xl overflow-hidden aspect-video bg-zinc-900">
+                <div className="relative rounded-xl overflow-hidden aspect-video bg-card">
                   <img 
                     src={previewItem.content.imageUrl} 
                     alt={previewItem.content.title}
                     className="w-full h-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                  <div className="absolute inset-0 bg-card " />
                 </div>
               )}
 
               {/* Topic */}
               {previewItem?.content?.topic && (
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-purple-400">@{previewItem.content.topic.toLowerCase().replace(/\s+/g, '')}</span>
+                  <span className="text-xs font-semibold text-genie">@{previewItem.content.topic.toLowerCase().replace(/\s+/g, '')}</span>
                 </div>
               )}
 
@@ -1014,7 +1014,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                         {previewItem.content.options.map((opt: string, i: number) => (
                           <div 
                             key={i} 
-                            className={`px-3 py-2 rounded-lg text-sm ${i === previewItem.content.correctAnswer ? 'bg-green-500/20 text-green-400 border border-green-500/30' : 'bg-zinc-800/50 text-zinc-400'}`}
+                            className={`px-3 py-2 rounded-lg text-sm ${i === previewItem.content.correctAnswer ? 'bg-green-500/20 text-green-700 border border-green-500/30' : 'bg-muted text-muted-foreground'}`}
                           >
                             {opt}
                           </div>
@@ -1066,7 +1066,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                     {previewItem.content.options && (
                       <div className="space-y-2">
                         {previewItem.content.options.map((opt: any, i: number) => (
-                          <div key={i} className="px-3 py-2 bg-zinc-800/50 rounded-lg text-sm flex justify-between">
+                          <div key={i} className="px-3 py-2 bg-muted rounded-lg text-sm flex justify-between">
                             <span>{typeof opt === 'string' ? opt : opt.text}</span>
                           </div>
                         ))}
@@ -1081,9 +1081,9 @@ import { motion, AnimatePresence } from 'framer-motion';
                     <p className="text-sm leading-relaxed">{previewItem.content.description || previewItem.content.content}</p>
                     {previewItem.content.difficulty && (
                       <span className={`inline-block mt-2 px-2 py-0.5 rounded-full text-xs font-medium ${
-                        previewItem.content.difficulty === 'Hard' ? 'bg-red-500/20 text-red-400' :
-                        previewItem.content.difficulty === 'Medium' ? 'bg-yellow-500/20 text-yellow-400' :
-                        'bg-green-500/20 text-green-400'
+                        previewItem.content.difficulty === 'Hard' ? 'bg-red-500/20 text-red-700' :
+                        previewItem.content.difficulty === 'Medium' ? 'bg-yellow-500/20 text-yellow-700' :
+                        'bg-green-500/20 text-green-700'
                       }`}>
                         {previewItem.content.difficulty}
                       </span>
@@ -1110,8 +1110,8 @@ import { motion, AnimatePresence } from 'framer-motion';
                     {previewItem.content.positions && (
                       <div className="grid grid-cols-2 gap-2 mt-2">
                         {previewItem.content.positions.map((pos: any, i: number) => (
-                          <div key={i} className="px-3 py-2 bg-zinc-800/50 rounded-lg text-sm">
-                            <span className="font-semibold text-xs uppercase text-primary">{pos.side}</span>
+                          <div key={i} className="px-3 py-2 bg-muted rounded-lg text-sm">
+                            <span className="font-semibold text-xs text-primary">{pos.side}</span>
                             <p className="text-muted-foreground text-xs mt-1">{pos.argument}</p>
                           </div>
                         ))}
@@ -1137,7 +1137,7 @@ import { motion, AnimatePresence } from 'framer-motion';
               <div className="flex items-center justify-between text-xs text-muted-foreground pt-2 border-t border-border">
                 <div className="flex items-center gap-3">
                   {previewItem?.content?.xp_reward > 0 && (
-                    <span className="flex items-center gap-1 text-purple-400 font-medium">
+                    <span className="flex items-center gap-1 text-genie font-medium">
                       <Zap className="w-3 h-3" /> +{previewItem.content.xp_reward} XP
                     </span>
                   )}

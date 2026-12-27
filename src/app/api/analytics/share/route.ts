@@ -7,7 +7,7 @@ export async function POST(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
 
     const body = await request.json();
-    const { contentType, contentId, platform, userId, timestamp } = body;
+    const { contentType, contentId, platform } = body;
 
     if (!contentType || !contentId || !platform) {
       return NextResponse.json(
@@ -20,18 +20,16 @@ export async function POST(request: NextRequest) {
     const forwarded = request.headers.get('x-forwarded-for');
     const ip = forwarded ? forwarded.split(',')[0] : request.headers.get('x-real-ip') || 'unknown';
 
-    const { data, error } = await supabase
+    const { error } = await supabase
       .from('share_events')
       .insert({
         content_type: contentType,
         content_id: contentId,
         platform,
-        user_id: userId || user?.id || null,
-        shared_at: timestamp || new Date().toISOString(),
+        user_id: user?.id || null,
+        shared_at: new Date().toISOString(),
         ip_address: ip
-      })
-      .select()
-      .single();
+      });
 
     if (error) {
       console.error('Failed to track share event:', error);
@@ -41,7 +39,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return NextResponse.json({ success: true, event: data });
+    return NextResponse.json({ success: true });
 
   } catch (error) {
     console.error('Share tracking API error:', error);

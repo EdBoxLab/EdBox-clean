@@ -240,26 +240,26 @@ export const ArticleView: React.FC<ArticleViewProps> = ({ item, onClose, onApiKe
                 className="absolute inset-0 bg-black/70 backdrop-blur-sm z-40"
                 onClick={handleClose}
             ></div>
-            <div className={`absolute bottom-0 left-0 right-0 h-[90%] sm:h-[85%] bg-gray-800 text-white rounded-t-3xl z-50 flex flex-col ${animationClass}`}>
-                <div className="p-3 sm:p-4 border-b border-gray-700 flex justify-between items-center flex-shrink-0">
+            <div className={`absolute bottom-0 left-0 right-0 h-[90%] sm:h-[85%] bg-muted text-foreground rounded-t-3xl z-50 flex flex-col ${animationClass}`}>
+                <div className="p-3 sm:p-4 border-b border-border flex justify-between items-center flex-shrink-0">
                     <div className="flex items-center gap-2 sm:gap-3 flex-grow min-w-0">
                         <button
                             onClick={handleListenClick}
                             disabled={audioState === 'generating'}
-                            className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 disabled:opacity-50 disabled:cursor-wait"
+                            className="p-1.5 sm:p-2 rounded-full hover:bg-muted disabled:opacity-50 disabled:cursor-wait"
                             aria-label="Listen to article"
                         >
                             <span className="scale-75 sm:scale-100 inline-block">{renderListenButtonIcon()}</span>
                         </button>
                         <h2 className="text-base sm:text-lg md:text-xl font-bold truncate">{item.title}</h2>
                     </div>
-                    <button onClick={handleClose} className="p-1.5 sm:p-2 rounded-full hover:bg-white/10 flex-shrink-0 ml-2">
+                    <button onClick={handleClose} className="p-1.5 sm:p-2 rounded-full hover:bg-muted flex-shrink-0 ml-2">
                         <CloseIcon />
                     </button>
                 </div>
-                <div className="relative h-1 bg-gray-700 flex-shrink-0">
+                <div className="relative h-1 bg-accent flex-shrink-0">
                     <div
-                        className="absolute top-0 left-0 h-full bg-gradient-to-r from-purple-500 to-indigo-400"
+                        className="absolute top-0 left-0 h-full bg-primary "
                         style={{ width: `${progress}%`, transition: 'width 0.1s linear' }}
                     />
                 </div>

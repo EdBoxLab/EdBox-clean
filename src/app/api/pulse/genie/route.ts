@@ -1,3 +1,4 @@
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { SYSTEM_INSTRUCTION, GENIE_TOOLS } from '@/app/pulse/services/genie-tooling';
 import { getNextGeminiKey, getGeminiKeys } from '@/lib/ai-providers';
@@ -57,10 +58,14 @@ export async function POST(request: NextRequest) {
       });
     }
 
-    let history = sessionMessages.get(sessionId);
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
+    const historyKey = `${auth.user.id}:${sessionId}`;
+    let history = sessionMessages.get(historyKey);
     if (!history) {
       history = [];
-      sessionMessages.set(sessionId, history);
+      sessionMessages.set(historyKey, history);
       log('PULSE-GENIE', 'New session initialized', { sessionId });
     }
 
@@ -187,8 +192,10 @@ export async function DELETE(request: NextRequest) {
   const { searchParams } = new URL(request.url);
   const sessionId = searchParams.get('sessionId');
 
-  if (sessionId && sessionMessages.has(sessionId)) {
-    sessionMessages.delete(sessionId);
+  const auth = await guard();
+  if (!auth.ok) return auth.response;
+
+  if (sessionId && sessionMessages.delete(`${auth.user.id}:${sessionId}`)) {
     return NextResponse.json({ success: true });
   }
 

@@ -36,17 +36,17 @@ const RewardCard = ({ reward, userCoins, onRedeem }: { reward: any, userCoins: n
     };
 
     return (
-        <div className={`p-5 rounded-lg border ${canAfford ? 'border-gray-700 bg-gray-800' : 'border-gray-800 bg-gray-800/50'}`}>
+        <div className={`p-5 rounded-lg border ${canAfford ? 'border-border bg-muted' : 'border-border bg-muted'}`}>
             <div className="text-3xl mb-3">{iconMap[reward.type]}</div>
-            <h3 className="text-xl font-bold text-white">{reward.title}</h3>
+            <h3 className="text-xl font-bold text-foreground">{reward.title}</h3>
             <div className="flex justify-between items-center mt-4">
-                <span className="font-bold text-lg text-yellow-400">{reward.cost} EdCoins</span>
+                <span className="font-bold text-lg text-yellow-700">{reward.cost} EdCoins</span>
                 <button
                     disabled={!canAfford}
                     onClick={handleRedeem}
                     className={`font-bold py-2 px-4 rounded-lg transition-colors ${canAfford
                         ? 'bg-green-600 text-white hover:bg-green-500'
-                        : 'bg-gray-700 text-gray-500 cursor-not-allowed'}`
+                        : 'bg-accent text-muted-foreground cursor-not-allowed'}`
                     }
                 >
                     {canAfford ? 'Redeem' : 'Not enough coins'}
@@ -78,23 +78,23 @@ export default function ReferralsPage() {
     };
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-8">
+    <div className="min-h-screen bg-card text-foreground p-8">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-12">
-            <h1 className="text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-yellow-400 to-orange-500">
+            <h1 className="text-5xl font-extrabold tracking-tight text-foreground">
                 Refer & Earn
             </h1>
-            <p className="mt-4 text-lg text-gray-400 max-w-2xl mx-auto">
+            <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
                 Invite your friends to EdBox and unlock exclusive rewards.
             </p>
         </div>
 
         {/* Referral Section */}
-        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 rounded-2xl p-8 mb-12 text-center">
-            <h2 className="text-3xl font-bold mb-2">Your Balance: <span className="text-yellow-300">{userCoins} EdCoins</span></h2>
-            <p className="text-indigo-200 mb-6">Share your unique link to start earning.</p>
-            <div className="bg-gray-900/50 rounded-lg p-4 flex items-center justify-center max-w-md mx-auto">
-                <span className="text-gray-300 font-mono text-lg mr-4">{referralLink}</span>
+        <div className="bg-primary rounded-2xl p-8 mb-12 text-center text-white">
+            <h2 className="text-3xl font-bold mb-2">Your Balance: <span className="text-yellow-700">{userCoins} EdCoins</span></h2>
+            <p className="text-primary mb-6">Share your unique link to start earning.</p>
+            <div className="bg-card rounded-lg p-4 flex items-center justify-center max-w-md mx-auto">
+                <span className="text-foreground font-mono text-lg mr-4">{referralLink}</span>
                 <button onClick={copyToClipboard} className="bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg hover:bg-yellow-400">Copy</button>
             </div>
         </div>

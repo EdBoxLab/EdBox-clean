@@ -30,6 +30,6 @@ export const SkeletonLoader: React.FC<SkeletonLoaderProps> = ({ className }) => 
         animation: shimmer 2s infinite;
       }
     `}</style>
-        <div className={`relative overflow-hidden bg-white/5 shimmer-wrapper ${className}`} />
+        <div className={`relative overflow-hidden bg-muted shimmer-wrapper ${className}`} />
     </>
 );

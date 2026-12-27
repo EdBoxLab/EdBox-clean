@@ -51,20 +51,20 @@ const NoteWriter: React.FC<NoteWriterProps> = ({ initialText = '', onUpdate }) =
   return (
     <div className="flex flex-col h-full bg-[#fffbeb] text-slate-800 font-serif relative">
       <div className="flex items-center space-x-1 p-2 bg-[#f3e9d2] border-b border-[#e6dcc0] shrink-0">
-        <button onClick={() => setViewMode('edit')} className={`p-1.5 rounded transition-colors ${viewMode === 'edit' ? 'bg-black/10 text-slate-900' : 'text-slate-500 hover:text-slate-700'}`} title="Edit Mode">
+        <button onClick={() => setViewMode('edit')} className={`p-1.5 rounded transition-colors ${viewMode === 'edit' ? 'bg-muted text-slate-900' : 'text-muted-foreground hover:text-slate-700'}`} title="Edit Mode">
             <PenLine size={16} />
         </button>
-        <button onClick={() => setViewMode('preview')} className={`p-1.5 rounded transition-colors ${viewMode === 'preview' ? 'bg-black/10 text-slate-900' : 'text-slate-500 hover:text-slate-700'}`} title="Preview Mode (Markdown/LaTeX)">
+        <button onClick={() => setViewMode('preview')} className={`p-1.5 rounded transition-colors ${viewMode === 'preview' ? 'bg-muted text-slate-900' : 'text-muted-foreground hover:text-slate-700'}`} title="Preview Mode (Markdown/LaTeX)">
             <Eye size={16} />
         </button>
-        <div className="w-px h-5 bg-black/10 mx-2" />
+        <div className="w-px h-5 bg-muted mx-2" />
         
         <button onClick={() => insertFormat('**')} disabled={viewMode === 'preview'} className="p-1.5 hover:bg-black/5 rounded text-slate-700 disabled:opacity-30"><Bold size={16}/></button>
         <button onClick={() => insertFormat('*')} disabled={viewMode === 'preview'} className="p-1.5 hover:bg-black/5 rounded text-slate-700 disabled:opacity-30"><Italic size={16}/></button>
         <button onClick={() => insertFormat('\n- ')} disabled={viewMode === 'preview'} className="p-1.5 hover:bg-black/5 rounded text-slate-700 disabled:opacity-30"><List size={16}/></button>
         
         <div className="flex-1 text-right">
-             <span className="text-[10px] text-slate-500 font-sans uppercase tracking-widest mr-2">Notebook</span>
+             <span className="text-xs text-muted-foreground font-sans mr-2">Notebook</span>
         </div>
       </div>
 
@@ -73,7 +73,7 @@ const NoteWriter: React.FC<NoteWriterProps> = ({ initialText = '', onUpdate }) =
               <textarea 
                 value={text}
                 onChange={handleChange}
-                className="w-full h-full p-6 bg-transparent resize-none focus:outline-none text-lg leading-relaxed placeholder-slate-400/50"
+                className="w-full h-full p-6 bg-transparent resize-none focus:outline-none text-lg leading-relaxed placeholder:text-muted-foreground"
                 placeholder="Start writing... Supports Markdown and LaTeX ($...$)"
                 style={{ backgroundImage: 'linear-gradient(transparent 95%, rgba(0,0,0,0.05) 95%)', backgroundSize: '100% 1.5em', lineHeight: '1.5em' }}
               />
@@ -89,7 +89,7 @@ const NoteWriter: React.FC<NoteWriterProps> = ({ initialText = '', onUpdate }) =
           )}
       </div>
 
-      <div className="px-4 py-1 bg-[#f3e9d2] text-[10px] text-slate-500 font-sans flex justify-between shrink-0">
+      <div className="px-4 py-1 bg-[#f3e9d2] text-xs text-muted-foreground font-sans flex justify-between shrink-0">
          <span>{text.split(/\s+/).filter(w => w.length > 0).length} words</span>
          <span>{viewMode === 'edit' ? 'Editing' : 'Previewing'}</span>
       </div>

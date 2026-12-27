@@ -14,13 +14,13 @@ export async function POST(request: NextRequest) {
     }
 
     const supabase = await createSupabaseServerClient();
-    const { data: { session: authSession } } = await supabase.auth.getSession();
+    const { data: { user } } = await supabase.auth.getUser();
 
-    if (!authSession) {
+    if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const userId = authSession.user.id;
+    const userId = user.id;
 
     // 1. Get Session state
     const { data: sessionData, error: sessionError } = await supabase

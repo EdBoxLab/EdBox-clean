@@ -13,7 +13,7 @@ const PulseStudyKit: React.FC<PulseStudyKitProps> = ({ window }) => {
     const kitId = window.data?.kitId;
 
     return (
-        <div className="h-full w-full flex flex-col bg-slate-900/50 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden">
+        <div className="h-full w-full flex flex-col bg-card border border-border rounded-2xl overflow-hidden">
             <div className="flex-1 overflow-y-auto p-2 scrollbar-hide">
                 <StudyKitContent kitId={kitId} embedded={true} />
             </div>

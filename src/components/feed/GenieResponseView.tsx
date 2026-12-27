@@ -53,15 +53,15 @@ export const GenieResponseView: React.FC<GenieResponseViewProps> = ({ item, expl
                 className="absolute inset-0 bg-black/70 backdrop-blur-sm z-40"
                 onClick={handleClose}
             ></div>
-            <div className={`absolute bottom-0 left-0 right-0 h-[60%] sm:h-[55%] bg-gray-900 border-t-2 border-purple-500/50 text-white rounded-t-3xl z-50 flex flex-col ${animationClass}`}>
-                <div className="p-3 sm:p-4 border-b border-gray-700 flex justify-between items-center flex-shrink-0">
+            <div className={`absolute bottom-0 left-0 right-0 h-[60%] sm:h-[55%] bg-card border-t-2 border-purple-500/50 text-foreground rounded-t-3xl z-50 flex flex-col ${animationClass}`}>
+                <div className="p-3 sm:p-4 border-b border-border flex justify-between items-center flex-shrink-0">
                     <div className="flex items-center gap-2 sm:gap-3">
                         <div className="scale-75 sm:scale-100">
                             <GenieAvatar reaction="hint" isActive={true} />
                         </div>
                         <h2 className="text-base sm:text-lg md:text-xl font-bold truncate pr-4 sm:pr-8">Genie's Explanation</h2>
                     </div>
-                    <button onClick={handleClose} className="p-1.5 sm:p-2 rounded-full hover:bg-white/10">
+                    <button onClick={handleClose} className="p-1.5 sm:p-2 rounded-full hover:bg-muted">
                         <CloseIcon />
                     </button>
                 </div>
@@ -69,10 +69,10 @@ export const GenieResponseView: React.FC<GenieResponseViewProps> = ({ item, expl
                     {isLoading ? (
                         <div className="flex flex-col items-center justify-center h-full">
                             <SpinnerIcon />
-                            <p className="mt-3 sm:mt-4 text-gray-400 text-sm sm:text-base">Genie is thinking...</p>
+                            <p className="mt-3 sm:mt-4 text-muted-foreground text-sm sm:text-base">Genie is thinking...</p>
                         </div>
                     ) : (
-                        <p className="text-gray-300 leading-relaxed whitespace-pre-wrap text-sm sm:text-base">
+                        <p className="text-foreground leading-relaxed whitespace-pre-wrap text-sm sm:text-base">
                             {explanation}
                         </p>
                     )}

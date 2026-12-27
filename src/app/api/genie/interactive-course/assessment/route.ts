@@ -1,9 +1,13 @@
+import { guard, ownsSession } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { understandingAssessment } from '@/lib/services/understanding-assessment';
 import { DifficultyLevel } from '@/types/interactive-course';
 
 export async function POST(request: NextRequest) {
   try {
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
     const { sessionId, concept, difficulty = 'Medium' } = await request.json();
 
     if (!sessionId || !concept) {
@@ -11,6 +15,10 @@ export async function POST(request: NextRequest) {
         { error: 'Missing required fields: sessionId and concept' },
         { status: 400 }
       );
+    }
+
+    if (!await ownsSession(auth.supabase, auth.user.id, sessionId)) {
+      return NextResponse.json({ error: 'Session not found' }, { status: 404 });
     }
 
     // Create a quick check question

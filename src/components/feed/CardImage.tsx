@@ -45,8 +45,8 @@ export const CardImage: React.FC<CardImageProps> = ({ generationState, imageUrl,
                                 loading="eager"
                             />
                         ) : (
-                            <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-black flex items-center justify-center">
-                                <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center">
+                            <div className="absolute inset-0 w-full h-full bg-card flex items-center justify-center">
+                                <div className="w-16 h-16 rounded-full bg-muted flex items-center justify-center">
                                     <span className="text-2xl">📚</span>
                                 </div>
                             </div>
@@ -60,9 +60,9 @@ export const CardImage: React.FC<CardImageProps> = ({ generationState, imageUrl,
                 );
             case 'error':
                 return (
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-slate-800 via-slate-900 to-black flex flex-col items-center justify-center text-center p-4">
+                    <div className="absolute inset-0 w-full h-full bg-card flex flex-col items-center justify-center text-center p-4">
                         <VideoErrorIcon />
-                        <p className="text-xs text-gray-400 mt-2">Image unavailable</p>
+                        <p className="text-xs text-muted-foreground mt-2">Image unavailable</p>
                     </div>
                 );
             default:
@@ -71,7 +71,7 @@ export const CardImage: React.FC<CardImageProps> = ({ generationState, imageUrl,
     };
 
     return (
-        <div className="absolute inset-0 w-full h-full bg-slate-900 overflow-hidden">
+        <div className="absolute inset-0 w-full h-full bg-card overflow-hidden">
             {renderContent()}
         </div>
     );

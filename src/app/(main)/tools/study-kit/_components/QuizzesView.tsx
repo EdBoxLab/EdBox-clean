@@ -40,7 +40,7 @@ export const QuizzesView = ({
 
     let quizData = displayContent.quizzes;
     if (!Array.isArray(quizData) && quizData.questions) quizData = quizData.questions;
-    if (!Array.isArray(quizData) || quizData.length === 0) return <div className="p-6 bg-zinc-900 rounded-xl text-center text-zinc-400">No quizzes available</div>;
+    if (!Array.isArray(quizData) || quizData.length === 0) return <div className="p-6 bg-card rounded-xl text-center text-muted-foreground">No quizzes available</div>;
 
     return (
         <div className="grid gap-6">
@@ -48,10 +48,10 @@ export const QuizzesView = ({
                 <motion.div
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    className="bg-indigo-600 rounded-xl p-6 text-center mb-6"
+                    className="bg-primary rounded-xl p-6 text-center mb-6 text-white"
                 >
                     <h4 className="text-2xl font-bold mb-2">Quiz Complete!</h4>
-                    <p className="text-indigo-100 text-lg">Your Score: {score.correct} / {score.total} ({Math.round((score.correct / score.total) * 100)}%)</p>
+                    <p className="text-primary text-lg">Your Score: {score.correct} / {score.total} ({Math.round((score.correct / score.total) * 100)}%)</p>
                 </motion.div>
             )}
             {quizData.map((quiz: any, i: number) => {
@@ -60,18 +60,18 @@ export const QuizzesView = ({
                 const showExplanation = state?.isConfirmed;
 
                 return (
-                    <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-xl p-6">
+                    <div key={i} className="bg-card border border-border rounded-xl p-6">
                         <div className="flex justify-between items-start mb-4">
                             <h3 className="font-bold text-lg flex gap-3">
-                                <span className="bg-indigo-500/20 text-indigo-400 w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-sm">
+                                <span className="bg-primary/20 text-primary w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-sm">
                                     {i + 1}
                                 </span>
                                 {quiz.question}
                             </h3>
                             {quiz.difficulty && (
-                                <span className={`text-xs px-2 py-1 rounded-full ${quiz.difficulty === 'Hard' ? 'bg-red-500/10 text-red-400' :
-                                    quiz.difficulty === 'Medium' ? 'bg-yellow-500/10 text-yellow-400' :
-                                        'bg-green-500/10 text-green-400'
+                                <span className={`text-xs px-2 py-1 rounded-full ${quiz.difficulty === 'Hard' ? 'bg-red-500/10 text-red-700' :
+                                    quiz.difficulty === 'Medium' ? 'bg-yellow-500/10 text-yellow-700' :
+                                        'bg-green-500/10 text-green-700'
                                     }`}>
                                     {quiz.difficulty}
                                 </span>
@@ -82,8 +82,8 @@ export const QuizzesView = ({
                                 const isSelected = state?.selectedOption === optIndex;
                                 const isAnswer = optIndex === quiz.correctAnswer;
 
-                                let borderColor = 'border-zinc-800';
-                                let bgColor = 'bg-zinc-950/50';
+                                let borderColor = 'border-border';
+                                let bgColor = 'bg-background';
 
                                 if (state?.isConfirmed) {
                                     if (isAnswer) {
@@ -94,8 +94,8 @@ export const QuizzesView = ({
                                         bgColor = 'bg-red-500/10';
                                     }
                                 } else if (isSelected) {
-                                    borderColor = 'border-indigo-500';
-                                    bgColor = 'bg-indigo-500/10';
+                                    borderColor = 'border-primary';
+                                    bgColor = 'bg-primary/10';
                                 }
 
                                 return (
@@ -103,7 +103,7 @@ export const QuizzesView = ({
                                         key={optIndex}
                                         disabled={state?.isConfirmed}
                                         onClick={() => handleOptionSelect(i, optIndex)}
-                                        className={`w-full text-left p-3 rounded-lg border transition ${borderColor} ${bgColor} ${!state?.isConfirmed && 'hover:border-zinc-600'}`}
+                                        className={`w-full text-left p-3 rounded-lg border transition ${borderColor} ${bgColor} ${!state?.isConfirmed && 'hover:border-border'}`}
                                     >
                                         {opt}
                                     </button>
@@ -112,7 +112,7 @@ export const QuizzesView = ({
                             {!state?.isConfirmed && state?.selectedOption !== null && (
                                 <button
                                     onClick={() => handleConfirm(i)}
-                                    className="mt-4 px-6 py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-sm font-bold transition"
+                                    className="mt-4 px-6 py-2 bg-primary hover:bg-primary rounded-lg text-sm font-bold transition text-white"
                                 >
                                     Check Answer
                                 </button>
@@ -121,10 +121,10 @@ export const QuizzesView = ({
                                 <motion.div
                                     initial={{ opacity: 0, height: 0 }}
                                     animate={{ opacity: 1, height: 'auto' }}
-                                    className="mt-4 p-4 bg-zinc-800/50 rounded-lg text-sm border-l-4 border-indigo-500"
+                                    className="mt-4 p-4 bg-muted rounded-lg text-sm border-l-4 border-primary"
                                 >
-                                    <p className="font-bold text-indigo-400 mb-1">Explanation:</p>
-                                    <p className="text-zinc-300">{quiz.explanation}</p>
+                                    <p className="font-bold text-primary mb-1">Explanation:</p>
+                                    <p className="text-foreground">{quiz.explanation}</p>
                                 </motion.div>
                             )}
                         </div>
@@ -139,7 +139,7 @@ export const QuizzesView = ({
                         <button
                             onClick={() => handleGenerateMore('quizzes')}
                             disabled={isGeneratingMore}
-                            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 disabled:from-zinc-700 disabled:to-zinc-700 rounded-xl font-bold text-sm transition-all shadow-lg"
+                            className="flex items-center gap-2 px-6 py-3 bg-primary rounded-xl font-bold text-sm transition-all shadow-lg text-white"
                         >
                             {isGeneratingMore ? (
                                 <>
@@ -158,7 +158,7 @@ export const QuizzesView = ({
                         <button
                             onClick={() => handleWatchAd('quizzes')}
                             disabled={isGeneratingMore}
-                            className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 disabled:from-zinc-700 disabled:to-zinc-700 rounded-xl font-bold text-sm transition-all shadow-lg"
+                            className="flex items-center gap-2 px-6 py-3 bg-primary rounded-xl font-bold text-sm transition-all shadow-lg text-white"
                         >
                             {isGeneratingMore ? (
                                 <>

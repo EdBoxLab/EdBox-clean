@@ -21,7 +21,7 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
     const totalVotes = item.total_votes + (hasVoted ? 1 : 0);
 
     return (
-        <div className="w-full text-center flex flex-col justify-center items-center h-full px-4 relative overflow-hidden bg-slate-950">
+        <div className="w-full text-center flex flex-col justify-center items-center h-full px-4 relative overflow-hidden bg-background">
             {/* Stunning Background Effects */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(120,119,198,0.15),transparent_80%)]" />
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_80%_80%,rgba(59,130,246,0.1),transparent_70%)]" />
@@ -34,14 +34,14 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
                 className="flex items-center gap-4 mb-8 z-10"
             >
                 <div className="relative group">
-                    <div className="absolute -inset-1 bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-                    <div className="relative p-3.5 bg-slate-900 rounded-2xl border border-white/10 shadow-xl">
-                        <BarChart3 className="w-6 h-6 text-purple-400" />
+                    <div className="absolute -inset-1 bg-primary rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                    <div className="relative p-3.5 bg-card rounded-2xl border border-border shadow-xl">
+                        <BarChart3 className="w-6 h-6 text-genie" />
                     </div>
                 </div>
                 <div className="text-left">
-                    <span className="text-[10px] font-black text-purple-400 uppercase tracking-[0.2em] block mb-0.5">Pulse Check</span>
-                    <h3 className="text-xl font-bold text-white tracking-tight">Genie's Poll</h3>
+                    <span className="text-xs font-bold text-genie block mb-0.5">Pulse Check</span>
+                    <h3 className="text-xl font-bold text-foreground tracking-tight">Genie's Poll</h3>
                 </div>
             </motion.div>
 
@@ -52,7 +52,7 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
                 transition={{ delay: 0.2 }}
                 className="w-full max-w-sm mb-10 z-10 px-2"
             >
-                <h2 className="text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-white to-white/70 leading-[1.2] tracking-tight">
+                <h2 className="text-2xl sm:text-3xl font-bold leading-[1.2] tracking-tight text-foreground">
                     {item.question}
                 </h2>
             </motion.div>
@@ -74,9 +74,9 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
                             disabled={hasVoted}
                             className={`group relative w-full p-4.5 rounded-2xl border transition-all duration-500 overflow-hidden ${hasVoted
                                 ? isSelected
-                                    ? 'border-purple-500/50 bg-purple-500/10 shadow-[0_0_20px_rgba(168,85,247,0.15)]'
-                                    : 'border-white/5 bg-white/5'
-                                : 'border-white/10 bg-white/5 hover:border-purple-500/30 hover:bg-white/10 active:scale-[0.98]'
+                                    ? 'border-purple-500/50 bg-purple-500/10 '
+                                    : 'border-border bg-muted'
+                                : 'border-border bg-muted hover:border-purple-500/30 hover:bg-muted active:scale-[0.98]'
                                 }`}
                         >
                             {/* Progress bar background on vote */}
@@ -86,14 +86,14 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
                                         initial={{ width: 0 }}
                                         animate={{ width: `${percentage}%` }}
                                         transition={{ duration: 1, ease: [0.32, 0.72, 0, 1] }}
-                                        className={`absolute inset-0 h-full ${isSelected ? 'bg-purple-500/20' : 'bg-white/5'
+                                        className={`absolute inset-0 h-full ${isSelected ? 'bg-purple-500/20' : 'bg-muted'
                                             }`}
                                     />
                                 )}
                             </AnimatePresence>
 
                             <div className="relative flex items-center justify-between z-20">
-                                <span className={`font-semibold text-base transition-colors duration-300 ${isSelected ? 'text-purple-300' : hasVoted ? 'text-white/60' : 'text-white/90'
+                                <span className={`font-semibold text-base transition-colors duration-300 ${isSelected ? 'text-genie' : hasVoted ? 'text-foreground' : 'text-foreground'
                                     }`}>
                                     {option.text}
                                 </span>
@@ -103,7 +103,7 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
                                         <motion.span
                                             initial={{ opacity: 0, x: 10 }}
                                             animate={{ opacity: 1, x: 0 }}
-                                            className="text-sm font-bold text-white/40 tabular-nums"
+                                            className="text-sm font-bold text-foreground tabular-nums"
                                         >
                                             {percentage}%
                                         </motion.span>
@@ -114,7 +114,7 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
                                             animate={{ scale: 1 }}
                                             className="bg-purple-500/20 p-1 rounded-full border border-purple-500/50"
                                         >
-                                            <CheckCircle2 className="w-4 h-4 text-purple-400" />
+                                            <CheckCircle2 className="w-4 h-4 text-genie" />
                                         </motion.div>
                                     )}
                                 </div>
@@ -131,13 +131,13 @@ export const PollCard: React.FC<PollCardProps> = ({ item, isActive }) => {
                 transition={{ delay: 0.8 }}
                 className="mt-10 flex items-center gap-8 z-10"
             >
-                <div className="flex items-center gap-2.5 px-4 py-2 bg-white/5 rounded-full border border-white/5">
-                    <Users className="w-3.5 h-3.5 text-white/40" />
-                    <span className="text-xs font-semibold text-white/40 tabular-nums tracking-wide">{totalVotes.toLocaleString()} VOTES</span>
+                <div className="flex items-center gap-2.5 px-4 py-2 bg-muted rounded-full border border-border">
+                    <Users className="w-3.5 h-3.5 text-foreground" />
+                    <span className="text-xs font-semibold text-foreground tabular-nums tracking-wide">{totalVotes.toLocaleString()} VOTES</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse shadow-[0_0_8px_rgba(34,197,94,0.5)]" />
-                    <span className="text-[10px] font-black text-white/30 uppercase tracking-[0.2em]">Live Status</span>
+                    <div className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse " />
+                    <span className="text-xs font-bold text-foreground ">Live Status</span>
                 </div>
             </motion.div>
 

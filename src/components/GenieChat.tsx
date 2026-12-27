@@ -256,10 +256,10 @@ export default function GenieChat() {
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-24 right-6 lg:bottom-10 lg:right-10 z-[60] flex items-center justify-center w-16 h-16 bg-zinc-900 border border-zinc-800 rounded-2xl shadow-[0_0_40px_rgba(0,0,0,0.5)] hover:bg-zinc-800 transition-all group"
+            className="fixed bottom-24 right-6 lg:bottom-10 lg:right-10 z-[60] flex items-center justify-center w-16 h-16 bg-card border border-border rounded-2xl hover:bg-muted transition-all group"
           >
             <GenieIcon className="w-8 h-8" />
-            <div className="absolute -top-1 -right-1 w-4 h-4 bg-indigo-500 rounded-full border-2 border-zinc-950 shadow-lg shadow-indigo-500/20" />
+            <div className="absolute -top-1 -right-1 w-4 h-4 bg-primary rounded-full border-2 border-zinc-950 shadow-lg " />
           </motion.button>
         )}
       </AnimatePresence>
@@ -279,20 +279,20 @@ export default function GenieChat() {
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: "100%", opacity: 0 }}
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed inset-0 lg:inset-auto lg:bottom-10 lg:right-10 lg:w-[440px] lg:h-[720px] z-[70] bg-zinc-950/98 backdrop-blur-3xl lg:rounded-[28px] lg:border lg:border-zinc-800 shadow-[0_32px_128px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden"
+            className="fixed inset-0 lg:inset-auto lg:bottom-10 lg:right-10 lg:w-[440px] lg:h-[720px] z-[70] bg-background backdrop-blur-3xl lg:rounded-[28px] lg:border lg:border-border shadow-[0_32px_128px_rgba(0,0,0,0.8)] flex flex-col overflow-hidden"
           >
             {/* Premium Header */}
-            <div className="px-4 lg:px-6 h-16 lg:h-20 flex items-center justify-between border-b border-zinc-900 bg-zinc-950/50 shrink-0">
+            <div className="px-4 lg:px-6 h-16 lg:h-20 flex items-center justify-between border-b border-border bg-background shrink-0">
               <div className="flex items-center gap-3 lg:gap-4">
-                <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-zinc-900 flex items-center justify-center border border-zinc-800 relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-indigo-500/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-card flex items-center justify-center border border-border relative overflow-hidden group">
+                  <div className="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity" />
                   <GenieIcon className="w-5 h-5 lg:w-6 lg:h-6" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-zinc-100 tracking-tight max-w-[140px] lg:max-w-[180px] truncate">{currentChatTitle}</h3>
+                  <h3 className="text-sm font-bold text-foreground tracking-tight max-w-[140px] lg:max-w-[180px] truncate">{currentChatTitle}</h3>
                   <div className="flex items-center gap-2">
                     <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                    <p className="text-[9px] lg:text-[10px] font-bold text-zinc-500 uppercase tracking-[0.15em]">Neural Engine v3</p>
+                    <p className="text-xs lg:text-xs font-bold text-muted-foreground ">Neural Engine v3</p>
                   </div>
                 </div>
               </div>
@@ -300,19 +300,19 @@ export default function GenieChat() {
               <div className="flex items-center gap-1 lg:gap-2">
                 <button
                   onClick={() => setShowChatList(!showChatList)}
-                  className={`p-2 lg:p-2.5 rounded-xl transition-all ${showChatList ? 'bg-zinc-800 text-white shadow-inner' : 'hover:bg-zinc-900 text-zinc-500 hover:text-zinc-200'}`}
+                  className={`p-2 lg:p-2.5 rounded-xl transition-all ${showChatList ? 'bg-muted text-foreground shadow-inner' : 'hover:bg-card text-muted-foreground hover:text-foreground'}`}
                 >
                   <History className="w-5 h-5" />
                 </button>
                 <button
                   onClick={startNewChat}
-                  className="p-2 lg:p-2.5 hover:bg-zinc-900 text-zinc-500 hover:text-zinc-200 rounded-xl transition-all"
+                  className="p-2 lg:p-2.5 hover:bg-card text-muted-foreground hover:text-foreground rounded-xl transition-all"
                 >
                   <Plus className="w-5 h-5" />
                 </button>
                 <button
                   onClick={() => setIsOpen(false)}
-                  className="p-2 lg:p-2.5 hover:bg-zinc-900 text-zinc-500 hover:text-zinc-200 rounded-xl transition-all"
+                  className="p-2 lg:p-2.5 hover:bg-card text-muted-foreground hover:text-foreground rounded-xl transition-all"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -331,7 +331,7 @@ export default function GenieChat() {
                     className={`flex gap-3 lg:gap-4 ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                   >
                     {message.role === 'assistant' && (
-                      <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-zinc-900 flex items-center justify-center border border-zinc-800 shrink-0 mt-0.5">
+                      <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-card flex items-center justify-center border border-border shrink-0 mt-0.5">
                         <GenieIcon className="w-4 h-4 lg:w-5 lg:h-5" />
                       </div>
                     )}
@@ -340,8 +340,8 @@ export default function GenieChat() {
                       <div className={`
                         px-4 lg:px-5 py-3 lg:py-4 rounded-[20px] lg:rounded-[24px] text-[14px] lg:text-[15px] leading-[1.6]
                         ${message.role === 'user'
-                          ? 'bg-zinc-100 text-zinc-950 font-medium rounded-tr-sm lg:rounded-tr-lg shadow-2xl shadow-white/5'
-                          : 'bg-zinc-900/50 text-zinc-200 border border-zinc-800/50 rounded-tl-sm lg:rounded-tl-lg backdrop-blur-sm'
+                          ? 'bg-zinc-100 text-zinc-950 font-medium rounded-tr-sm lg:rounded-tr-lg shadow-2xl '
+                          : 'bg-card text-foreground border border-border rounded-tl-sm lg:rounded-tl-lg '
                         }
                       `}>
                         <p className="whitespace-pre-wrap">{message.content}</p>
@@ -349,7 +349,7 @@ export default function GenieChat() {
                         {message.attachments && message.attachments.length > 0 && (
                           <div className="mt-3 lg:mt-4 flex flex-wrap gap-2">
                             {message.attachments.map((file, fidx) => (
-                              <div key={fidx} className="flex items-center gap-2 px-2.5 py-1 bg-black/20 rounded-lg text-[10px] font-bold">
+                              <div key={fidx} className="flex items-center gap-2 px-2.5 py-1 bg-muted rounded-lg text-xs font-bold">
                                 {getFileIcon(file.type)}
                                 <span className="max-w-[80px] lg:max-w-[100px] truncate">{file.name}</span>
                               </div>
@@ -357,7 +357,7 @@ export default function GenieChat() {
                           </div>
                         )}
                       </div>
-                      <span className="mt-2 text-[9px] lg:text-[10px] font-bold text-zinc-600 uppercase tracking-widest px-2">
+                      <span className="mt-2 text-xs lg:text-xs font-bold text-muted-foreground px-2">
                         {new Date(message.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                       </span>
                     </div>
@@ -372,16 +372,16 @@ export default function GenieChat() {
                 
                 {isSending && (
                   <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex gap-3 lg:gap-4">
-                    <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-zinc-900 flex items-center justify-center border border-zinc-800 shrink-0">
+                    <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-xl bg-card flex items-center justify-center border border-border shrink-0">
                       <GenieIcon className="w-4 h-4 lg:w-5 lg:h-5 animate-pulse" />
                     </div>
-                    <div className="bg-zinc-900/30 border border-zinc-800/30 rounded-[20px] lg:rounded-[24px] rounded-tl-sm lg:rounded-tl-lg px-4 lg:px-6 py-3 lg:py-4 flex items-center gap-3 lg:gap-4 backdrop-blur-sm">
+                    <div className="bg-card border border-border rounded-[20px] lg:rounded-[24px] rounded-tl-sm lg:rounded-tl-lg px-4 lg:px-6 py-3 lg:py-4 flex items-center gap-3 lg:gap-4 ">
                       <div className="flex gap-1.5 lg:gap-2">
-                        <motion.div animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0 }} className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-indigo-500 rounded-full" />
-                        <motion.div animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.2 }} className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-indigo-500 rounded-full" />
-                        <motion.div animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.4 }} className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-indigo-500 rounded-full" />
+                        <motion.div animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0 }} className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-primary rounded-full" />
+                        <motion.div animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.2 }} className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-primary rounded-full" />
+                        <motion.div animate={{ opacity: [0.3, 1, 0.3], scale: [0.8, 1.2, 0.8] }} transition={{ repeat: Infinity, duration: 1.5, delay: 0.4 }} className="w-1.5 h-1.5 lg:w-2 lg:h-2 bg-primary rounded-full" />
                       </div>
-                      <span className="text-[9px] lg:text-[10px] font-bold text-zinc-500 uppercase tracking-[0.2em]">Thinking</span>
+                      <span className="text-xs lg:text-xs font-bold text-muted-foreground ">Thinking</span>
                     </div>
                   </motion.div>
                 )}
@@ -396,12 +396,12 @@ export default function GenieChat() {
                     animate={{ x: 0 }}
                     exit={{ x: "-100%" }}
                     transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                    className="absolute inset-0 z-40 bg-zinc-950/98 backdrop-blur-3xl border-r border-zinc-900 lg:rounded-[28px] overflow-hidden flex flex-col"
+                    className="absolute inset-0 z-40 bg-background backdrop-blur-3xl border-r border-border lg:rounded-[28px] overflow-hidden flex flex-col"
                   >
-                    <div className="px-6 h-16 lg:h-20 border-b border-zinc-900 flex items-center justify-between bg-zinc-950/50 shrink-0">
-                      <h4 className="text-[10px] lg:text-xs font-black text-zinc-100 uppercase tracking-[0.25em]">Session History</h4>
-                      <button onClick={() => setShowChatList(false)} className="p-2 lg:p-2.5 hover:bg-zinc-900 rounded-xl transition-colors">
-                        <X className="w-5 h-5 text-zinc-500" />
+                    <div className="px-6 h-16 lg:h-20 border-b border-border flex items-center justify-between bg-background shrink-0">
+                      <h4 className="text-xs lg:text-xs font-bold text-foreground ">Session History</h4>
+                      <button onClick={() => setShowChatList(false)} className="p-2 lg:p-2.5 hover:bg-card rounded-xl transition-colors">
+                        <X className="w-5 h-5 text-muted-foreground" />
                       </button>
                     </div>
 
@@ -409,21 +409,21 @@ export default function GenieChat() {
                       {isLoadingChats ? (
                         <div className="flex flex-col items-center justify-center h-64 gap-6">
                           <Loader2 className="w-8 h-8 text-zinc-800 animate-spin" />
-                          <span className="text-[10px] font-black text-zinc-700 uppercase tracking-[0.3em]">Syncing Archive</span>
+                          <span className="text-xs font-bold text-zinc-700 ">Syncing Archive</span>
                         </div>
                       ) : chats.length === 0 ? (
                         <div className="flex flex-col items-center justify-center py-32 text-center px-10">
-                          <div className="w-16 h-16 rounded-full bg-zinc-900 flex items-center justify-center mb-6">
+                          <div className="w-16 h-16 rounded-full bg-card flex items-center justify-center mb-6">
                             <History className="w-8 h-8 text-zinc-800" />
                           </div>
-                          <p className="text-sm text-zinc-400 font-bold tracking-tight">No history found</p>
-                          <p className="text-xs text-zinc-600 mt-2">Start a new session to begin learning.</p>
+                          <p className="text-sm text-muted-foreground font-bold tracking-tight">No history found</p>
+                          <p className="text-xs text-muted-foreground mt-2">Start a new session to begin learning.</p>
                         </div>
                       ) : (
                         chats.map(chat => (
                           <div
                             key={chat.id}
-                            className={`group relative rounded-2xl transition-all ${chat.id === currentChatId ? 'bg-zinc-900 border border-zinc-800' : 'hover:bg-zinc-900/50 border border-transparent'}`}
+                            className={`group relative rounded-2xl transition-all ${chat.id === currentChatId ? 'bg-card border border-border' : 'hover:bg-card border border-transparent'}`}
                           >
                             <button
                               onClick={() => { setCurrentChatId(chat.id); setShowChatList(false); }}
@@ -434,14 +434,14 @@ export default function GenieChat() {
                                   type="text"
                                   value={editingTitle}
                                   onChange={(e) => setEditingTitle(e.target.value)}
-                                  className="w-full bg-zinc-950 border border-indigo-500 rounded-xl px-3 py-1.5 lg:px-4 lg:py-2 text-sm text-white focus:outline-none shadow-2xl"
+                                  className="w-full bg-background border border-primary rounded-xl px-3 py-1.5 lg:px-4 lg:py-2 text-sm text-foreground focus:outline-none shadow-2xl"
                                   autoFocus
                                   onClick={(e) => e.stopPropagation()}
                                 />
                               ) : (
                                 <>
-                                  <p className="text-sm font-bold text-zinc-100 truncate group-hover:text-white transition-colors">{chat.title}</p>
-                                  <p className="text-[10px] font-black text-zinc-600 mt-2 uppercase tracking-widest">
+                                  <p className="text-sm font-bold text-foreground truncate group-hover:text-foreground transition-colors">{chat.title}</p>
+                                  <p className="text-xs font-bold text-muted-foreground mt-2 ">
                                     {new Date(chat.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
                                   </p>
                                 </>
@@ -450,15 +450,15 @@ export default function GenieChat() {
 
                             <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                               {editingChatId === chat.id ? (
-                                <button onClick={(e) => saveRename(chat.id, e)} className="p-2 hover:bg-zinc-800 rounded-lg text-green-400">
+                                <button onClick={(e) => saveRename(chat.id, e)} className="p-2 hover:bg-muted rounded-lg text-green-700">
                                   <Check className="w-4 h-4" />
                                 </button>
                               ) : (
-                                <button onClick={(e) => startRenameChat(chat, e)} className="p-2 hover:bg-zinc-800 rounded-lg text-zinc-500 hover:text-white">
+                                <button onClick={(e) => startRenameChat(chat, e)} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-foreground">
                                   <Edit2 className="w-4 h-4" />
                                 </button>
                               )}
-                              <button onClick={(e) => deleteChat(chat.id, e)} className="p-2 hover:bg-zinc-800 rounded-lg text-zinc-500 hover:text-red-400">
+                              <button onClick={(e) => deleteChat(chat.id, e)} className="p-2 hover:bg-muted rounded-lg text-muted-foreground hover:text-red-700">
                                 <Trash2 className="w-4 h-4" />
                               </button>
                             </div>
@@ -472,7 +472,7 @@ export default function GenieChat() {
             </div>
 
             {/* Premium Input Deck */}
-            <div className="p-4 lg:p-6 bg-zinc-950 border-t border-zinc-900 lg:rounded-b-[28px] shrink-0">
+            <div className="p-4 lg:p-6 bg-background border-t border-border lg:rounded-b-[28px] shrink-0">
               <div className="flex flex-col gap-4 lg:gap-6">
                 {attachedFiles.length > 0 && (
                   <div className="flex flex-wrap gap-2 lg:gap-3">
@@ -481,12 +481,12 @@ export default function GenieChat() {
                         initial={{ scale: 0.8, opacity: 0 }}
                         animate={{ scale: 1, opacity: 1 }}
                         key={index}
-                        className="flex items-center gap-2 lg:gap-3 bg-zinc-900 border border-zinc-800 rounded-xl lg:rounded-2xl px-3 lg:px-4 py-2 lg:py-2.5 shadow-2xl"
+                        className="flex items-center gap-2 lg:gap-3 bg-card border border-border rounded-xl lg:rounded-2xl px-3 lg:px-4 py-2 lg:py-2.5 shadow-2xl"
                       >
                         {getFileIcon(file.type)}
-                        <span className="text-[10px] lg:text-[11px] font-bold text-zinc-400 truncate max-w-[120px] lg:max-w-[140px]">{file.name}</span>
-                        <button onClick={() => removeFile(index)} className="p-1.5 hover:bg-zinc-800 rounded-lg transition-colors ml-1">
-                          <X className="w-3 h-3 lg:w-3.5 lg:h-3.5 text-zinc-500" />
+                        <span className="text-xs lg:text-xs font-bold text-muted-foreground truncate max-w-[120px] lg:max-w-[140px]">{file.name}</span>
+                        <button onClick={() => removeFile(index)} className="p-1.5 hover:bg-muted rounded-lg transition-colors ml-1">
+                          <X className="w-3 h-3 lg:w-3.5 lg:h-3.5 text-muted-foreground" />
                         </button>
                       </motion.div>
                     ))}
@@ -494,7 +494,7 @@ export default function GenieChat() {
                 )}
 
                 <div className="flex items-end gap-2 lg:gap-3">
-                  <div className="flex-1 relative bg-zinc-900/50 rounded-[24px] lg:rounded-[28px] border border-zinc-800 focus-within:border-zinc-600 transition-all shadow-inner px-1 lg:px-2 py-1 lg:py-2">
+                  <div className="flex-1 relative bg-card rounded-[24px] lg:rounded-[28px] border border-border focus-within:border-border transition-all shadow-inner px-1 lg:px-2 py-1 lg:py-2">
                     <textarea
                       ref={textareaRef}
                       rows={1}
@@ -512,11 +512,11 @@ export default function GenieChat() {
                         }
                       }}
                       placeholder="Ask Genie anything..."
-                      className="w-full bg-transparent border-0 rounded-2xl pl-3 lg:pl-4 pr-10 lg:pr-12 py-2.5 lg:py-3 text-[14px] lg:text-[15px] text-zinc-100 placeholder-zinc-600 focus:outline-none focus:ring-0 resize-none min-h-[44px] lg:min-h-[48px] max-h-[150px] lg:max-h-[200px] leading-relaxed"
+                      className="w-full bg-transparent border-0 rounded-2xl pl-3 lg:pl-4 pr-10 lg:pr-12 py-2.5 lg:py-3 text-[14px] lg:text-[15px] text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-0 resize-none min-h-[44px] lg:min-h-[48px] max-h-[150px] lg:max-h-[200px] leading-relaxed"
                     />
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="absolute right-2.5 bottom-2.5 p-2 text-zinc-500 hover:text-zinc-200 transition-colors bg-zinc-800/50 rounded-lg lg:rounded-xl"
+                      className="absolute right-2.5 bottom-2.5 p-2 text-muted-foreground hover:text-foreground transition-colors bg-muted rounded-lg lg:rounded-xl"
                       title="Upload Files"
                     >
                       <Paperclip className="w-4 h-4 lg:w-4.5 lg:h-4.5" />
@@ -528,7 +528,7 @@ export default function GenieChat() {
                     whileTap={{ scale: 0.95 }}
                     onClick={handleSend}
                     disabled={(!input.trim() && attachedFiles.length === 0) || isSending}
-                    className="h-11 w-11 lg:h-14 lg:w-14 bg-zinc-100 hover:bg-white disabled:bg-zinc-900 disabled:text-zinc-800 text-zinc-950 rounded-[20px] lg:rounded-2xl flex items-center justify-center transition-all shadow-lg"
+                    className="h-11 w-11 lg:h-14 lg:w-14 bg-zinc-100 hover:bg-white disabled:bg-card disabled:text-zinc-800 text-zinc-950 rounded-[20px] lg:rounded-2xl flex items-center justify-center transition-all shadow-lg"
                   >
                     {isSending ? <Loader2 className="w-5 h-5 lg:w-6 lg:h-6 animate-spin" /> : <Send className="w-5 h-5 lg:w-6 lg:h-6" />}
                   </motion.button>
@@ -539,7 +539,7 @@ export default function GenieChat() {
                     <button
                       key={action}
                       onClick={() => setInput(action)}
-                      className="whitespace-nowrap px-4 py-2 bg-zinc-900/30 hover:bg-zinc-900 border border-zinc-800/50 rounded-xl lg:rounded-2xl text-[9px] lg:text-[10px] font-black text-zinc-600 uppercase tracking-[0.2em] hover:text-zinc-300 transition-all"
+                      className="whitespace-nowrap px-4 py-2 bg-card hover:bg-card border border-border rounded-xl lg:rounded-2xl text-xs lg:text-xs font-bold text-muted-foreground hover:text-foreground transition-all"
                     >
                       {action}
                     </button>

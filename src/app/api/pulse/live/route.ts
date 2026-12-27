@@ -1,6 +1,7 @@
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { genieToolingService } from '@/app/pulse/services/genie-tooling';
-import { getNextGeminiKey, hasGeminiKey } from '@/lib/ai-providers';
+import { getNextGeminiKey } from '@/lib/ai-providers';
 
 function log(prefix: string, message: string, data?: any) {
   const timestamp = new Date().toISOString();
@@ -11,52 +12,33 @@ function log(prefix: string, message: string, data?: any) {
   }
 }
 
-export async function GET(request: NextRequest) {
-  const startTime = Date.now();
-  
+export async function GET() {
   try {
-    log('PULSE-LIVE', 'Configuration request received');
-    
-    const hasKey = hasGeminiKey();
-    
-    log('PULSE-LIVE', 'Gemini keys status', { hasKey });
-    
-    if (!hasKey) {
-      log('PULSE-LIVE', 'No Gemini keys available');
-      return NextResponse.json({
-        error: 'Gemini API key not configured',
-        configured: false
-      }, { status: 400 });
+    const auth = await guard({ ai: true });
+    if (!auth.ok) return auth.response;
+
+    const model = process.env.GEMINI_LIVE_MODEL;
+    const apiKey = getNextGeminiKey();
+    if (!model || !apiKey) {
+      return NextResponse.json({ configured: false, error: 'Live voice is not configured' }, { status: 503 });
     }
 
-    const apiKey = getNextGeminiKey();
-    log('PULSE-LIVE', 'Using Gemini API key', { keyObtained: !!apiKey });
+    const { GoogleGenAI } = await import('@google/genai');
+    const ai = new GoogleGenAI({ apiKey, httpOptions: { apiVersion: 'v1alpha' } });
+    const token = await ai.authTokens.create({
+      config: {
+        uses: 1,
+        expireTime: new Date(Date.now() + 30 * 60 * 1000).toISOString(),
+        newSessionExpireTime: new Date(Date.now() + 60 * 1000).toISOString(),
+        liveConnectConstraints: { model },
+      },
+    });
 
-    const toolingConfig = genieToolingService.getConfig();
-    
-    const duration = Date.now() - startTime;
-    log('PULSE-LIVE', 'Configuration request completed', { duration: `${duration}ms` });
-    
-    return NextResponse.json({
-      configured: true,
-      apiKey,
-      model: 'gemini-3.1-pro-preview',
-      systemInstruction: toolingConfig.systemInstruction,
-      tools: toolingConfig.tools,
-      voiceName: 'Kore'
-    });
-    
-  } catch (error: any) {
-    const duration = Date.now() - startTime;
-    log('PULSE-LIVE', 'Configuration error', {
-      error: error.message,
-      duration: `${duration}ms`
-    });
-    
-    return NextResponse.json({
-      error: 'Failed to get live configuration',
-      details: error.message
-    }, { status: 500 });
+    if (!token.name) throw new Error('No live token returned');
+    return NextResponse.json({ configured: true, token: token.name, model });
+  } catch (error) {
+    console.error('Live token error:', error);
+    return NextResponse.json({ configured: false, error: 'Failed to start live voice' }, { status: 500 });
   }
 }
 
@@ -64,6 +46,9 @@ export async function POST(request: NextRequest) {
   const startTime = Date.now();
   
   try {
+    const auth = await guard();
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
     const { toolCalls } = body;
     

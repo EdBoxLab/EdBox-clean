@@ -103,10 +103,10 @@ export const ExamQuizWorkspace = ({ examSlug, domainSlug }: ExamQuizWorkspacePro
 
   if (loading) {
     return (
-      <section className="mx-auto flex min-h-screen w-full max-w-4xl items-center justify-center px-6 text-white">
-        <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 text-center">
+      <section className="mx-auto flex min-h-screen w-full max-w-4xl items-center justify-center px-6 text-foreground">
+        <div className="rounded-3xl border border-border bg-muted p-8 text-center">
           <p className="text-lg font-semibold">Loading exam questions...</p>
-          <p className="mt-2 text-sm text-white/65">Your materials are being turned into practice questions.</p>
+          <p className="mt-2 text-sm text-foreground">Your materials are being turned into practice questions.</p>
         </div>
       </section>
     );
@@ -114,38 +114,38 @@ export const ExamQuizWorkspace = ({ examSlug, domainSlug }: ExamQuizWorkspacePro
 
   if (error && questions.length === 0) {
     return (
-      <section className="mx-auto flex min-h-screen w-full max-w-4xl items-center justify-center px-6 text-white">
-        <div className="rounded-3xl border border-white/[0.08] bg-white/[0.03] p-8 text-center">
+      <section className="mx-auto flex min-h-screen w-full max-w-4xl items-center justify-center px-6 text-foreground">
+        <div className="rounded-3xl border border-border bg-muted p-8 text-center">
           <p className="text-lg font-semibold">Exam unavailable</p>
-          <p className="mt-2 text-sm text-white/65">{error}</p>
+          <p className="mt-2 text-sm text-foreground">{error}</p>
         </div>
       </section>
     );
   }
 
   return (
-    <section className="mx-auto w-full max-w-5xl px-6 py-12 md:py-16 text-white">
-      <div className="rounded-[28px] border border-white/[0.08] bg-white/[0.03] p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] md:p-10">
-        <div className="flex flex-col gap-3 border-b border-white/[0.08] pb-5 md:flex-row md:items-center md:justify-between">
+    <section className="mx-auto w-full max-w-5xl px-6 py-12 md:py-16 text-foreground">
+      <div className="rounded-[28px] border border-border bg-muted p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] md:p-10">
+        <div className="flex flex-col gap-3 border-b border-border pb-5 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-sm font-medium uppercase tracking-[0.24em] text-white/45">Quiz session</p>
+            <p className="text-sm font-medium text-foreground">Quiz session</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em] md:text-5xl">Answer from your exam materials</h1>
           </div>
-          <div className="rounded-2xl border border-white/[0.08] bg-black/20 px-4 py-3 text-sm text-white/70">
+          <div className="rounded-2xl border border-border bg-muted px-4 py-3 text-sm text-foreground">
             Answered {answeredCount}/{questions.length}
           </div>
         </div>
 
-        {error ? <p className="mt-5 rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p> : null}
+        {error ? <p className="mt-5 rounded-2xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-700">{error}</p> : null}
 
         <div className="mt-8 space-y-5">
           {questions.map((question, index) => (
-            <article key={question.id} className="rounded-3xl border border-white/[0.08] bg-black/20 p-5 md:p-6">
+            <article key={question.id} className="rounded-3xl border border-border bg-muted p-5 md:p-6">
               <div className="flex items-center justify-between gap-4">
-                <p className="text-sm uppercase tracking-[0.24em] text-white/45">Question {index + 1}</p>
-                <p className="text-xs text-white/50">Difficulty {question.difficulty}/5</p>
+                <p className="text-sm text-foreground">Question {index + 1}</p>
+                <p className="text-xs text-foreground">Difficulty {question.difficulty}/5</p>
               </div>
-              <h2 className="mt-3 text-xl font-semibold leading-8 text-white">{question.question_text}</h2>
+              <h2 className="mt-3 text-xl font-semibold leading-8 text-foreground">{question.question_text}</h2>
 
               <div className="mt-5 grid gap-3">
                 {question.options.map((option) => {
@@ -155,7 +155,7 @@ export const ExamQuizWorkspace = ({ examSlug, domainSlug }: ExamQuizWorkspacePro
                       key={option}
                       type="button"
                       onClick={() => handleSelect(question.id, option)}
-                      className={`rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-200 active:scale-95 ${selected ? 'border-[#3B82F6] bg-[#3B82F6]/10 text-white' : 'border-white/[0.08] bg-white/[0.03] text-white/75 hover:border-white/15 hover:bg-white/[0.06]'}`}
+                      className={`rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-200 active:scale-95 ${selected ? 'border-[#3B82F6] bg-[#3B82F6]/10 text-foreground' : 'border-border bg-muted text-foreground hover:border-border hover:bg-muted'}`}
                     >
                       {option}
                     </button>
@@ -172,16 +172,16 @@ export const ExamQuizWorkspace = ({ examSlug, domainSlug }: ExamQuizWorkspacePro
               type="button"
               onClick={handleSubmit}
               disabled={submitting || questions.length === 0}
-              className="inline-flex items-center justify-center rounded-full bg-[#3B82F6] px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-500/20 active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center rounded-full bg-[#3B82F6] px-6 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? 'Submitting...' : 'Submit answers'}
             </button>
           </div>
         ) : (
-          <div className="mt-8 rounded-3xl border border-white/[0.08] bg-black/20 p-6">
-            <p className="text-sm uppercase tracking-[0.24em] text-white/45">Result</p>
+          <div className="mt-8 rounded-3xl border border-border bg-muted p-6">
+            <p className="text-sm text-foreground">Result</p>
             <p className="mt-2 text-3xl font-semibold">{result.score}%</p>
-            <p className="mt-2 text-white/70">{result.passed ? 'You are on track to pass.' : 'Keep working the weak spots.'}</p>
+            <p className="mt-2 text-foreground">{result.passed ? 'You are on track to pass.' : 'Keep working the weak spots.'}</p>
           </div>
         )}
       </div>

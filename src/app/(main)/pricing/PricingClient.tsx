@@ -32,16 +32,7 @@ export function PricingClient({ initialCurrency }: { initialCurrency: Currency }
       const response = await fetch('/api/payments/paystack/initialize', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        credentials: 'include', // ← ADD THIS - Important for cookies!
-        body: JSON.stringify({
-          amount: plan.price * 100, // Paystack expects kobo/cents
-          currency: plan.currency,
-          plan: plan.id, // ← ADD THIS - Your backend expects this
-          metadata: {
-            plan_id: plan.id,
-            interval: plan.interval, // Also good to include
-          },
-        }),
+        body: JSON.stringify({ plan: plan.id, currency: plan.currency }),
       });
 
       if (!response.ok) {
@@ -83,21 +74,21 @@ export function PricingClient({ initialCurrency }: { initialCurrency: Currency }
             </span>
           </div>
 
-          <div className="flex items-center gap-4 bg-zinc-900/50 p-1 rounded-xl border border-zinc-800">
+          <div className="flex items-center gap-4 bg-card p-1 rounded-xl border border-border">
             <button
               onClick={() => setBillingInterval('monthly')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${billingInterval === 'monthly' ? 'bg-primary text-primary-foreground shadow-lg' : 'text-zinc-400 hover:text-white'
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${billingInterval === 'monthly' ? 'bg-primary text-primary-foreground shadow-lg' : 'text-muted-foreground hover:text-white'
                 }`}
             >
               Monthly
             </button>
             <button
               onClick={() => setBillingInterval('yearly')}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${billingInterval === 'yearly' ? 'bg-primary text-primary-foreground shadow-lg' : 'text-zinc-400 hover:text-white'
+              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-2 ${billingInterval === 'yearly' ? 'bg-primary text-primary-foreground shadow-lg' : 'text-muted-foreground hover:text-white'
                 }`}
             >
               Yearly
-              <span className="text-[10px] bg-green-500/20 text-green-400 px-1.5 py-0.5 rounded-full font-bold">
+              <span className="text-xs bg-green-500/20 text-green-700 px-1.5 py-0.5 rounded-full font-bold">
                 -15%
               </span>
             </button>
@@ -128,7 +119,7 @@ export function PricingClient({ initialCurrency }: { initialCurrency: Currency }
                 <span className="text-4xl font-bold">{formatPrice(plan.price, plan.currency)}</span>
                 <span className="text-muted-foreground">/{plan.interval === 'monthly' ? 'mo' : 'yr'}</span>
                 {plan.interval === 'yearly' && (
-                  <p className="text-xs text-green-500 font-medium mt-1">
+                  <p className="text-xs text-green-7000 font-medium mt-1">
                     Equivalent to {formatPrice(plan.price / 12, plan.currency)}/mo
                   </p>
                 )}
@@ -136,7 +127,7 @@ export function PricingClient({ initialCurrency }: { initialCurrency: Currency }
               <ul className="space-y-4">
                 {plan.features.map((feature, i) => (
                   <li key={i} className="flex items-start gap-3">
-                    <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                    <Check className="w-5 h-5 text-green-7000 shrink-0 mt-0.5" />
                     <span>{feature}</span>
                   </li>
                 ))}

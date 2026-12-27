@@ -296,3 +296,6 @@ vite.config.ts.timestamp-*
 .vercel
 .orchids/orchids.json
 next-env.d.ts
+
+.local/
+public/widget-runtime.*

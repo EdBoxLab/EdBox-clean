@@ -152,7 +152,7 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 onClick={() => setIsMinimized(false)}
-                className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-zinc-900 border border-zinc-800 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform"
+                className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-card border border-border rounded-full shadow-2xl flex items-center justify-center hover:scale-110 transition-transform"
             >
                 <GenieIcon className="w-8 h-8" />
             </motion.button>
@@ -165,19 +165,19 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
             animate={{ opacity: 1, y: 0 }}
             className="fixed bottom-6 right-6 z-50 w-80 md:w-96"
         >
-            <div className="bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
+            <div className="bg-background border border-border rounded-2xl shadow-2xl overflow-hidden">
                 {/* Header */}
-                <div className="bg-zinc-900 p-4 flex items-center justify-between border-b border-zinc-800">
+                <div className="bg-card p-4 flex items-center justify-between border-b border-border">
                     <div className="flex items-center gap-2">
                         <GenieIcon className="w-5 h-5" />
                         <div>
-                            <h3 className="font-bold text-white">Genie AI</h3>
-                            <p className="text-[10px] text-zinc-500 uppercase tracking-widest">Neural Engine</p>
+                            <h3 className="font-bold text-foreground">Genie AI</h3>
+                            <p className="text-xs text-muted-foreground ">Neural Engine</p>
                         </div>
                     </div>
                     <button
                         onClick={() => setIsMinimized(true)}
-                        className="text-zinc-500 hover:text-white"
+                        className="text-muted-foreground hover:text-foreground"
                     >
                         ×
                     </button>
@@ -188,19 +188,19 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                     {genieResponse && (
                         <div className="mb-4 p-3 bg-purple-500/10 rounded-lg border border-purple-500/20">
                             <div className="flex items-start gap-2">
-                                <MessageCircle className="w-4 h-4 text-purple-400 mt-1 shrink-0" />
-                                <p className="text-sm text-gray-200">{genieResponse}</p>
+                                <MessageCircle className="w-4 h-4 text-genie mt-1 shrink-0" />
+                                <p className="text-sm text-foreground">{genieResponse}</p>
                             </div>
                         </div>
                     )}
 
                     {transcript && (
-                        <div className="mb-4 p-3 bg-blue-500/10 rounded-lg border border-blue-500/20">
-                            <p className="text-sm text-gray-300">You: {transcript}</p>
+                        <div className="mb-4 p-3 bg-primary/10 rounded-lg border border-primary/20">
+                            <p className="text-sm text-foreground">You: {transcript}</p>
                             {attachedFiles.length > 0 && (
                                 <div className="mt-2 flex flex-wrap gap-2">
                                     {attachedFiles.map((file, i) => (
-                                        <div key={i} className="px-2 py-1 bg-gray-800 rounded text-[10px] text-gray-400 flex items-center gap-1">
+                                        <div key={i} className="px-2 py-1 bg-muted rounded text-xs text-muted-foreground flex items-center gap-1">
                                             {file.type.startsWith('image/') ? <ImageIcon className="w-3 h-3" /> : <FileText className="w-3 h-3" />}
                                             <span className="truncate max-w-[80px]">{file.name}</span>
                                         </div>
@@ -211,15 +211,15 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                     )}
 
                     {attachedFiles.length > 0 && !transcript && (
-                        <div className="mb-4 p-2 flex flex-wrap gap-2 border-b border-gray-700 pb-4">
+                        <div className="mb-4 p-2 flex flex-wrap gap-2 border-b border-border pb-4">
                             {attachedFiles.map((file, i) => (
                                 <div key={i} className="relative group">
-                                    <div className="px-2 py-1 bg-gray-800 rounded text-[10px] text-gray-400 flex items-center gap-1 border border-gray-700">
+                                    <div className="px-2 py-1 bg-muted rounded text-xs text-muted-foreground flex items-center gap-1 border border-border">
                                         {file.type.startsWith('image/') ? <ImageIcon className="w-3 h-3" /> : <FileText className="w-3 h-3" />}
                                         <span className="truncate max-w-[80px]">{file.name}</span>
                                         <button
                                             onClick={() => removeFile(i)}
-                                            className="ml-1 hover:text-red-400"
+                                            className="ml-1 hover:text-red-700"
                                         >
                                             <X className="w-3 h-3" />
                                         </button>
@@ -230,7 +230,7 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                     )}
 
                     {isProcessing && (
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-muted-foreground">
                             <Loader2 className="w-4 h-4 animate-spin" />
                             <span className="text-sm">Genie is thinking...</span>
                         </div>
@@ -238,7 +238,7 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                 </div>
 
                 {/* Controls */}
-                <div className="p-4 border-t border-gray-700 flex flex-col gap-4">
+                <div className="p-4 border-t border-border flex flex-col gap-4">
                     <div className="flex items-center justify-center gap-4">
                         <input
                             type="file"
@@ -251,10 +251,10 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                         <motion.button
                             whileTap={{ scale: 0.95 }}
                             onClick={() => fileInputRef.current?.click()}
-                            className="w-10 h-10 rounded-full bg-gray-700 hover:bg-gray-600 flex items-center justify-center transition-colors"
+                            className="w-10 h-10 rounded-full bg-accent hover:bg-accent flex items-center justify-center transition-colors"
                             title="Attach files"
                         >
-                            <Paperclip className="w-5 h-5 text-gray-300" />
+                            <Paperclip className="w-5 h-5 text-foreground" />
                         </motion.button>
 
                         <motion.button
@@ -266,9 +266,9 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                                 }`}
                         >
                             {isListening ? (
-                                <MicOff className="w-6 h-6 text-white" />
+                                <MicOff className="w-6 h-6 text-foreground" />
                             ) : (
-                                <Mic className="w-6 h-6 text-white" />
+                                <Mic className="w-6 h-6 text-foreground" />
                             )}
                         </motion.button>
 
@@ -276,12 +276,12 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
                             whileTap={{ scale: 0.95 }}
                             onClick={toggleSpeaking}
                             disabled={!genieResponse}
-                            className="w-10 h-10 rounded-full bg-gray-700 hover:bg-gray-600 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
+                            className="w-10 h-10 rounded-full bg-accent hover:bg-accent disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center transition-colors"
                         >
                             {isSpeaking ? (
-                                <VolumeX className="w-5 h-5 text-white" />
+                                <VolumeX className="w-5 h-5 text-foreground" />
                             ) : (
-                                <Volume2 className="w-5 h-5 text-white" />
+                                <Volume2 className="w-5 h-5 text-foreground" />
                             )}
                         </motion.button>
                     </div>
@@ -289,7 +289,7 @@ export const GenieAssistant: React.FC<GenieAssistantProps> = ({
 
                 {/* Status */}
                 <div className="px-4 pb-3 text-center">
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-muted-foreground">
                         {isListening ? '🎤 Listening...' : 'Click mic to ask Genie anything'}
                     </p>
                 </div>

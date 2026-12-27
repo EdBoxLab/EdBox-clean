@@ -41,24 +41,24 @@ function RoadmapWelcome({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="w-full max-w-4xl mx-auto bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden shadow-xl my-4"
+      className="w-full max-w-4xl mx-auto bg-card border border-border rounded-2xl overflow-hidden shadow-xl my-4"
     >
-      <div className="p-8 bg-gradient-to-br from-blue-950/40 to-purple-950/40 border-b border-gray-800">
+      <div className="p-8 bg-primary-soft border-b border-border">
         <div className="flex items-center gap-4 mb-4">
-          <div className="p-3 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-xl border border-blue-500/30">
-            <BookOpen className="w-8 h-8 text-blue-400" />
+          <div className="p-3 bg-primary-soft rounded-xl border border-primary/30">
+            <BookOpen className="w-8 h-8 text-primary" />
           </div>
           <div>
-            <h2 className="text-2xl font-bold text-white tracking-tight">{title}</h2>
+            <h2 className="text-2xl font-bold text-foreground tracking-tight">{title}</h2>
           </div>
         </div>
-        <p className="text-gray-300 leading-relaxed text-sm lg:text-base">
+        <p className="text-foreground leading-relaxed text-sm lg:text-base">
           {description}
         </p>
       </div>
 
       <div className="p-6 space-y-4">
-        <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider px-2">What You'll Learn</h3>
+        <h3 className="text-xs font-semibold text-muted-foreground px-2">What You'll Learn</h3>
         <div className="grid gap-3">
           {items.map((item, idx) => (
             <motion.div
@@ -66,29 +66,29 @@ function RoadmapWelcome({
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.1 * idx }}
-              className="flex items-center gap-4 p-4 bg-gray-800/40 rounded-xl border border-gray-700/50 hover:border-blue-500/30 transition-all group"
+              className="flex items-center gap-4 p-4 bg-muted rounded-xl border border-border hover:border-primary/30 transition-all group"
             >
-              <div className="flex-shrink-0 w-10 h-10 bg-gray-900 rounded-lg flex items-center justify-center border border-gray-700 font-semibold text-blue-400 text-sm group-hover:border-blue-500/50 transition-colors">
+              <div className="flex-shrink-0 w-10 h-10 bg-card rounded-lg flex items-center justify-center border border-border font-semibold text-primary text-sm group-hover:border-primary/50 transition-colors">
                 {idx + 1}
               </div>
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-semibold text-white group-hover:text-blue-300 transition-colors">{item.text}</h4>
-                <p className="text-xs text-gray-500 line-clamp-1">{item.description}</p>
+                <h4 className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{item.text}</h4>
+                <p className="text-xs text-muted-foreground line-clamp-1">{item.description}</p>
               </div>
               <div className="text-right">
-                <div className="text-[10px] font-medium text-gray-500 uppercase mb-1">Progress</div>
-                <div className="text-sm font-semibold text-white">{item.confidence}%</div>
+                <div className="text-xs font-medium text-muted-foreground mb-1">Progress</div>
+                <div className="text-sm font-semibold text-foreground">{item.confidence}%</div>
               </div>
             </motion.div>
           ))}
         </div>
       </div>
 
-      <div className="p-6 bg-gray-900/50 border-t border-gray-800">
+      <div className="p-6 bg-card border-t border-border">
         <button
           type="button"
           onClick={onStart}
-          className="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white rounded-xl font-semibold text-lg shadow-xl transition-all active:scale-95 flex items-center justify-center gap-3"
+          className="w-full py-4 bg-primary text-white rounded-xl font-semibold text-lg shadow-xl transition-all active:scale-95 flex items-center justify-center gap-3"
         >
           <BookOpen className="w-5 h-5" />
           Start Learning
@@ -502,7 +502,7 @@ export default function InteractiveCourseSession({
   }
 
   return (
-    <div className="flex flex-col lg:flex-row h-screen bg-gray-950 text-white font-sans overflow-hidden">
+    <div className="flex flex-col lg:flex-row h-screen bg-background text-foreground font-sans overflow-hidden">
       {/* Mobile Sidebar Overlay */}
       <AnimatePresence>
         {isSidebarOpen && (
@@ -519,22 +519,22 @@ export default function InteractiveCourseSession({
               exit={{ x: '-100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-[85%] max-w-[320px] h-full bg-gray-900 border-r border-gray-800 p-6 flex flex-col gap-6 shadow-2xl"
+              className="w-[85%] max-w-[320px] h-full bg-card border-r border-border p-6 flex flex-col gap-6 shadow-2xl"
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="p-2.5 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-xl border border-blue-500/30">
-                    <Brain className="w-5 h-5 text-blue-400" />
+                  <div className="p-2.5 bg-primary-soft rounded-xl border border-primary/30">
+                    <Brain className="w-5 h-5 text-primary" />
                   </div>
                   <div>
                     <h2 className="font-semibold text-sm tracking-tight">{courseTitle}</h2>
-                    <p className="text-[10px] text-gray-500">Learning Path</p>
+                    <p className="text-xs text-muted-foreground">Learning Path</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsSidebarOpen(false)}
-                  className="p-2 text-gray-500 hover:text-white transition-colors"
+                  className="p-2 text-muted-foreground hover:text-foreground transition-colors"
                 >
                   <X className="w-6 h-6" />
                 </button>
@@ -543,7 +543,7 @@ export default function InteractiveCourseSession({
               <div className="flex-1 overflow-y-auto">
                 {session?.learningContext?.goals && (
                   <div className="space-y-4">
-                    <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Learning Goals</h3>
+                    <h3 className="text-xs font-semibold text-muted-foreground ">Learning Goals</h3>
                     <GoalTracker goals={session.learningContext.goals || []} />
                   </div>
                 )}
@@ -556,19 +556,19 @@ export default function InteractiveCourseSession({
       </AnimatePresence>
 
       {/* Sidebar with Goal Tracker (Desktop) */}
-      <aside className="hidden lg:flex w-[320px] bg-gray-900 border-r border-gray-800 flex-col p-6 gap-6 overflow-y-auto shrink-0">
+      <aside className="hidden lg:flex w-[320px] bg-card border-r border-border flex-col p-6 gap-6 overflow-y-auto shrink-0">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-xl border border-blue-500/30">
-            <Brain className="w-5 h-5 text-blue-400" />
+          <div className="p-3 bg-primary-soft rounded-xl border border-primary/30">
+            <Brain className="w-5 h-5 text-primary" />
           </div>
           <div>
             <h2 className="text-lg font-semibold tracking-tight">{courseTitle}</h2>
-            <p className="text-xs text-gray-500">Learning Path</p>
+            <p className="text-xs text-muted-foreground">Learning Path</p>
           </div>
         </div>
 
         {session?.learningContext?.goals && session.learningContext.goals.length > 0 && (
-          <div className="bg-gray-800/40 rounded-xl p-4 border border-gray-700/50">
+          <div className="bg-muted rounded-xl p-4 border border-border">
             <GoalTracker goals={session.learningContext.goals || []} />
           </div>
         )}
@@ -577,20 +577,20 @@ export default function InteractiveCourseSession({
       {/* Main Chat Area */}
       <main className="flex-1 flex flex-col min-h-0 relative">
         {/* Mobile Sidebar Toggle & Header */}
-        <header className="h-16 flex items-center justify-between px-6 border-b border-gray-800 bg-gray-900/50 backdrop-blur-xl sticky top-0 z-20">
+        <header className="h-16 flex items-center justify-between px-6 border-b border-border bg-card sticky top-0 z-20">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsSidebarOpen(true)}
-              className="lg:hidden p-2 text-gray-400 hover:text-white transition-colors"
+              className="lg:hidden p-2 text-muted-foreground hover:text-foreground transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
             <h1 className="font-semibold text-sm tracking-tight">
-              <span className="text-white">EdBox</span>
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 ml-2">Learning</span>
+              <span className="text-foreground">EdBox</span>
+              <span className="     ml-2 text-foreground">Learning</span>
             </h1>
             {elapsedMinutes > 0 && (
-              <span className="hidden sm:flex items-center gap-1 text-[10px] text-gray-500 font-mono">
+              <span className="hidden sm:flex items-center gap-1 text-xs text-muted-foreground font-mono">
                 <Clock className="w-3 h-3" />
                 {elapsedMinutes}m
               </span>
@@ -598,17 +598,17 @@ export default function InteractiveCourseSession({
           </div>
           <div className="flex items-center gap-3">
             {session?.learningContext?.goals && session.learningContext.goals.length > 0 && (
-              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-gray-800/60 rounded-lg border border-gray-700/40">
+              <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 bg-muted rounded-lg border border-border">
                 <div className="flex items-center gap-1">
                   {session.learningContext.goals.map((g: any, i: number) => (
                     <div
                       key={i}
-                      className={`w-1.5 h-1.5 rounded-full transition-colors ${g.status === 'mastered' ? 'bg-green-400' : 'bg-gray-600'
+                      className={`w-1.5 h-1.5 rounded-full transition-colors ${g.status === 'mastered' ? 'bg-green-400' : 'bg-accent'
                         }`}
                     />
                   ))}
                 </div>
-                <span className="text-[10px] text-gray-400 font-medium whitespace-nowrap">
+                <span className="text-xs text-muted-foreground font-medium whitespace-nowrap">
                   {session.learningContext.goals.filter((g: any) => g.status === 'mastered').length}/{session.learningContext.goals.length}
                 </span>
               </div>
@@ -628,17 +628,17 @@ export default function InteractiveCourseSession({
               exit={{ opacity: 0, scale: 0.8, y: -20 }}
               className="absolute inset-x-0 top-20 z-30 flex justify-center pointer-events-none"
             >
-              <div className="bg-gradient-to-r from-yellow-500/20 via-amber-500/20 to-orange-500/20 border border-yellow-500/30 backdrop-blur-lg rounded-2xl px-8 py-5 shadow-2xl shadow-yellow-500/10 flex items-center gap-4">
+              <div className="bg-primary-soft border border-yellow-500/30 rounded-2xl px-8 py-5 shadow-2xl shadow-yellow-500/10 flex items-center gap-4">
                 <motion.div
                   animate={{ rotate: [0, -10, 10, -10, 0], scale: [1, 1.2, 1] }}
                   transition={{ duration: 0.6 }}
                   className="p-3 bg-yellow-500/30 rounded-xl"
                 >
-                  <Trophy className="w-7 h-7 text-yellow-400" />
+                  <Trophy className="w-7 h-7 text-yellow-700" />
                 </motion.div>
                 <div>
-                  <p className="text-lg font-bold text-white">Goal Mastered! 🎉</p>
-                  <p className="text-sm text-yellow-200/80">{celebration.skillName}</p>
+                  <p className="text-lg font-bold text-foreground">Goal Mastered! 🎉</p>
+                  <p className="text-sm text-yellow-700">{celebration.skillName}</p>
                 </div>
               </div>
             </motion.div>
@@ -655,16 +655,16 @@ export default function InteractiveCourseSession({
                   initial={{ opacity: 0, y: -10, scale: 0.98 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.98 }}
-                  className="flex items-center gap-3 p-4 bg-gradient-to-r from-blue-500/10 to-purple-500/10 border border-blue-500/20 rounded-xl"
+                  className="flex items-center gap-3 p-4 bg-primary-soft border border-primary/20 rounded-xl"
                 >
-                  <div className="p-2 bg-blue-500/20 rounded-lg">
-                    <BookOpen className="w-4 h-4 text-blue-400" />
+                  <div className="p-2 bg-primary/20 rounded-lg">
+                    <BookOpen className="w-4 h-4 text-primary" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-white">Welcome back!</p>
-                    <p className="text-xs text-gray-400 truncate">Working on: <span className="text-blue-300">{resumeBanner.goalName}</span> · {resumeBanner.progress}</p>
+                    <p className="text-sm font-semibold text-foreground">Welcome back!</p>
+                    <p className="text-xs text-muted-foreground truncate">Working on: <span className="text-primary">{resumeBanner.goalName}</span> · {resumeBanner.progress}</p>
                   </div>
-                  <button onClick={() => setResumeBanner(null)} className="text-gray-500 hover:text-white transition-colors">
+                  <button onClick={() => setResumeBanner(null)} className="text-muted-foreground hover:text-foreground transition-colors">
                     <X className="w-4 h-4" />
                   </button>
                 </motion.div>
@@ -679,10 +679,10 @@ export default function InteractiveCourseSession({
                   className={`flex ${message.role === 'learner' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div className={`max-w-[95%] lg:max-w-[90%] ${message.role === 'learner'
-                    ? 'bg-gradient-to-r from-blue-600 to-purple-600 text-white px-5 py-3.5 rounded-2xl rounded-tr-sm shadow-lg'
+                    ? 'bg-primary text-white px-5 py-3.5 rounded-2xl rounded-tr-sm shadow-lg'
                     : message.type === 'roadmap' || message.type === 'quiz' || message.type === 'challenge_trigger'
                       ? 'w-full'
-                      : 'bg-gray-800/80 border border-gray-700/50 px-5 py-3.5 rounded-2xl rounded-tl-sm backdrop-blur-sm'
+                      : 'bg-muted border border-border px-5 py-3.5 rounded-2xl rounded-tl-sm '
                     }`}>
                     {message.type === 'roadmap' && message.roadmapData ? (
                       <RoadmapWelcome
@@ -725,16 +725,16 @@ export default function InteractiveCourseSession({
                       />
                     ) : message.type === 'challenge_trigger' && message.challengeData ? (
 
-                      <div className="bg-gradient-to-br from-blue-600 to-purple-600 p-6 rounded-2xl shadow-xl border border-white/10">
+                      <div className="bg-primary p-6 rounded-2xl shadow-xl border border-border text-white">
                         <h3 className="text-xl font-semibold mb-2 flex items-center gap-2">
-                          <Trophy className="w-5 h-5 text-white" />
+                          <Trophy className="w-5 h-5 text-foreground" />
                           {message.challengeData.title}
                         </h3>
-                        <p className="text-white/90 mb-4 text-sm leading-relaxed">{message.challengeData.description}</p>
+                        <p className="text-foreground mb-4 text-sm leading-relaxed">{message.challengeData.description}</p>
                         <button
                           type="button"
                           onClick={() => handleChallengeTrigger(message.id, message.challengeData)}
-                          className="w-full py-3 bg-white text-blue-700 font-semibold rounded-xl hover:bg-gray-100 transition-all active:scale-95 shadow-lg"
+                          className="w-full py-3 bg-white text-primary font-semibold rounded-xl hover:bg-gray-100 transition-all active:scale-95 shadow-lg"
                         >
                           Start Challenge
                         </button>
@@ -742,11 +742,11 @@ export default function InteractiveCourseSession({
                     ) : message.type === 'error' ? (
                       <div className="flex items-center gap-3 p-4 bg-red-500/10 border border-red-500/20 rounded-2xl">
                         <div className="p-2 bg-red-500/20 rounded-lg shrink-0">
-                          <AlertCircle className="w-5 h-5 text-red-400" />
+                          <AlertCircle className="w-5 h-5 text-red-700" />
                         </div>
                         <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-red-200">Something went wrong</p>
-                          <p className="text-xs text-red-400/70 mt-0.5">{message.content || "Let's try that again"}</p>
+                          <p className="text-sm font-medium text-red-700">Something went wrong</p>
+                          <p className="text-xs text-red-700 mt-0.5">{message.content || "Let's try that again"}</p>
                         </div>
                         <button
                           type="button"
@@ -766,16 +766,16 @@ export default function InteractiveCourseSession({
                         </button>
                       </div>
                     ) : (
-                      <div className="prose prose-invert max-w-none text-sm leading-relaxed">
+                      <div className="prose max-w-none text-sm leading-relaxed">
                         <ReactMarkdown
                           components={{
                             code({ node, className, children, ...props }: any) {
                               const match = /language-(\w+)/.exec(className || '');
                               const inline = !match;
                               return !inline ? (
-                                <div className="rounded-xl overflow-hidden my-3 border border-gray-700/50">
-                                  <div className="flex items-center justify-between px-4 py-2 bg-gray-900 border-b border-gray-700/50">
-                                    <span className="text-[10px] font-semibold text-gray-500 uppercase tracking-wider">{match[1]}</span>
+                                <div className="rounded-xl overflow-hidden my-3 border border-border">
+                                  <div className="flex items-center justify-between px-4 py-2 bg-card border-b border-border">
+                                    <span className="text-xs font-semibold text-muted-foreground ">{match[1]}</span>
                                   </div>
                                   <SyntaxHighlighter
                                     style={vscDarkPlus}
@@ -788,7 +788,7 @@ export default function InteractiveCourseSession({
                                   </SyntaxHighlighter>
                                 </div>
                               ) : (
-                                <code className="px-1.5 py-0.5 bg-gray-700/60 rounded-md text-blue-300 text-xs font-mono" {...props}>
+                                <code className="px-1.5 py-0.5 bg-accent rounded-md text-primary text-xs font-mono" {...props}>
                                   {children}
                                 </code>
                               );
@@ -809,7 +809,7 @@ export default function InteractiveCourseSession({
                 animate={{ opacity: 1, y: 0 }}
                 className="flex justify-start"
               >
-                <div className="bg-gray-800/80 border border-gray-700/50 px-5 py-3.5 rounded-2xl rounded-tl-sm backdrop-blur-sm">
+                <div className="bg-muted border border-border px-5 py-3.5 rounded-2xl rounded-tl-sm ">
                   <div className="flex items-center gap-1.5">
                     <motion.span
                       animate={{ y: [0, -6, 0] }}
@@ -842,9 +842,9 @@ export default function InteractiveCourseSession({
               exit={{ opacity: 0, y: -10 }}
               className="mx-4 mt-2 flex items-center gap-3 p-3 bg-amber-500/10 border border-amber-500/20 rounded-xl"
             >
-              <Coffee className="w-4 h-4 text-amber-400 shrink-0" />
-              <p className="text-xs text-amber-200 flex-1">You've been learning for 45+ minutes — great dedication! Consider a short break to recharge. 🧠</p>
-              <button onClick={() => setShowBreakNudge(false)} className="text-amber-400/60 hover:text-amber-200 transition-colors">
+              <Coffee className="w-4 h-4 text-amber-700 shrink-0" />
+              <p className="text-xs text-amber-700 flex-1">You've been learning for 45+ minutes — great dedication! Consider a short break to recharge. 🧠</p>
+              <button onClick={() => setShowBreakNudge(false)} className="text-amber-700 hover:text-amber-700 transition-colors">
                 <X className="w-4 h-4" />
               </button>
             </motion.div>
@@ -852,7 +852,7 @@ export default function InteractiveCourseSession({
         </AnimatePresence>
 
         {/* Input Footer */}
-        <footer className="p-4 border-t border-gray-800 bg-gray-900/80 backdrop-blur-md space-y-3">
+        <footer className="p-4 border-t border-border bg-card space-y-3">
           {/* Action Buttons - Quiz and Challenge */}
           <AnimatePresence>
             {showActionButtons && !isLoading && (
@@ -868,7 +868,7 @@ export default function InteractiveCourseSession({
                     setLearningStage('QUIZ');
                     handleSendMessage("Quiz me on what we've learned!", true, 'QUIZ');
                   }}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/30 text-blue-300 rounded-xl text-sm font-medium whitespace-nowrap transition-all active:scale-95"
+                  className="flex items-center gap-2 px-4 py-2.5 bg-primary/10 hover:bg-primary/20 border border-primary/30 text-primary rounded-xl text-sm font-medium whitespace-nowrap transition-all active:scale-95"
                 >
                   <Brain className="w-4 h-4" />
                   Quiz Me
@@ -879,7 +879,7 @@ export default function InteractiveCourseSession({
                     setLearningStage('CHALLENGE');
                     handleSendMessage("I'm ready for a challenge!", true, 'CHALLENGE');
                   }}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-purple-300 rounded-xl text-sm font-medium whitespace-nowrap transition-all active:scale-95"
+                  className="flex items-center gap-2 px-4 py-2.5 bg-purple-500/10 hover:bg-purple-500/20 border border-purple-500/30 text-genie rounded-xl text-sm font-medium whitespace-nowrap transition-all active:scale-95"
                 >
                   <Trophy className="w-4 h-4" />
                   Challenge Me
@@ -889,7 +889,7 @@ export default function InteractiveCourseSession({
                   onClick={() => {
                     handleSendMessage("Tell me more about this topic", true);
                   }}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-gray-800/50 hover:bg-gray-700/50 border border-gray-600/30 text-gray-300 rounded-xl text-sm font-medium whitespace-nowrap transition-all active:scale-95"
+                  className="flex items-center gap-2 px-4 py-2.5 bg-muted hover:bg-accent border border-border text-foreground rounded-xl text-sm font-medium whitespace-nowrap transition-all active:scale-95"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Explain More
@@ -900,7 +900,7 @@ export default function InteractiveCourseSession({
                     setLearningStage('EXPLAIN');
                     handleSendMessage("I understand this topic. Let's move on to the next one!", true, 'EXPLAIN');
                   }}
-                  className="flex items-center gap-2 px-4 py-2.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 rounded-xl text-sm font-semibold whitespace-nowrap transition-all active:scale-95"
+                  className="flex items-center gap-2 px-4 py-2.5 bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-700 rounded-xl text-sm font-semibold whitespace-nowrap transition-all active:scale-95"
                 >
                   Next Topic
                   <ChevronRight className="w-4 h-4" />
@@ -909,7 +909,7 @@ export default function InteractiveCourseSession({
                   <button
                     type="button"
                     onClick={onStartChallenge}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-green-600/20 hover:bg-green-600/40 border border-green-500/30 text-green-300 rounded-xl text-sm font-semibold whitespace-nowrap transition-all active:scale-95"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-green-600/20 hover:bg-green-600/40 border border-green-500/30 text-green-700 rounded-xl text-sm font-semibold whitespace-nowrap transition-all active:scale-95"
                   >
                     <Trophy className="w-4 h-4" />
                     Start Practice
@@ -925,7 +925,7 @@ export default function InteractiveCourseSession({
                       setConsecutiveFails(0);
                       handleSendMessage("I'm finding this difficult. Can you explain this topic in simpler terms with an easier example?", true, 'EXPLAIN');
                     }}
-                    className="flex items-center gap-2 px-4 py-2.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 rounded-xl text-sm font-semibold whitespace-nowrap transition-all active:scale-95 animate-pulse"
+                    className="flex items-center gap-2 px-4 py-2.5 bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-700 rounded-xl text-sm font-semibold whitespace-nowrap transition-all active:scale-95 animate-pulse"
                   >
                     💡 Simplify for me
                   </motion.button>
@@ -954,13 +954,13 @@ export default function InteractiveCourseSession({
                 }
               }}
               placeholder="Ask anything..."
-              className="flex-1 bg-gray-800 border border-gray-700 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none min-h-[48px] max-h-[200px] transition-all"
+              className="flex-1 bg-muted border border-border rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-purple-500 resize-none min-h-[48px] max-h-[200px] transition-all"
             />
             <button
               type="button"
               onClick={() => handleSendMessage(inputMessage)}
               disabled={isLoading}
-              className="p-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 rounded-xl transition-all disabled:opacity-50 h-[48px] shrink-0 shadow-lg"
+              className="p-3 bg-primary rounded-xl transition-all disabled:opacity-50 h-[48px] shrink-0 shadow-lg text-white"
             >
               <Send className="w-5 h-5" />
             </button>

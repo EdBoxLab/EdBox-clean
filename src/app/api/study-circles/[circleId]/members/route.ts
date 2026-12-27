@@ -1,3 +1,4 @@
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { createServerSupabaseClient } from '@/lib/supabase/admin';
@@ -11,6 +12,13 @@ export async function GET(
     const { circleId } = await context.params;
     const numericCircleId = parseInt(circleId, 10);
 
+    if (isNaN(numericCircleId)) {
+      return NextResponse.json({ error: 'Invalid circle ID' }, { status: 400 });
+    }
+
+    const auth = await guard();
+    if (!auth.ok) return auth.response;
+
     const supabase = createServerSupabaseClient();
 
     // First, get member user IDs
@@ -23,6 +31,10 @@ export async function GET(
 
     if (!memberData || memberData.length === 0) {
       return NextResponse.json([]);
+    }
+
+    if (!memberData.some(({ user_id }) => user_id === auth.user.id)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     // Get user IDs

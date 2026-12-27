@@ -1,7 +1,7 @@
 
 import { createBlob, decode, decodeAudioData } from '../utils/audioUtils';
 import { genieToolingService } from './genie-tooling';
-import { getGoogleGenAIClient, hasGeminiKey } from '@/lib/ai-providers';
+import { getLiveConfig } from './live-client';
 
 interface LiveCallbacks {
   onToolCall: (name: string, args: any) => void;
@@ -24,25 +24,21 @@ export class LiveGenieService {
   private isPaused = false;
 
   private async initialize() {
-    if (this.ai) return this.ai;
-    
-    if (!hasGeminiKey()) return null;
-    
-    this.ai = await getGoogleGenAIClient();
-    return this.ai;
+    const { token, model, error } = await getLiveConfig();
+    if (!token || !model) throw new Error(error || 'Live voice is not configured');
+
+    const { GoogleGenAI } = await import('@google/genai');
+    this.ai = new GoogleGenAI({ apiKey: token, httpOptions: { apiVersion: 'v1alpha' } });
+    return model;
   }
 
   async connect(callbacks: LiveCallbacks) {
     if (this.isConnected) return;
     this.isPaused = false;
 
-    await this.initialize();
-    if (!this.ai) {
-      callbacks.onError(new Error('Gemini API key not configured'));
-      return;
-    }
-
     try {
+      const model = await this.initialize();
+
       // Force 16kHz sample rate for input to match the model's expectation
       const AudioContextClass = window.AudioContext || (window as any).webkitAudioContext;
       this.inputAudioContext = new AudioContextClass({ sampleRate: 16000 });
@@ -68,7 +64,7 @@ export class LiveGenieService {
       const responseModality = 'AUDIO' as any;
 
       const sessionPromise = this.ai.live.connect({
-        model: 'gemini-3.1-pro-preview',
+        model,
         callbacks: {
           onopen: () => {
             console.log("Live Session Opened");

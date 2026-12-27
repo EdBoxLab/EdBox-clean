@@ -158,14 +158,14 @@ export default function ChallengeView({
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 1.05 }}
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-gray-950/80 backdrop-blur-xl"
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-background backdrop-blur-xl"
         >
-            <div className="relative w-full max-w-4xl h-[90vh] bg-gray-900 border border-gray-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+            <div className="relative w-full max-w-4xl h-[90vh] bg-card border border-border rounded-3xl shadow-2xl overflow-hidden flex flex-col">
                 {/* Header */}
-                <div className="p-6 border-b border-gray-800 flex items-center justify-between bg-gray-900/50">
+                <div className="p-6 border-b border-border flex items-center justify-between bg-card">
                     <button
                         onClick={onClose}
-                        className="p-2 hover:bg-gray-800 rounded-xl transition-colors text-gray-400"
+                        className="p-2 hover:bg-muted rounded-xl transition-colors text-muted-foreground"
                     >
                         <ArrowLeft className="w-5 h-5" />
                     </button>
@@ -174,22 +174,22 @@ export default function ChallengeView({
                         <div className="flex items-center gap-2 mb-1">
                             {/* show parsed phase badge if present, otherwise the generic label */}
                             {phase ? (
-                                <span className="text-[10px] font-black px-3 py-1 bg-white/5 rounded-full text-gray-300 uppercase tracking-widest">{phase}</span>
+                                <span className="text-xs font-bold px-3 py-1 bg-muted rounded-full text-foreground ">{phase}</span>
                             ) : (
-                                <span className="text-xs font-bold text-purple-400 uppercase tracking-widest">Challenge</span>
+                                <span className="text-xs font-bold text-genie ">Challenge</span>
                             )}
                         </div>
 
-                        <h2 className="text-xl font-bold text-white">{titleText}</h2>
+                        <h2 className="text-xl font-bold text-foreground">{titleText}</h2>
 
                         {subtitle && (
-                            <p className="text-xs text-gray-400 mt-1">{subtitle}</p>
+                            <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>
                         )}
                     </div>
 
                     <div className="flex items-center gap-2 px-3 py-1 bg-purple-500/10 border border-purple-500/20 rounded-full">
-                        <Zap className="w-4 h-4 text-purple-400" />
-                        <span className="text-sm font-bold text-purple-400">{xpReward} XP</span>
+                        <Zap className="w-4 h-4 text-genie" />
+                        <span className="text-sm font-bold text-genie">{xpReward} XP</span>
                     </div>
                 </div>
 
@@ -197,25 +197,25 @@ export default function ChallengeView({
                 <div className="flex-1 overflow-y-auto p-6 sm:p-8 space-y-8">
                     {/* Objective */}
                     <section className="space-y-4">
-                        <div className="flex items-center gap-2 text-gray-400">
+                        <div className="flex items-center gap-2 text-muted-foreground">
                             <Sparkles className="w-4 h-4" />
-                            <h3 className="text-sm font-semibold uppercase tracking-wider">Your Goal</h3>
+                            <h3 className="text-sm font-semibold ">Your Goal</h3>
                         </div>
-                        <p className="text-lg text-gray-200 leading-relaxed font-medium">
+                        <p className="text-lg text-foreground leading-relaxed font-medium">
                             {challenge.description}
                         </p>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
-                            <div className="p-4 bg-gray-800/30 rounded-2xl border border-gray-700/50">
-                                <h4 className="text-xs font-bold text-gray-500 uppercase mb-2">Complexity</h4>
+                            <div className="p-4 bg-muted rounded-2xl border border-border">
+                                <h4 className="text-xs font-bold text-muted-foreground mb-2">Complexity</h4>
                                 <div className="flex items-center gap-2">
-                                    <div className={`px-2 py-0.5 rounded-md text-xs font-bold ${challenge.difficultyLevel === 'Easy' ? 'bg-green-500/10 text-green-400' :
-                                        challenge.difficultyLevel === 'Medium' ? 'bg-yellow-500/10 text-yellow-400' :
-                                            'bg-red-500/10 text-red-400'
+                                    <div className={`px-2 py-0.5 rounded-md text-xs font-bold ${challenge.difficultyLevel === 'Easy' ? 'bg-green-500/10 text-green-700' :
+                                        challenge.difficultyLevel === 'Medium' ? 'bg-yellow-500/10 text-yellow-700' :
+                                            'bg-red-500/10 text-red-700'
                                         }`}>
                                         {challenge.difficultyLevel}
                                     </div>
-                                    <span className="text-gray-500 text-xs flex items-center gap-1">
+                                    <span className="text-muted-foreground text-xs flex items-center gap-1">
                                         <Clock className="w-3 h-3" />
                                         ~{challenge.estimatedTime} min
                                     </span>
@@ -225,26 +225,26 @@ export default function ChallengeView({
                             {/* Expected Outcome - NEW */}
                             {(challenge as any).expectedOutcome && (
                                 <div className="p-4 bg-green-500/5 rounded-2xl border border-green-500/20">
-                                    <h4 className="text-xs font-bold text-green-400 uppercase mb-2">✅ Expected Outcome</h4>
-                                    <p className="text-sm text-gray-300">{(challenge as any).expectedOutcome}</p>
+                                    <h4 className="text-xs font-bold text-green-700 mb-2">✅ Expected Outcome</h4>
+                                    <p className="text-sm text-foreground">{(challenge as any).expectedOutcome}</p>
                                 </div>
                             )}
 
                             {/* Hint - NEW */}
                             {(challenge as any).hint && (
                                 <div className="p-4 bg-purple-500/5 rounded-2xl border border-purple-500/20">
-                                    <h4 className="text-xs font-bold text-purple-400 uppercase mb-2">💡 Hint</h4>
-                                    <p className="text-sm text-gray-300">{(challenge as any).hint}</p>
+                                    <h4 className="text-xs font-bold text-genie mb-2">💡 Hint</h4>
+                                    <p className="text-sm text-foreground">{(challenge as any).hint}</p>
                                 </div>
                             )}
 
                             {challenge.learningObjectives?.length > 0 && (
-                                <div className="p-4 bg-gray-800/30 rounded-2xl border border-gray-700/50">
-                                    <h4 className="text-xs font-bold text-gray-500 uppercase mb-2">Learning Targets</h4>
+                                <div className="p-4 bg-muted rounded-2xl border border-border">
+                                    <h4 className="text-xs font-bold text-muted-foreground mb-2">Learning Targets</h4>
                                     <div className="flex flex-wrap gap-2">
                                         {challenge.learningObjectives.map((obj, i) => (
-                                            <span key={i} className="text-xs text-gray-400 flex items-center gap-1">
-                                                <CheckCircle2 className="w-3 h-3 text-purple-500" />
+                                            <span key={i} className="text-xs text-muted-foreground flex items-center gap-1">
+                                                <CheckCircle2 className="w-3 h-3 text-genie0" />
                                                 {obj}
                                             </span>
                                         ))}
@@ -257,13 +257,13 @@ export default function ChallengeView({
                     {/* Submission Area */}
                     <section className="space-y-4">
                         <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2 text-gray-400">
+                            <div className="flex items-center gap-2 text-muted-foreground">
                                 <Code className="w-4 h-4" />
-                                <h3 className="text-sm font-semibold uppercase tracking-wider">Your Submission</h3>
+                                <h3 className="text-sm font-semibold ">Your Submission</h3>
                             </div>
                             <button
                                 onClick={() => setShowHints(!showHints)}
-                                className="text-xs font-bold text-purple-400 hover:text-purple-300 transition-colors flex items-center gap-1"
+                                className="text-xs font-bold text-genie hover:text-genie transition-colors flex items-center gap-1"
                             >
                                 <Lightbulb className="w-3 h-3" />
                                 {showHints ? 'Hide Hints' : 'Need a hint?'}
@@ -279,7 +279,7 @@ export default function ChallengeView({
                                     e.target.style.height = `${Math.max(192, e.target.scrollHeight)}px`;
                                 }}
                                 placeholder="Type your answer, code, or explanation here..."
-                                className="w-full min-h-[192px] bg-gray-950 border border-gray-700 rounded-2xl p-6 text-gray-200 placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all resize-none shadow-inner"
+                                className="w-full min-h-[192px] bg-background border border-border rounded-2xl p-6 text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all resize-none shadow-inner"
                                 disabled={status !== 'idle' || isSubmitting}
                             />
 
@@ -295,12 +295,12 @@ export default function ChallengeView({
                                 <button
                                     onClick={() => fileInputRef.current?.click()}
                                     disabled={status !== 'idle' || isSubmitting || isUploading}
-                                    className="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-xl border border-gray-700 transition-all disabled:opacity-50"
+                                    className="flex items-center gap-2 px-4 py-2 bg-muted hover:bg-accent text-foreground rounded-xl border border-border transition-all disabled:opacity-50"
                                 >
                                     {isUploading ? (
                                         <div className="w-4 h-4 border-2 border-purple-500/30 border-t-purple-500 rounded-full animate-spin" />
                                     ) : (
-                                        <Camera className="w-4 h-4 text-purple-400" />
+                                        <Camera className="w-4 h-4 text-genie" />
                                     )}
                                     {imageUrl ? 'Change Image' : 'Upload Image'}
                                 </button>
@@ -328,14 +328,14 @@ export default function ChallengeView({
                                         initial={{ opacity: 0, y: 10 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         exit={{ opacity: 0, y: 10 }}
-                                        className="absolute bottom-4 left-4 right-4 p-4 bg-purple-900/40 border border-purple-500/30 rounded-xl backdrop-blur-md"
+                                        className="absolute bottom-4 left-4 right-4 p-4 bg-purple-900/40 border border-purple-500/30 rounded-xl "
                                     >
                                         <div className="flex items-start gap-3">
-                                            <div className="p-1.5 bg-purple-500 rounded-lg">
-                                                <Lightbulb className="w-4 h-4 text-white" />
+                                            <div className="p-1.5 bg-purple-500 rounded-lg text-white">
+                                                <Lightbulb className="w-4 h-4 text-foreground" />
                                             </div>
                                             <div className="flex-1">
-                                                <p className="text-sm text-purple-100 font-medium">
+                                                <p className="text-sm text-genie font-medium">
                                                     {challenge.hints[activeHintIndex]}
                                                 </p>
                                                 {challenge.hints.length > 1 && (
@@ -372,15 +372,15 @@ export default function ChallengeView({
                                     {status === 'success' ? <Trophy className="w-5 h-5" /> : <XCircle className="w-5 h-5" />}
                                 </div>
                                 <div>
-                                    <h4 className={`text-lg font-bold mb-1 ${status === 'success' ? 'text-green-400' : 'text-red-400'
+                                    <h4 className={`text-lg font-bold mb-1 ${status === 'success' ? 'text-green-700' : 'text-red-700'
                                         }`}>
                                         {status === 'success' ? 'Mission Accomplished!' : 'Keep Pushing!'}
                                     </h4>
-                                    <p className="text-gray-300 text-sm leading-relaxed">{feedback}</p>
+                                    <p className="text-foreground text-sm leading-relaxed">{feedback}</p>
                                     {status === 'fail' && (
                                         <button
                                             onClick={() => setStatus('idle')}
-                                            className="mt-3 text-xs font-bold text-red-400 hover:underline uppercase tracking-widest"
+                                            className="mt-3 text-xs font-bold text-red-700 hover:underline "
                                         >
                                             Retry Challenge
                                         </button>
@@ -392,11 +392,11 @@ export default function ChallengeView({
                 </div>
 
                 {/* Footer Actions */}
-                <div className="p-6 border-t border-gray-800 bg-gray-900/50 flex items-center justify-between">
-                    <div className="flex items-center gap-4 text-gray-400">
+                <div className="p-6 border-t border-border bg-card flex items-center justify-between">
+                    <div className="flex items-center gap-4 text-muted-foreground">
                         <div className="flex flex-col">
-                            <span className="text-[10px] font-bold uppercase tracking-widest">Criteria</span>
-                            <span className="text-xs text-gray-500">{challenge.validationCriteria.length} checks pending</span>
+                            <span className="text-xs font-bold ">Criteria</span>
+                            <span className="text-xs text-muted-foreground">{challenge.validationCriteria.length} checks pending</span>
                         </div>
                     </div>
 
@@ -406,12 +406,12 @@ export default function ChallengeView({
                         className={`
               relative px-8 py-3 rounded-2xl font-bold flex items-center gap-2 transition-all active:scale-95
               ${(!answer.trim() && !imageUrl) || isSubmitting
-                                ? 'bg-gray-800 text-gray-500 cursor-not-allowed'
-                                : 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xl shadow-purple-900/20 hover:shadow-purple-900/40 hover:-translate-y-0.5'}
+                                ? 'bg-muted text-muted-foreground cursor-not-allowed'
+                                : 'bg-primary text-white shadow-xl hover:-translate-y-0.5'}
             `}
                     >
                         {isSubmitting ? (
-                            <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                            <div className="w-5 h-5 border-2 border-border border-t-white rounded-full animate-spin" />
                         ) : status === 'success' ? (
                             <>Completed <CheckCircle2 className="w-5 h-5" /></>
                         ) : (

@@ -35,6 +35,15 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Not a member of this circle' }, { status: 403 });
         }
 
+        const table = ({ course: 'skill_graphs', study_kit: 'study_kit_content', note: 'notes' } as Record<string, string>)[contentType];
+        const { data: ownedContent } = table
+            ? await supabaseAdmin.from(table).select('id').eq('id', contentId).eq('user_id', user.id).maybeSingle()
+            : { data: null };
+
+        if (!ownedContent) {
+            return NextResponse.json({ error: 'Content not found or access denied' }, { status: 404 });
+        }
+
         // Insert into shared_content table
         const { data: sharedContent, error: insertError } = await supabaseAdmin
             .from('shared_content')

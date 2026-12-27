@@ -1,7 +1,10 @@
 // src/lib/email/resend.ts
 import { Resend } from 'resend';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const apiKey = process.env.RESEND_API_KEY;
+const resend: Pick<Resend, 'emails'> | { emails: { send: (email: object) => Promise<{ data: null; error: Error }> } } = apiKey
+  ? new Resend(apiKey)
+  : { emails: { send: async () => ({ data: null, error: new Error('Email is not configured') }) } };
 
 export async function sendStudyCircleNotification(
   to: string,

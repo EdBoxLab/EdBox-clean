@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 import { registerServiceWorker } from '@/lib/serviceWorkerRegistration';
-import { PWAInstallPrompt } from '@/components/PWAInstallPrompt';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 
 
@@ -17,7 +16,6 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
     <GenieProvider>
       <ErrorBoundary>
         {children}
-        <PWAInstallPrompt />
       </ErrorBoundary>
     </GenieProvider>
   );

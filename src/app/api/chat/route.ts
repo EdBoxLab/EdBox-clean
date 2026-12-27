@@ -1,3 +1,4 @@
+import { consumeUsage } from '@/lib/usage';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import pdf from 'pdf-parse';
@@ -184,6 +185,9 @@ export async function POST(req: NextRequest) {
     if (!message || !message.trim()) {
       return NextResponse.json({ error: 'Message is required' }, { status: 400 });
     }
+
+    const limited = await consumeUsage(user.id, 'genie_message');
+    if (limited) return limited;
 
     // Create or validate conversation
     if (!conversationId) {

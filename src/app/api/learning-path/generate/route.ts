@@ -1,5 +1,6 @@
 // app/api/learning-path/generate/route.ts
 
+import { consumeUsage } from '@/lib/usage';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { generateWithRetry } from '@/lib/ai-providers';
@@ -378,6 +379,9 @@ export async function POST(request: NextRequest) {
         { status: 401 }
       );
     }
+
+    const limited = await consumeUsage(user.id, 'course');
+    if (limited) return limited;
 
     // Process uploaded file if present
     let processedContent = extractedContext || '';

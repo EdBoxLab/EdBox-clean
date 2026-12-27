@@ -9,7 +9,7 @@ import SmartBoard from '../Widgets/SmartBoard';
 import PulseStudyKit from '../Widgets/PulseStudyKit';
 import NoteWriter from '../Widgets/NoteWriter';
 import UniversalWidget from '../Widgets/UniversalWidget';
-import DynamicWidget from '../Widgets/DynamicWidget';
+import { DynamicWidget } from '../Widgets/DynamicWidget';
 import SkillGraphWidget from '../Widgets/SkillGraphWidget';
 import SkillSessionWidget from '../Widgets/SkillSessionWidget';
 import SkillPickerModal from '../Widgets/SkillPickerModal';

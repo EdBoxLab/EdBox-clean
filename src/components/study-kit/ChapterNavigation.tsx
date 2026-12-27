@@ -29,10 +29,10 @@ export function ChapterNavigation({
             onClick={() => onChapterChange(index)}
             className={`flex-shrink-0 px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${
               index === activeChapterIndex
-                ? 'bg-indigo-600 text-white'
+                ? 'bg-primary text-white'
                 : completedChapters.includes(chapter.id)
                   ? 'bg-green-500/10 text-green-400 border border-green-500/30'
-                  : 'bg-zinc-800 text-zinc-400 hover:bg-zinc-700'
+                  : 'bg-muted text-muted-foreground hover:bg-accent'
             }`}
           >
             {index + 1}
@@ -48,20 +48,20 @@ export function ChapterNavigation({
         <button
           onClick={() => onChapterChange(Math.max(0, activeChapterIndex - 1))}
           disabled={activeChapterIndex === 0}
-          className="flex items-center gap-1 px-3 py-1.5 text-zinc-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-1 px-3 py-1.5 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           <ChevronLeft className="w-4 h-4" />
           Previous
         </button>
         
-        <div className="text-sm text-zinc-500">
+        <div className="text-sm text-muted-foreground">
           Chapter {activeChapterIndex + 1} of {chapters.length}
         </div>
         
         <button
           onClick={() => onChapterChange(Math.min(chapters.length - 1, activeChapterIndex + 1))}
           disabled={activeChapterIndex === chapters.length - 1}
-          className="flex items-center gap-1 px-3 py-1.5 text-zinc-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+          className="flex items-center gap-1 px-3 py-1.5 text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
         >
           Next
           <ChevronRight className="w-4 h-4" />
@@ -82,10 +82,10 @@ export function ChapterNavigation({
               <motion.div
                 className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all border ${
                   isActive
-                    ? 'bg-indigo-600 border-indigo-500 text-white shadow-lg shadow-indigo-500/20'
+                    ? 'bg-primary border-primary text-white shadow-lg '
                     : isCompleted
                       ? 'bg-green-500/10 border-green-500/30 text-green-400'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-400 hover:border-zinc-700'
+                      : 'bg-card border-border text-muted-foreground hover:border-border'
                 }`}
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
@@ -95,7 +95,7 @@ export function ChapterNavigation({
                     <CheckCircle2 className="w-4 h-4" />
                   ) : (
                     <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs ${
-                      isActive ? 'bg-white/20' : 'bg-zinc-800'
+                      isActive ? 'bg-muted' : 'bg-muted'
                     }`}>
                       {index + 1}
                     </div>
@@ -109,7 +109,7 @@ export function ChapterNavigation({
               {isActive && (
                 <motion.div
                   layoutId="activeChapterIndicator"
-                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-8 h-1 bg-indigo-500 rounded-full"
+                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-8 h-1 bg-primary rounded-full"
                 />
               )}
             </button>
@@ -117,16 +117,16 @@ export function ChapterNavigation({
         })}
       </div>
 
-      <div className="mt-4 bg-zinc-900/50 rounded-xl p-4 border border-zinc-800">
+      <div className="mt-4 bg-card rounded-xl p-4 border border-border">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center flex-shrink-0">
-            <BookOpen className="w-5 h-5 text-indigo-400" />
+          <div className="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center flex-shrink-0">
+            <BookOpen className="w-5 h-5 text-primary" />
           </div>
           <div className="flex-1 min-w-0">
-            <h3 className="font-bold text-white mb-1">
+            <h3 className="font-bold text-foreground mb-1">
               {chapters[activeChapterIndex]?.title}
             </h3>
-            <p className="text-sm text-zinc-400 line-clamp-2">
+            <p className="text-sm text-muted-foreground line-clamp-2">
               {chapters[activeChapterIndex]?.summary}
             </p>
           </div>
@@ -152,14 +152,14 @@ export function ChapterProgressBar({
   return (
     <div className={`space-y-2 ${className}`}>
       <div className="flex justify-between text-sm">
-        <span className="text-zinc-400">Progress</span>
-        <span className="text-white font-medium">
+        <span className="text-muted-foreground">Progress</span>
+        <span className="text-foreground font-medium">
           {completedChapters.length} / {chapters.length} chapters
         </span>
       </div>
-      <div className="h-2 bg-zinc-800 rounded-full overflow-hidden">
+      <div className="h-2 bg-muted rounded-full overflow-hidden">
         <motion.div
-          className="h-full bg-gradient-to-r from-indigo-600 to-purple-600"
+          className="h-full bg-primary "
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 0.5, ease: 'easeOut' }}

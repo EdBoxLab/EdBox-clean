@@ -52,7 +52,7 @@ export const ChatOverlay: React.FC<ChatOverlayProps> = ({
                  if (info.offset.y > 150) onClose();
               }}
               transition={{ type: 'spring', damping: 30, stiffness: 200, mass: 0.8 }}
-              className={`bg-slate-900/80 backdrop-blur-[40px] border-white/10 shadow-[0_20px_80px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col pointer-events-auto relative ${
+              className={`bg-card border-border shadow-[0_20px_80px_rgba(0,0,0,0.8)] overflow-hidden flex flex-col pointer-events-auto relative ${
                 isPinned 
                   ? 'w-full md:w-[450px] h-full md:border-l' 
                   : 'w-full h-[92vh] md:h-[85vh] md:max-w-3xl md:rounded-[40px] rounded-t-[40px] border-t md:border'
@@ -62,14 +62,14 @@ export const ChatOverlay: React.FC<ChatOverlayProps> = ({
               {/* Mobile Drawer Handle */}
               {!isPinned && (
                 <div className="w-full flex justify-center pt-4 pb-1 md:hidden">
-                  <div className="w-12 h-1.5 bg-white/20 rounded-full" />
+                  <div className="w-12 h-1.5 bg-muted rounded-full" />
                 </div>
               )}
 
               {/* Close Button Inside Modal - Desktop only when not pinned */}
               <button 
                 onClick={onClose}
-                className={`absolute top-6 right-6 p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-400 hover:text-white transition-all z-[150] border border-white/5 ${
+                className={`absolute top-6 right-6 p-2 rounded-full bg-muted hover:bg-muted text-muted-foreground hover:text-foreground transition-all z-[150] border border-border ${
                    isPinned ? 'hidden' : 'block md:hidden'
                 }`}
               >

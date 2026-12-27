@@ -3,6 +3,7 @@
 // API endpoint for validating configuration consistency
 // ============================================
 
+import { guard } from '@/lib/api/guard';
 import { NextRequest, NextResponse } from 'next/server';
 import { skillConfigurationManager } from '@/lib/services/skill-configuration-manager';
 import { skillProgressionDb } from '@/lib/services/skill-progression-db';
@@ -11,6 +12,9 @@ import type { SkillGraph } from '@/lib/services/skill-progression-manager';
 // POST - Validate configuration consistency
 export async function POST(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const body = await request.json();
     const { skillGraph, configurations } = body;
 
@@ -57,6 +61,9 @@ export async function POST(request: NextRequest) {
 // GET - Validate individual configuration
 export async function GET(request: NextRequest) {
   try {
+    const auth = await guard({ admin: true });
+    if (!auth.ok) return auth.response;
+
     const { searchParams } = new URL(request.url);
     const skillId = searchParams.get('skillId');
     const skillGraphParam = searchParams.get('skillGraph');

@@ -50,35 +50,35 @@ class ErrorBoundaryClass extends Component<Props, State> {
     if (this.state.hasError) {
       return (
         <>
-          <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 flex items-center justify-center p-4">
-            <div className="max-w-lg w-full bg-gradient-to-br from-zinc-900 via-zinc-900 to-zinc-800 border border-zinc-700 rounded-2xl shadow-2xl p-8 text-center">
+          <div className="min-h-screen bg-card flex items-center justify-center p-4">
+            <div className="max-w-lg w-full bg-card border border-border rounded-2xl shadow-2xl p-8 text-center">
               <div className="w-20 h-20 bg-red-500/20 rounded-full flex items-center justify-center mx-auto mb-6">
-                <AlertTriangle className="w-10 h-10 text-red-400" />
+                <AlertTriangle className="w-10 h-10 text-red-700" />
               </div>
               
-              <h1 className="text-3xl font-bold text-white mb-3">
+              <h1 className="text-3xl font-bold text-foreground mb-3">
                 Oops! Something went wrong
               </h1>
               
-              <p className="text-zinc-400 mb-2">
+              <p className="text-muted-foreground mb-2">
                 We encountered an unexpected error (Error 500)
               </p>
               
-              <p className="text-zinc-500 text-sm mb-8">
+              <p className="text-muted-foreground text-sm mb-8">
                 Don't worry, our team has been notified and is working on it.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
                 <button
                   onClick={this.handleGoHome}
-                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white font-semibold rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all"
+                  className="px-6 py-3 bg-primary text-white font-semibold rounded-lg transition-all"
                 >
                   Go to Homepage
                 </button>
                 
                 <button
                   onClick={() => this.setState({ showSupport: true })}
-                  className="px-6 py-3 bg-zinc-800 text-white font-semibold rounded-lg hover:bg-zinc-700 border border-zinc-700 transition-all"
+                  className="px-6 py-3 bg-muted text-foreground font-semibold rounded-lg hover:bg-accent border border-border transition-all"
                 >
                   Contact Support
                 </button>

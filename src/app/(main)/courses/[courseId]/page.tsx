@@ -98,15 +98,15 @@ export default function CoursePlayerPage() {
 
     if (loading) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-slate-900 text-white relative overflow-hidden">
+            <div className="min-h-screen flex flex-col items-center justify-center bg-card text-foreground relative overflow-hidden">
                 {/* Background Decorative Elements */}
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                     <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px]" />
-                    <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px]" />
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]" />
                 </div>
                 <div className="relative z-10 flex flex-col items-center">
                     <div className="w-12 h-12 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mb-4"></div>
-                    <p className="text-gray-400">Loading course experience...</p>
+                    <p className="text-muted-foreground">Loading course experience...</p>
                 </div>
             </div>
         );
@@ -114,18 +114,18 @@ export default function CoursePlayerPage() {
 
     if (error || !course) {
         return (
-            <div className="min-h-screen flex flex-col items-center justify-center bg-slate-900 text-white p-4 text-center relative overflow-hidden">
+            <div className="min-h-screen flex flex-col items-center justify-center bg-card text-foreground p-4 text-center relative overflow-hidden">
                 {/* Background Decorative Elements */}
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                     <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px]" />
-                    <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px]" />
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]" />
                 </div>
-                <div className="bg-red-500/10 border border-red-500/20 p-6 rounded-2xl max-w-md relative z-10 backdrop-blur-md">
-                    <h2 className="text-2xl font-bold text-red-400 mb-2">Oops!</h2>
-                    <p className="text-gray-300 mb-6">{error || 'Course not found.'}</p>
+                <div className="bg-red-500/10 border border-red-500/20 p-6 rounded-2xl max-w-md relative z-10 ">
+                    <h2 className="text-2xl font-bold text-red-700 mb-2">Oops!</h2>
+                    <p className="text-foreground mb-6">{error || 'Course not found.'}</p>
                     <button
                         onClick={() => window.location.reload()}
-                        className="bg-gray-800 hover:bg-gray-700 text-white px-6 py-2 rounded-xl transition-colors"
+                        className="bg-muted hover:bg-accent text-foreground px-6 py-2 rounded-xl transition-colors"
                     >
                         Try Again
                     </button>
@@ -136,11 +136,11 @@ export default function CoursePlayerPage() {
 
     if (!user) {
         return (
-            <div className="min-h-screen flex items-center justify-center bg-slate-900 text-white relative overflow-hidden">
+            <div className="min-h-screen flex items-center justify-center bg-card text-foreground relative overflow-hidden">
                 {/* Background Decorative Elements */}
                 <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                     <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px]" />
-                    <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px]" />
+                    <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]" />
                 </div>
                 <div className="relative z-10">
                     Please log in to access courses.
@@ -163,11 +163,11 @@ export default function CoursePlayerPage() {
     }
 
     return (
-        <div className="flex min-h-screen bg-slate-900 text-white relative overflow-hidden">
+        <div className="flex min-h-screen bg-card text-foreground relative overflow-hidden">
             {/* Background Decorative Elements */}
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
                 <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-purple-500/10 rounded-full blur-[120px]" />
-                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-blue-500/10 rounded-full blur-[120px]" />
+                <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[120px]" />
                 <div className="absolute top-[20%] right-[10%] w-[30%] h-[30%] bg-pink-500/5 rounded-full blur-[100px]" />
             </div>
 
@@ -175,18 +175,18 @@ export default function CoursePlayerPage() {
             <div className="absolute top-4 right-4 z-20">
                 <button
                     onClick={() => setUseInteractiveMode(true)}
-                    className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all shadow-lg shadow-purple-900/20"
+                    className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm font-medium transition-all shadow-lg "
                 >
                     Switch to Interactive Mode
                 </button>
             </div>
 
             {/* Sidebar */}
-            <aside className="w-1/4 bg-white/5 backdrop-blur-xl p-6 border-r border-white/10 relative z-10">
+            <aside className="w-1/4 bg-muted p-6 border-r border-border relative z-10">
                 <div className="flex items-start justify-between mb-6">
                     <div className="flex-1">
                         <h2 className="text-2xl font-bold mb-1 leading-tight">{course.title}</h2>
-                        <p className="text-sm text-purple-400 font-medium">By {course.creator}</p>
+                        <p className="text-sm text-genie font-medium">By {course.creator}</p>
                     </div>
                     <ShareButton
                         content={shareableContent}
@@ -200,8 +200,8 @@ export default function CoursePlayerPage() {
                 {/* Course Description */}
                 {course.description && (
                     <div className="mb-6">
-                        <h3 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-2">About this Course</h3>
-                        <p className="text-sm text-gray-300 leading-relaxed bg-gray-900/50 p-4 rounded-xl border border-gray-700/30">
+                        <h3 className="text-xs font-bold text-muted-foreground mb-2">About this Course</h3>
+                        <p className="text-sm text-foreground leading-relaxed bg-card p-4 rounded-xl border border-border">
                             {course.description}
                         </p>
                     </div>
@@ -212,23 +212,23 @@ export default function CoursePlayerPage() {
             <main className="flex-1 p-8 overflow-y-auto">
                 <div className="max-w-3xl mx-auto">
                     <div className="mb-8 text-center sm:text-left">
-                        <span className="px-3 py-1 bg-purple-500/10 text-purple-400 text-xs font-bold uppercase tracking-wider rounded-full border border-purple-500/20 mb-4 inline-block">
+                        <span className="px-3 py-1 bg-purple-500/10 text-genie text-xs font-bold rounded-full border border-purple-500/20 mb-4 inline-block">
                             Step-by-Step Learning
                         </span>
-                        <h1 className="text-5xl font-black mb-4 tracking-tight leading-tight">
+                        <h1 className="text-5xl font-bold mb-4 tracking-tight leading-tight">
                             {course.title}
                         </h1>
-                        <p className="text-xl text-gray-400 mb-8 leading-relaxed">
-                            Welcome to your personalized learning journey. This course is dynamically generated to help you master <span className="text-white font-semibold">{course.title}</span> through interactive dialogue and hands-on practice.
+                        <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
+                            Welcome to your personalized learning journey. This course is dynamically generated to help you master <span className="text-foreground font-semibold">{course.title}</span> through interactive dialogue and hands-on practice.
                         </p>
                     </div>
 
                     {/* Share Course Section */}
-                    <div className="p-8 bg-gradient-to-br from-gray-800 to-gray-900 rounded-3xl border border-gray-700 shadow-2xl relative overflow-hidden group">
+                    <div className="p-8 bg-card rounded-3xl border border-border shadow-2xl relative overflow-hidden group">
                         <div className="absolute top-0 right-0 w-64 h-64 bg-purple-600/10 rounded-full blur-3xl -mr-32 -mt-32 group-hover:bg-purple-600/20 transition-all duration-500"></div>
 
-                        <h3 className="text-2xl font-bold mb-3 relative z-10 text-white">Enjoying this course?</h3>
-                        <p className="text-gray-400 mb-8 relative z-10 max-w-md">
+                        <h3 className="text-2xl font-bold mb-3 relative z-10 text-foreground">Enjoying this course?</h3>
+                        <p className="text-muted-foreground mb-8 relative z-10 max-w-md">
                             Share it with your study circles and friends! Everything is better when learned together. 🚀
                         </p>
 
@@ -246,14 +246,14 @@ export default function CoursePlayerPage() {
                                 variant="button"
                                 size="md"
                                 showCount={true}
-                                className="flex-1 !h-[unset] !py-4 !rounded-2xl border-2 border-gray-700 hover:border-gray-500 transition-all active:scale-95"
+                                className="flex-1 !h-[unset] !py-4 !rounded-2xl border-2 border-border hover:border-gray-500 transition-all active:scale-95"
                             />
                         </div>
                     </div>
 
-                    <div className="mt-12 text-center text-gray-500">
+                    <div className="mt-12 text-center text-muted-foreground">
                         <p className="text-sm">
-                            Tip: Switch to <span className="text-purple-400 font-medium">Interactive Mode</span> for the best experience with Genie, your AI tutor.
+                            Tip: Switch to <span className="text-genie font-medium">Interactive Mode</span> for the best experience with Genie, your AI tutor.
                         </p>
                     </div>
                 </div>

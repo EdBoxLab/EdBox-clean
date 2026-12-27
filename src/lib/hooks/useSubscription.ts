@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { supabase } from '@/lib/supabase/client';
-import { SubscriptionTier, PLANS, PlanFeatures } from '@/lib/plans';
+import { SubscriptionTier, PLANS, resolveTier } from '@/lib/plans';
 
 export function useSubscription() {
   const [tier, setTier] = useState<SubscriptionTier>('free');
@@ -24,7 +24,7 @@ export function useSubscription() {
         .single();
 
       if (data?.plan_id) {
-        setTier(data.plan_id as SubscriptionTier);
+        setTier(resolveTier(data));
         setStatus(data.status);
         setCurrentPeriodEnd(data.current_period_end);
       }

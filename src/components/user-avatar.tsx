@@ -46,7 +46,7 @@ export function UserAvatar({ user }: { user: User | null }) {
   return (
     <Avatar>
       {isEmoji ? (
-        <div className="w-full h-full flex items-center justify-center text-2xl bg-gradient-to-br from-zinc-800 to-zinc-700">
+        <div className="w-full h-full flex items-center justify-center text-2xl bg-card ">
           {displayAvatar}
         </div>
       ) : (

@@ -1,3 +1,4 @@
+import { consumeUsage } from '@/lib/usage';
 import "@/lib/polyfills";
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
@@ -492,6 +493,9 @@ export async function POST(request: NextRequest) {
     if (!contentTypes || !Array.isArray(contentTypes) || contentTypes.length === 0) {
       return NextResponse.json({ error: 'No content types specified' }, { status: 400 });
     }
+
+    const limited = await consumeUsage(user.id, 'study_kit');
+    if (limited) return limited;
 
     const chapterContents = await Promise.all(
       chapters.map((chapter: DetectedChapter) => 

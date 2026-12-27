@@ -1,30 +1,42 @@
 import { Ratelimit } from '@upstash/ratelimit';
 import { Redis } from '@upstash/redis';
 
-let ratelimit: InstanceType<typeof Ratelimit> | null = null;
+type Window = Parameters<typeof Ratelimit.slidingWindow>[1];
 
-export function getRateLimiter() {
-  if (ratelimit) return ratelimit;
+const limiters = new Map<string, Ratelimit>();
 
-  const upstashUrl = process.env.UPSTASH_REDIS_REST_URL;
-  const upstashToken = process.env.UPSTASH_REDIS_REST_TOKEN;
+export function getRateLimiter(name = 'study-kit', requests = 10, window: Window = '10 m') {
+  const existing = limiters.get(name);
+  if (existing) return existing;
 
-  if (!upstashUrl || !upstashToken) {
-    console.warn('⚠️ Upstash Redis credentials not configured. Rate limiting disabled.');
+  const url = process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+
+  if (!url || !token) {
+    console.warn('Upstash Redis credentials not configured. Rate limiting disabled.');
     return null;
   }
 
-  const redis = new Redis({
-    url: upstashUrl,
-    token: upstashToken,
-  });
-
-  ratelimit = new Ratelimit({
-    redis,
-    limiter: Ratelimit.slidingWindow(10, '10 m'),
+  const limiter = new Ratelimit({
+    redis: new Redis({ url, token }),
+    limiter: Ratelimit.slidingWindow(requests, window),
     analytics: true,
-    prefix: 'edbox:ratelimit:study-kit',
+    prefix: `edbox:ratelimit:${name}`,
   });
 
-  return ratelimit;
+  limiters.set(name, limiter);
+  return limiter;
+}
+
+export async function isRateLimited(name: string, key: string, requests: number, window: Window) {
+  const limiter = getRateLimiter(name, requests, window);
+  if (!limiter) return false;
+
+  try {
+    const { success } = await limiter.limit(key);
+    return !success;
+  } catch (error) {
+    console.warn('Rate limiter unavailable:', error);
+    return false;
+  }
 }

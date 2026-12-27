@@ -20,18 +20,18 @@ export const OptionsStage = ({
     return (
         <div className="max-w-2xl mx-auto space-y-8">
             <div className="text-center mb-8">
-                <button onClick={() => setCurrentStep('menu')} className="text-zinc-500 hover:text-white flex items-center gap-2 mx-auto mb-4">
+                <button onClick={() => setCurrentStep('menu')} className="text-muted-foreground hover:text-foreground flex items-center gap-2 mx-auto mb-4">
                     <ArrowLeft className="w-4 h-4" /> Back to Selection
                 </button>
                 <h2 className="text-3xl font-bold">Configure Your Kit</h2>
-                <p className="text-zinc-400">Set preferences for your selected tools</p>
+                <p className="text-muted-foreground">Set preferences for your selected tools</p>
             </div>
 
-            <div className="bg-zinc-950/50 border border-zinc-800 rounded-3xl p-8 space-y-8">
+            <div className="bg-background border border-border rounded-3xl p-8 space-y-8">
                 {/* Count Options for Quizzes/Flashcards */}
                 {(hasQuizzes || hasFlashcards) && (
                     <div>
-                        <label className="block text-sm font-medium text-zinc-400 mb-4 text-center uppercase tracking-widest">
+                        <label className="block text-sm font-medium text-muted-foreground mb-4 text-center ">
                             Item Count (for Quizzes & Flashcards)
                         </label>
                         <div className="grid grid-cols-5 gap-3">
@@ -40,8 +40,8 @@ export const OptionsStage = ({
                                     key={num}
                                     onClick={() => setCountOption(num)}
                                     className={`py-4 rounded-xl border-2 transition-all font-bold ${countOption === num
-                                        ? 'border-indigo-500 bg-indigo-500/10 text-indigo-400'
-                                        : 'border-zinc-800 bg-zinc-900/30 text-zinc-500 hover:border-zinc-700'
+                                        ? 'border-primary bg-primary/10 text-primary'
+                                        : 'border-border bg-card text-muted-foreground hover:border-border'
                                         }`}
                                 >
                                     {num}
@@ -54,7 +54,7 @@ export const OptionsStage = ({
                 {/* Depth Options for Notes */}
                 {hasNotes && (
                     <div>
-                        <label className="block text-sm font-medium text-zinc-400 mb-4 text-center uppercase tracking-widest">Select Notes Depth</label>
+                        <label className="block text-sm font-medium text-muted-foreground mb-4 text-center ">Select Notes Depth</label>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             {[
                                 { id: 'summary', name: 'Summary', desc: 'High-level overview' },
@@ -66,15 +66,15 @@ export const OptionsStage = ({
                                     key={depth.id}
                                     onClick={() => setDepthOption(depth.id)}
                                     className={`p-4 rounded-xl border-2 text-left transition-all ${depthOption === depth.id
-                                        ? 'border-indigo-500 bg-indigo-500/10'
-                                        : 'border-zinc-800 bg-zinc-900/30 hover:border-zinc-700'
+                                        ? 'border-primary bg-primary/10'
+                                        : 'border-border bg-card hover:border-border'
                                         }`}
                                 >
                                     <div className="flex items-center justify-between mb-1">
-                                        <span className={`font-bold ${depthOption === depth.id ? 'text-indigo-400' : 'text-white'}`}>{depth.name}</span>
-                                        {depthOption === depth.id && <CheckCircle2 className="w-4 h-4 text-indigo-400" />}
+                                        <span className={`font-bold ${depthOption === depth.id ? 'text-primary' : 'text-foreground'}`}>{depth.name}</span>
+                                        {depthOption === depth.id && <CheckCircle2 className="w-4 h-4 text-primary" />}
                                     </div>
-                                    <p className="text-xs text-zinc-500">{depth.desc}</p>
+                                    <p className="text-xs text-muted-foreground">{depth.desc}</p>
                                 </button>
                             ))}
                         </div>
@@ -83,14 +83,14 @@ export const OptionsStage = ({
 
                 {hasMindMap && !hasQuizzes && !hasFlashcards && !hasNotes && (
                     <div className="text-center py-4">
-                        <p className="text-zinc-400">Mind maps generate a single interactive visualization.</p>
+                        <p className="text-muted-foreground">Mind maps generate a single interactive visualization.</p>
                     </div>
                 )}
 
                 <div className="pt-4">
                     <button
                         onClick={() => setCurrentStep('confirm')}
-                        className="w-full py-4 bg-indigo-600 hover:bg-indigo-500 rounded-xl font-bold transition-all"
+                        className="w-full py-4 bg-primary hover:bg-primary rounded-xl font-bold transition-all text-white"
                     >
                         Continue
                     </button>

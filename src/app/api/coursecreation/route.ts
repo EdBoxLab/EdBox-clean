@@ -1,5 +1,6 @@
 // app/api/coursecreation/route.ts
 
+import { consumeUsage } from '@/lib/usage';
 import { NextRequest, NextResponse } from 'next/server';
 import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { generateWithRetry, extractContextFromText, getGoogleGenAIClient } from '@/lib/ai-providers';
@@ -405,6 +406,22 @@ ${webResearch ? `WEB RESEARCH CONTEXT (use for accurate, current skill names and
 
 // ============= MAIN ENDPOINT =============
 
+const toLearnerRow = (state: {
+  id: string; userId: string; skillGraphId: string; skillMastery: unknown; currentSkill: string | null;
+  streak: number; totalXP: number; level: number; badges: unknown[]; startedAt: string;
+}) => ({
+  id: state.id,
+  user_id: state.userId,
+  skill_graph_id: state.skillGraphId,
+  skill_mastery: state.skillMastery,
+  current_skill: state.currentSkill,
+  streak: state.streak,
+  total_xp: state.totalXP,
+  level: state.level,
+  badges: state.badges,
+  started_at: state.startedAt,
+});
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -436,6 +453,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    const limited = await consumeUsage(user.id, 'course');
+    if (limited) return limited;
+
     const cached = await checkCache({
       requestType: 'course_generation',
       requestData: { goal, context, timeAvailable },
@@ -446,7 +466,7 @@ export async function POST(request: NextRequest) {
 
       const cachedGraph = {
         ...cached.responseData.skillGraph,
-        id: `sg_${Date.now()}_${user.id.substring(0, 8)}`,
+        id: crypto.randomUUID(),
         userId: user.id,
         createdAt: new Date().toISOString(),
       };
@@ -505,7 +525,7 @@ export async function POST(request: NextRequest) {
 
       const { error: stateError } = await supabase
         .from('learner_states')
-        .insert([learnerState]);
+        .insert([toLearnerRow(learnerState)]);
 
       if (stateError) {
         console.error('❌ Failed to save cached learner state:', stateError);
@@ -664,7 +684,7 @@ export async function POST(request: NextRequest) {
 
     const { error: stateError } = await supabase
       .from('learner_states')
-      .insert([learnerState]);
+      .insert([toLearnerRow(learnerState)]);
 
     if (stateError) {
       console.error('❌ Failed to save learner state:', stateError);

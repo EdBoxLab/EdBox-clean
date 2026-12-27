@@ -20,7 +20,7 @@ export const InteractiveArticleContent: React.FC<InteractiveArticleContentProps>
     const parts = content.split(INTERACTIVE_ELEMENT_REGEX).filter(part => part);
 
     return (
-        <div className="text-gray-300 leading-relaxed whitespace-pre-wrap space-y-4">
+        <div className="text-foreground leading-relaxed whitespace-pre-wrap space-y-4">
             {parts.map((part, index) => {
                 const keyTermMatch = part.match(KEY_TERM_REGEX);
                 if (keyTermMatch) {

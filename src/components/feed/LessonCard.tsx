@@ -176,14 +176,14 @@ const LessonCard: React.FC<LessonCardProps> = ({
       {/* Swipe indicators */}
       {swipeDirection === 'right' && (
         <div className="absolute top-1/2 left-8 -translate-y-1/2 z-50 pointer-events-none">
-          <div className="bg-red-500/80 backdrop-blur-sm rounded-full p-4 animate-pulse">
-            <Heart className="w-12 h-12 text-white fill-current" />
+          <div className="bg-red-500/80 rounded-full p-4 animate-pulse">
+            <Heart className="w-12 h-12 text-foreground fill-current" />
           </div>
         </div>
       )}
       {swipeDirection === 'left' && (
         <div className="absolute top-1/2 right-8 -translate-y-1/2 z-50 pointer-events-none">
-          <div className="bg-muted/80 backdrop-blur-sm rounded-full p-4 animate-pulse">
+          <div className="bg-muted/80 rounded-full p-4 animate-pulse">
             <span className="text-2xl">👎</span>
           </div>
         </div>
@@ -197,16 +197,16 @@ const LessonCard: React.FC<LessonCardProps> = ({
             className="w-full h-full object-cover"
           />
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-primary/20 to-accent/20" />
+          <div className="w-full h-full bg-primary-soft from-primary/20 to-accent/20" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/60 to-transparent" />
+        <div className="absolute inset-0 bg-primary-soft from-background via-background/60 " />
       </div>
 
       {/* Content Overlay */}
       <div className="relative h-full flex flex-col justify-between p-3 sm:p-4 md:p-6">
         {/* Top Section - Type Badge */}
         <div className="flex justify-between items-start">
-          <div className="px-2 sm:px-3 py-1 rounded-full bg-primary/90 text-primary-foreground text-xs font-medium backdrop-blur-sm">
+          <div className="px-2 sm:px-3 py-1 rounded-full bg-primary/90 text-primary-foreground text-xs font-medium ">
             {lesson.type.toUpperCase()}
           </div>
           
@@ -215,7 +215,7 @@ const LessonCard: React.FC<LessonCardProps> = ({
               size="icon"
               variant="ghost"
               onClick={toggleMute}
-              className="bg-background/50 backdrop-blur-sm hover:bg-background/70"
+              className="bg-background/50 hover:bg-background/70"
             >
               {isMuted ? <VolumeX className="w-4 h-4 sm:w-5 sm:h-5" /> : <Volume2 className="w-4 h-4 sm:w-5 sm:h-5" />}
             </Button>
@@ -253,7 +253,7 @@ const LessonCard: React.FC<LessonCardProps> = ({
               {lesson.points.map((point, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-card/80 backdrop-blur-sm border border-border"
+                  className="flex items-start gap-2 sm:gap-3 p-2 sm:p-3 rounded-lg bg-card/80 border border-border"
                 >
                   <div className="flex-shrink-0 w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-xs sm:text-base">
                     {idx + 1}
@@ -293,7 +293,7 @@ const LessonCard: React.FC<LessonCardProps> = ({
                   "p-2 sm:p-3 rounded-full transition-all",
                   isLiked 
                     ? "bg-red-500 text-white" 
-                    : "bg-background/50 backdrop-blur-sm hover:bg-background/70"
+                    : "bg-background/50 hover:bg-background/70"
                 )}>
                   <Heart 
                     className={cn("w-5 h-5 sm:w-6 sm:h-6", isLiked && "fill-current")} 
@@ -305,7 +305,7 @@ const LessonCard: React.FC<LessonCardProps> = ({
               </button>
 
               <button className="flex flex-col items-center gap-0.5 sm:gap-1 group">
-                <div className="p-2 sm:p-3 rounded-full bg-background/50 backdrop-blur-sm hover:bg-background/70 transition-all">
+                <div className="p-2 sm:p-3 rounded-full bg-background/50 hover:bg-background/70 transition-all">
                   <MessageCircle className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <span className="text-xs sm:text-sm text-foreground font-medium">
@@ -314,7 +314,7 @@ const LessonCard: React.FC<LessonCardProps> = ({
               </button>
 
               <button className="flex flex-col items-center gap-0.5 sm:gap-1 group">
-                <div className="p-2 sm:p-3 rounded-full bg-background/50 backdrop-blur-sm hover:bg-background/70 transition-all">
+                <div className="p-2 sm:p-3 rounded-full bg-background/50 hover:bg-background/70 transition-all">
                   <Share2 className="w-5 h-5 sm:w-6 sm:h-6" />
                 </div>
                 <span className="text-xs sm:text-sm text-foreground font-medium">
@@ -372,8 +372,8 @@ const LessonCard: React.FC<LessonCardProps> = ({
                 <div className={cn(
                   "p-3 sm:p-4 rounded-lg",
                   selectedAnswer === (lesson as any).quiz.correctIndex
-                    ? "bg-green-500/10 text-green-700 dark:text-green-300"
-                    : "bg-red-500/10 text-red-700 dark:text-red-300"
+                    ? "bg-green-500/10 text-green-700 dark:text-green-700"
+                    : "bg-red-500/10 text-red-700 dark:text-red-700"
                 )}>
                   <p className="font-medium text-xs sm:text-sm">
                     {selectedAnswer === (lesson as any).quiz.correctIndex

@@ -143,7 +143,7 @@ export default function ShareButton({
       return (
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`${baseClasses} text-gray-500 hover:text-gray-700`}
+          className={`${baseClasses} text-muted-foreground hover:text-gray-700`}
         >
           <Share2 className={iconSizes[size]} />
           Share
@@ -154,12 +154,12 @@ export default function ShareButton({
     return (
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`${baseClasses} bg-blue-600 hover:bg-blue-700 text-white font-medium`}
+        className={`${baseClasses} bg-primary hover:bg-primary text-white font-medium`}
       >
         <Share2 className={iconSizes[size]} />
         Share
         {showCount && shareCount > 0 && (
-          <span className="bg-blue-500 text-xs px-1.5 py-0.5 rounded-full">
+          <span className="bg-primary text-xs px-1.5 py-0.5 rounded-full text-white">
             {shareCount}
           </span>
         )}
@@ -183,7 +183,7 @@ export default function ShareButton({
           <div className="absolute top-full mt-2 right-0 z-50 bg-white rounded-lg shadow-lg border border-gray-200 p-4 min-w-[280px]">
             <div className="mb-3">
               <h3 className="font-semibold text-gray-900 text-sm">Share this {content.type}</h3>
-              <p className="text-xs text-gray-500 mt-1 truncate">{content.title}</p>
+              <p className="text-xs text-muted-foreground mt-1 truncate">{content.title}</p>
             </div>
             
             <div className="space-y-2">
@@ -193,7 +193,7 @@ export default function ShareButton({
                   onClick={handleNativeShare}
                   className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
                 >
-                  <Share2 className="w-4 h-4 text-blue-500" />
+                  <Share2 className="w-4 h-4 text-primary0" />
                   Share via...
                 </button>
               )}
@@ -207,7 +207,7 @@ export default function ShareButton({
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <Users className="w-4 h-4 text-purple-500" />
+                <Users className="w-4 h-4 text-genie0" />
                 Share to Study Circle
               </button>
 
@@ -220,7 +220,7 @@ export default function ShareButton({
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-green-500" />
+                <MessageCircle className="w-4 h-4 text-green-7000" />
                 Send to Friend
               </button>
               
@@ -230,9 +230,9 @@ export default function ShareButton({
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
                 {copied ? (
-                  <Check className="w-4 h-4 text-green-500" />
+                  <Check className="w-4 h-4 text-green-7000" />
                 ) : (
-                  <Copy className="w-4 h-4 text-gray-500" />
+                  <Copy className="w-4 h-4 text-muted-foreground" />
                 )}
                 {copied ? 'Copied!' : 'Copy Link'}
               </button>
@@ -242,7 +242,7 @@ export default function ShareButton({
                 onClick={() => handleShare('twitter', () => shareToTwitter(content))}
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <div className="w-4 h-4 text-blue-400">𝕏</div>
+                <div className="w-4 h-4 text-primary">𝕏</div>
                 Share on X (Twitter)
               </button>
               
@@ -258,7 +258,7 @@ export default function ShareButton({
                 onClick={() => handleShare('linkedin', () => shareToLinkedIn(content))}
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <div className="w-4 h-4 text-blue-700 font-bold">in</div>
+                <div className="w-4 h-4 text-primary font-bold">in</div>
                 Share on LinkedIn
               </button>
               
@@ -266,7 +266,7 @@ export default function ShareButton({
                 onClick={() => handleShare('whatsapp', () => shareToWhatsApp(content))}
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <MessageCircle className="w-4 h-4 text-green-500" />
+                <MessageCircle className="w-4 h-4 text-green-7000" />
                 Share on WhatsApp
               </button>
               
@@ -274,7 +274,7 @@ export default function ShareButton({
                 onClick={() => handleShare('telegram', () => shareToTelegram(content))}
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <Send className="w-4 h-4 text-blue-500" />
+                <Send className="w-4 h-4 text-primary0" />
                 Share on Telegram
               </button>
               
@@ -282,14 +282,14 @@ export default function ShareButton({
                 onClick={() => handleShare('email', () => shareViaEmail(content))}
                 className="w-full flex items-center gap-3 px-3 py-2 text-sm text-gray-700 hover:bg-gray-50 rounded-lg transition-colors"
               >
-                <Mail className="w-4 h-4 text-gray-500" />
+                <Mail className="w-4 h-4 text-muted-foreground" />
                 Share via Email
               </button>
             </div>
             
             {showCount && shareCount > 0 && (
               <div className="mt-3 pt-3 border-t border-gray-100">
-                <p className="text-xs text-gray-500 text-center">
+                <p className="text-xs text-muted-foreground text-center">
                   Shared {shareCount} time{shareCount !== 1 ? 's' : ''}
                 </p>
               </div>
@@ -322,10 +322,10 @@ export function QuickShareButtons({ content, userId, className = '' }: {
     <div className={`flex items-center gap-2 ${className}`}>
       <button
         onClick={handleCopyLink}
-        className="p-2 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+        className="p-2 text-muted-foreground hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
         title="Copy Link"
       >
-        {copied ? <Check className="w-4 h-4 text-green-500" /> : <Copy className="w-4 h-4" />}
+        {copied ? <Check className="w-4 h-4 text-green-7000" /> : <Copy className="w-4 h-4" />}
       </button>
       
       <button
@@ -333,7 +333,7 @@ export function QuickShareButtons({ content, userId, className = '' }: {
           shareToTwitter(content);
           trackShare(content, 'twitter', userId);
         }}
-        className="p-2 text-gray-500 hover:text-blue-400 hover:bg-gray-100 rounded-lg transition-colors"
+        className="p-2 text-muted-foreground hover:text-primary hover:bg-gray-100 rounded-lg transition-colors"
         title="Share on X (Twitter)"
       >
         <div className="w-4 h-4 text-center font-bold">𝕏</div>
@@ -344,7 +344,7 @@ export function QuickShareButtons({ content, userId, className = '' }: {
           shareToFacebook(content);
           trackShare(content, 'facebook', userId);
         }}
-        className="p-2 text-gray-500 hover:text-blue-600 hover:bg-gray-100 rounded-lg transition-colors"
+        className="p-2 text-muted-foreground hover:text-blue-600 hover:bg-gray-100 rounded-lg transition-colors"
         title="Share on Facebook"
       >
         <div className="w-4 h-4 text-center font-bold text-blue-600">f</div>
@@ -355,10 +355,10 @@ export function QuickShareButtons({ content, userId, className = '' }: {
           shareToLinkedIn(content);
           trackShare(content, 'linkedin', userId);
         }}
-        className="p-2 text-gray-500 hover:text-blue-700 hover:bg-gray-100 rounded-lg transition-colors"
+        className="p-2 text-muted-foreground hover:text-primary hover:bg-gray-100 rounded-lg transition-colors"
         title="Share on LinkedIn"
       >
-        <div className="w-4 h-4 text-center font-bold text-blue-700 text-xs">in</div>
+        <div className="w-4 h-4 text-center font-bold text-primary text-xs">in</div>
       </button>
     </div>
   );

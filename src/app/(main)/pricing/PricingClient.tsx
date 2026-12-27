@@ -98,7 +98,7 @@ export function PricingClient({ initialCurrency }: { initialCurrency: Currency }
 
       <div className="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
         {plans.map((plan) => (
-          <Card key={plan.id} className={`flex flex-col ${plan.id.includes('premium') ? 'border-primary shadow-lg scale-105' : ''}`}>
+          <Card key={plan.id} className={`flex flex-col ${plan.id.includes('premium') ? 'bg-accent' : ''}`}>
             <CardHeader>
               <div className="flex justify-between items-start">
                 <div>

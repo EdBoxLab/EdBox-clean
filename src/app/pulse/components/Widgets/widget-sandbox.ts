@@ -27,7 +27,8 @@ export const WIDGET_DOCUMENT = `<!doctype html>
 <meta http-equiv="Content-Security-Policy" content="${POLICY}">
 <style>
 html, body, #root { height: 100%; margin: 0; }
-body { background: #ffffff; color: #0f172a; font-family: ui-sans-serif, system-ui, sans-serif; overflow: auto; }
+* { scrollbar-width: none; }
+body { background: #ffffff; color: #123f3b; font-family: ui-sans-serif, system-ui, sans-serif; overflow: auto; }
 .widget-markdown > * + * { margin-top: .5rem; }
 </style>
 </head>

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 
-export const authLink = 'font-semibold text-primary underline-offset-4 hover:underline';
+export const authLink = 'font-semibold text-primary';
 const primaryButton = 'btn btn-fill w-full';
 
 interface AuthPageProps {
@@ -16,7 +16,7 @@ interface AuthPageProps {
 }
 
 export const AuthPage = ({ title, subtitle, children, footer }: AuthPageProps) => (
-  <div className="desk flex min-h-dvh flex-col bg-card px-5 py-6 sm:px-8">
+  <div className="desk flex min-h-dvh flex-col bg-white px-5 py-6 sm:px-8">
     <Logo />
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
       <h1 className="text-balance text-[2.6rem] leading-[1.05]">{title}</h1>
@@ -90,6 +90,6 @@ export const GoogleButton = ({ onClick }: { onClick: () => void }) => (
       </svg>
       Continue with Google
     </button>
-    <p className="my-5 flex items-center gap-4 text-sm text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border">or</p>
+    <p className="my-5 flex items-center gap-4 text-sm text-muted-foreground justify-center">or</p>
   </>
 );

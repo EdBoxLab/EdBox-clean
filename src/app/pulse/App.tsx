@@ -6,7 +6,9 @@ import { ArrowLeft, Code, GraduationCap, NotebookPen, Pencil, Plus, SquarePen } 
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Board } from './components/Board';
 import { Conversation } from './components/Conversation';
+import { Welcome } from './components/Welcome';
 import SkillPickerModal from './components/Widgets/SkillPickerModal';
+import styles from './pulse.module.css';
 import { WindowType } from './types';
 import { usePulse } from './usePulse';
 
@@ -26,31 +28,49 @@ const App = () => {
     setView(pulse.boards.length ? 'board' : 'chat');
   }, [pulse.boards.length]);
 
+  const picker = isPicking && (
+    <SkillPickerModal
+      onClose={() => setIsPicking(false)}
+      onOpenWidget={(type, data) => { pulse.openBoard(type, data); setIsPicking(false); }}
+    />
+  );
+
+  if (!hasBoard && !pulse.messages.length && !pulse.isThinking) {
+    return (
+      <>
+        <Welcome
+          isThinking={pulse.isThinking}
+          live={pulse.live}
+          onAsk={pulse.ask}
+          onToggleLive={pulse.toggleLive}
+          onOpenTool={(type, label) => pulse.openBoard(type, {}, label)}
+          onPickCourse={() => setIsPicking(true)}
+        />
+        {picker}
+      </>
+    );
+  }
+
   return (
-    <div className="flex h-dvh flex-col">
-      <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-card px-2 sm:px-4">
-        <Link href="/dashboard" className="flex h-10 items-center gap-2 rounded-lg px-2.5 text-[15px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground">
-          <ArrowLeft size={18} aria-hidden /> Home
+    <div className={styles.room}>
+      <header className="flex items-center justify-between gap-2 px-[clamp(8px,1.6vw,28px)] py-3">
+        <Link href="/dashboard" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
+          <ArrowLeft size={20} aria-hidden /> <span className="max-sm:sr-only">My island</span>
         </Link>
 
         {hasBoard && (
-          <div className="mx-auto flex rounded-xl bg-muted p-1 md:hidden">
+          <div role="group" aria-label="What to show" className="flex rounded-[28px_23px_30px_25px] bg-accent p-1 md:hidden">
             {(['chat', 'board'] as const).map((option) => (
-              <button
-                key={option}
-                onClick={() => setView(option)}
-                aria-pressed={view === option}
-                className={`h-9 rounded-lg px-4 text-sm font-semibold ${view === option ? 'bg-card shadow-sm' : 'text-muted-foreground'}`}
-              >
-                {option === 'chat' ? 'Chat' : 'Lesson'}
+              <button key={option} onClick={() => setView(option)} aria-pressed={view === option} className="h-9 rounded-[22px_18px_24px_19px] px-4 font-semibold aria-pressed:bg-foreground aria-pressed:text-white">
+                {option === 'chat' ? 'Genie' : 'Lesson'}
               </button>
             ))}
           </div>
         )}
 
-        <div className={`${hasBoard ? 'md:ml-auto' : 'ml-auto'} flex gap-1`}>
+        <div className="flex">
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex h-10 items-center gap-2 rounded-lg px-2.5 text-[15px] font-medium transition-colors hover:bg-muted" aria-label="Open a tool">
+            <DropdownMenuTrigger className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white" aria-label="Open a tool">
               <Plus size={18} aria-hidden /> <span className="hidden sm:inline">Open a tool</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52 rounded-xl p-1.5">
@@ -64,46 +84,29 @@ const App = () => {
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
-          {(hasBoard || pulse.messages.length > 0) && (
-            <button onClick={pulse.startOver} aria-label="New lesson" className="flex h-10 items-center gap-2 rounded-lg px-2.5 text-[15px] font-medium transition-colors hover:bg-muted">
-              <SquarePen size={18} aria-hidden /> <span className="hidden sm:inline">New lesson</span>
-            </button>
-          )}
+          <button onClick={pulse.startOver} aria-label="Start something new" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
+            <SquarePen size={18} aria-hidden /> <span className="hidden sm:inline">Start something new</span>
+          </button>
         </div>
       </header>
 
-      <main className="flex min-h-0 flex-1">
-        <section aria-label="Chat with Genie" className={`min-w-0 ${hasBoard ? `w-full border-r border-border md:block md:w-[380px] md:shrink-0 xl:w-[430px] ${view === 'chat' ? '' : 'hidden'}` : 'flex-1'}`}>
-          <Conversation
-            messages={pulse.messages}
-            isThinking={pulse.isThinking}
-            live={pulse.live}
-            hasBoard={hasBoard}
-            onAsk={pulse.ask}
-            onToggleLive={pulse.toggleLive}
-          />
+      <main className={`${styles.desk} ${hasBoard ? styles.split : ''} ${view === 'board' ? styles.reading : ''}`}>
+        <section aria-label="Chat with Genie" className={styles.talk}>
+          <Conversation messages={pulse.messages} isThinking={pulse.isThinking} live={pulse.live} onAsk={pulse.ask} onToggleLive={pulse.toggleLive} />
         </section>
         {hasBoard && (
-          <section aria-label="Lesson" className={`min-w-0 flex-1 animate-in fade-in duration-300 md:block ${view === 'board' ? '' : 'hidden'}`}>
-            <Board
-              boards={pulse.boards}
-              activeId={pulse.activeId}
-              onSelect={pulse.selectBoard}
-              onClose={pulse.closeBoard}
-              onUpdate={pulse.updateBoard}
-              onRunCode={pulse.runCode}
-              onAsk={pulse.ask}
-            />
-          </section>
+          <Board
+            boards={pulse.boards}
+            activeId={pulse.activeId}
+            onSelect={pulse.selectBoard}
+            onClose={pulse.closeBoard}
+            onUpdate={pulse.updateBoard}
+            onRunCode={pulse.runCode}
+            onAsk={pulse.ask}
+          />
         )}
       </main>
-
-      {isPicking && (
-        <SkillPickerModal
-          onClose={() => setIsPicking(false)}
-          onOpenWidget={(type, data) => { pulse.openBoard(type, data); setIsPicking(false); }}
-        />
-      )}
+      {picker}
     </div>
   );
 };

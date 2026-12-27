@@ -16,7 +16,7 @@ export const WeekStreak = () => {
   }, [checkIn, fetchStreakXP]);
 
   return (
-    <section aria-label="Your week" className={`rounded-2xl border border-border bg-card p-5 transition-opacity ${loading ? 'opacity-50' : ''}`}>
+    <section aria-label="Your week" className={`rounded-[28px_23px_30px_25px] bg-card p-5 transition-opacity ${loading ? 'opacity-50' : ''}`}>
       <div className="flex items-baseline justify-between gap-4">
         <p className="text-lg font-semibold">{streak.current === 1 ? '1 day' : `${streak.current} days`} in a row</p>
         <p className="text-sm tabular-nums text-muted-foreground">Level {xp.level}, {xp.total} XP</p>
@@ -28,7 +28,7 @@ export const WeekStreak = () => {
             <li key={DAY_NAMES[index]} aria-label={`${DAY_NAMES[index]}${isDone ? ', studied' : ''}`} className="flex flex-col items-center gap-2">
               <span className={`flex h-9 w-9 items-center justify-center rounded-full ${isDone
                 ? 'bg-primary text-primary-foreground'
-                : index === today ? 'border-2 border-primary' : 'bg-muted'}`}
+                : index === today ? 'bg-accent' : 'bg-white'}`}
               >
                 {isDone && <Check size={18} strokeWidth={3} aria-hidden />}
               </span>

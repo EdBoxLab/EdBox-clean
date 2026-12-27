@@ -14,7 +14,7 @@ import { supabase } from '../lib/supabase/client';
 import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import { Button } from './ui/button';
 import { useRouter } from 'next/navigation';
-import { Share2, Copy, Check, HelpCircle } from 'lucide-react';
+import { Share2, Copy, Check } from 'lucide-react';
 
 type User = Awaited<ReturnType<typeof supabase.auth.getUser>>['data']['user'];
 
@@ -116,10 +116,6 @@ type User = Awaited<ReturnType<typeof supabase.auth.getUser>>['data']['user'];
           </DropdownMenuItem>
             <DropdownMenuItem onClick={() => router.push('/settings')} className="text-muted-foreground focus:bg-accent focus:text-foreground">
               Settings
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => window.dispatchEvent(new CustomEvent('restart-tour'))} className="text-muted-foreground focus:bg-accent focus:text-foreground">
-              <HelpCircle className="w-4 h-4 mr-2" />
-              App Tour
             </DropdownMenuItem>
 
           <DropdownMenuSeparator className="bg-border" />

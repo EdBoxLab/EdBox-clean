@@ -228,7 +228,7 @@ export const Story = () => {
           <h2>Every subject grows its own tree.</h2>
           <p>Leave one too long and it gets thirsty. Two minutes of remembering brings it back.</p>
         </Caption>
-        <Caption from={0.94}>
+        <Caption from={0.94} kind="last">
           <h2>Nobody else’s island looks like yours.</h2>
           <form onSubmit={begin} className={`askbox ${styles.form}`}>
             <input value={question} onChange={(event) => setQuestion(event.target.value)} aria-label="Ask your first question" placeholder="Ask your first question" />

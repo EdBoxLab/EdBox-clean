@@ -1,4 +1,4 @@
-.home { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100svh; align-items: center; overflow: hidden; background: #c0cbc2; padding: 104px clamp(20px, 3.4vw, 64px) 48px; }
+.home { --field: #fff; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-height: 100vh; min-height: 100svh; align-items: center; overflow: hidden; background: #c0cbc2; padding: 104px clamp(20px, 3.4vw, 64px) 48px; }
 .side { position: relative; z-index: 1; width: min(30rem, 37vw); }
 .greeting { font-size: clamp(2.1rem, min(4.7vw, 9.5vh), 4.6rem); line-height: 1.03; }
 .side .label { font-family: inherit; font-size: 1.1rem; font-weight: 580; letter-spacing: 0; }

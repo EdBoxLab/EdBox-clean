@@ -2,7 +2,8 @@
 EdBox is a comprehensive educational platform designed to empower learners with AI-driven tools. It features a note-taking system, an interactive AI assistant (AI Genie), study circles for collaborative learning, skill progression tracking, and social features for creators and students.
 
 ## Tech Stack
-- **Framework**: Next.js 15+ (App Router)
+- **Frontend**: Next.js 16 (App Router)
+- **Backend**: Go in `backend/`, standard library only. Lessons live there now; other API routes in `src/app/api` move over one area at a time
 - **Database & Auth**: Supabase (PostgreSQL, Auth, Storage)
 - **Styling**: Tailwind CSS
 - **AI Models**: Google Gemini, Groq (Llama), 

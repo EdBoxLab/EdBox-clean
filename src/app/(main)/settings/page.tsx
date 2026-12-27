@@ -559,7 +559,6 @@ import { motion, AnimatePresence } from 'framer-motion';
                         variant={preferences?.onboarded ? "default" : "outline"}
                         onClick={() => {
                           updatePreferences({ onboarded: false });
-                          window.dispatchEvent(new CustomEvent('restart-tour'));
                         }}
                       >
                         {preferences?.onboarded ? 'Completed' : 'Restart Onboarding'}

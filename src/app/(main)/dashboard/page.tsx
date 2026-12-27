@@ -84,7 +84,7 @@ const Dashboard = () => {
                 <input value={question} onChange={(event) => setQuestion(event.target.value)} aria-label="What’s on your mind?" placeholder="Ask anything" maxLength={600} />
                 <button className="btn btn-fill">Teach me</button>
               </form>
-              <Link href="/tools/study-kit" className="mt-3 inline-block py-2 font-semibold underline decoration-1 underline-offset-4 hover:text-genie">Or add your class notes</Link>
+              <Link href="/tools/study-kit" className="mt-3 inline-block py-2 font-semibold text-genie transition-colors hover:text-foreground">Or add your class notes</Link>
 
               {status === 'error' && <p role="alert" className="mt-5">We couldn’t load your island. Refresh to try again.</p>}
 
@@ -93,7 +93,7 @@ const Dashboard = () => {
                   <h2 className={styles.label}>Carry on with</h2>
                   <ul>
                     {unfinished.slice(0, 3).map(({ id, title, step }) => (
-                      <li key={id} className="border-b-[1.5px] border-foreground/20">
+                      <li key={id}>
                         <Link href={`/learn/${id}`} className="flex items-baseline justify-between gap-4 py-3 hover:text-genie">
                           <span className="font-semibold">{title}</span>
                           <span className="shrink-0 text-[15px] text-muted-foreground">Part {step + 1}</span>
@@ -109,7 +109,7 @@ const Dashboard = () => {
                   <h2 className={styles.label}>Also growing</h2>
                   <div className="mt-2 flex flex-wrap gap-x-5">
                     {others.map(({ subject, thirsty }) => (
-                      <button key={subject} onClick={() => setSelected(subject)} className="py-2 font-semibold underline decoration-1 underline-offset-4 hover:text-genie">{subject}{thirsty ? ' (thirsty)' : ''}</button>
+                      <button key={subject} onClick={() => setSelected(subject)} className="py-2 font-semibold text-genie transition-colors hover:text-foreground">{subject}{thirsty ? ' (thirsty)' : ''}</button>
                     ))}
                   </div>
                 </div>

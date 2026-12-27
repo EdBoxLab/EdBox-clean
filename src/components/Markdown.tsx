@@ -24,11 +24,11 @@ const Diagram = ({ chart }: { chart: string }) => {
   }, [chart, id]);
 
   if (failed) return <pre className="overflow-x-auto rounded-xl bg-muted p-4 text-sm">{chart}</pre>;
-  return <div className="my-6 flex min-h-24 justify-center overflow-x-auto rounded-xl border border-border bg-white p-5" dangerouslySetInnerHTML={{ __html: svg ?? '' }} />;
+  return <div className="my-6 flex min-h-24 justify-center overflow-x-auto rounded-2xl bg-muted p-5" dangerouslySetInnerHTML={{ __html: svg ?? '' }} />;
 };
 
 export const Markdown = ({ children, className = '' }: { children: string; className?: string }) => (
-  <div className={`prose prose-slate max-w-none prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-primary prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-pre:bg-[#0f172a] [&_pre_code]:bg-transparent [&_pre_code]:p-0 ${className}`}>
+  <div className={`ink-prose prose max-w-none prose-a:text-primary prose-code:rounded prose-code:bg-muted prose-code:px-1.5 prose-code:py-0.5 prose-code:font-medium prose-code:before:content-none prose-code:after:content-none prose-pre:rounded-xl prose-pre:bg-[#123f3b] [&_pre_code]:bg-transparent [&_pre_code]:p-0 ${className}`}>
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}
       rehypePlugins={[rehypeKatex]}

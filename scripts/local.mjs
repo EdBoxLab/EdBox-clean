@@ -11,7 +11,7 @@ import { vector } from '@electric-sql/pglite-pgvector';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
 
 const HOST = '127.0.0.1';
-const PORTS = { app: 3000, api: 54321, rest: 54330, db: 54329 };
+const PORTS = { app: 3000, api: 54321, rest: 54330, db: 54329, backend: 8787 };
 const HOME = path.resolve('.local');
 const DEV_USER = { email: 'dev@edbox.local', password: 'edbox-local' };
 const POSTGREST = {
@@ -308,6 +308,23 @@ const createApi = ({ tokens, serviceKey }) => {
   return { server, createUser };
 };
 
+const startBackend = async (env) => {
+  const binary = path.join(HOME, process.platform === 'win32' ? 'backend.exe' : 'backend');
+  console.log('Building the Go backend...');
+  try {
+    execFileSync('go', ['build', '-o', binary, '.'], { cwd: path.resolve('backend'), stdio: 'inherit' });
+  } catch (error) {
+    throw new Error(error.code === 'ENOENT' ? 'EdBox needs Go 1.25 or newer: https://go.dev/dl' : 'The Go backend did not build. See above.');
+  }
+  children.push(spawn(binary, [], { stdio: 'inherit', env: { ...process.env, ...env, APP_ENV: 'development', PORT: String(PORTS.backend) } }));
+  for (let attempt = 0; attempt < 40; attempt++) {
+    const response = await fetch(`http://${HOST}:${PORTS.backend}/healthz`).catch(() => null);
+    if (response?.ok) return;
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  throw new Error('The Go backend did not start.');
+};
+
 const main = async () => {
   for (const port of Object.values(PORTS)) {
     if (!await isPortFree(port)) throw new Error(`Port ${port} is busy. Close whatever is using it and try again.`);
@@ -330,19 +347,21 @@ const main = async () => {
     if (error.code !== '23505') throw error;
   });
 
+  const env = {
+    LOCAL_AI: 'claude',
+    NEXT_PUBLIC_APP_URL: `http://localhost:${PORTS.app}`,
+    NEXT_PUBLIC_SUPABASE_URL: `http://${HOST}:${PORTS.api}`,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey,
+    SUPABASE_SERVICE_ROLE_KEY: serviceKey,
+  };
+  await startBackend(env);
+
   execFileSync(process.execPath, ['scripts/build-widget-runtime.mjs'], { stdio: 'inherit' });
   console.log(`\n  EdBox: http://localhost:${PORTS.app}\n  Login: ${DEV_USER.email} / ${DEV_USER.password}\n  AI:    your Claude Code login\n`);
 
   const app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '--turbo', '-H', 'localhost', '-p', String(PORTS.app)], {
     stdio: 'inherit',
-    env: {
-      ...process.env,
-      LOCAL_AI: 'claude',
-      NEXT_PUBLIC_APP_URL: `http://localhost:${PORTS.app}`,
-      NEXT_PUBLIC_SUPABASE_URL: `http://${HOST}:${PORTS.api}`,
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey,
-      SUPABASE_SERVICE_ROLE_KEY: serviceKey,
-    },
+    env: { ...process.env, ...env, BACKEND_URL: `http://${HOST}:${PORTS.backend}` },
   });
   children.push(app);
 

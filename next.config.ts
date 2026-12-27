@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 import path from "path";
 
+const BACKEND_URL = (process.env.BACKEND_URL || "http://127.0.0.1:8787").replace(/\/$/, "");
+
 const nextConfig: NextConfig = {
   // MOVED: React Compiler is now a top-level option in Next.js 16
   // We cast to any to avoid type errors if your @types/next package lags behind the runtime
@@ -10,9 +12,13 @@ const nextConfig: NextConfig = {
 
   devIndicators: false,
 
+  experimental: { proxyTimeout: 5 * 60 * 1000 },
+
   // PostHog reverse proxy configuration
   async rewrites() {
     return [
+      { source: "/api/lessons", destination: `${BACKEND_URL}/api/lessons` },
+      { source: "/api/lessons/:path*", destination: `${BACKEND_URL}/api/lessons/:path*` },
       {
         source: "/ingest/static/:path*",
         destination: "https://us-assets.i.posthog.com/static/:path*",

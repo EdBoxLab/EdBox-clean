@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Eraser, Pencil, Trash2 } from 'lucide-react';
 import { Markdown } from '@/components/Markdown';
+import styles from '../../pulse.module.css';
 
 interface SmartBoardProps {
   data?: { content?: string; imageData?: string; action?: 'clear' | 'write'; [key: string]: any };
   onUpdate?: (data: Record<string, any>) => void;
 }
 
-const INKS = ['#0f172a', '#2563eb', '#dc2626', '#16a34a'];
+const INKS = ['#123f3b', '#2f7f73', '#c24a33', '#3f7fae'];
 
 const SmartBoard = ({ data = {}, onUpdate }: SmartBoardProps) => {
   const { content = '', imageData, action } = data;
@@ -87,7 +88,7 @@ const SmartBoard = ({ data = {}, onUpdate }: SmartBoardProps) => {
   return (
     <div className="relative min-h-full">
       <div className="sticky top-3 z-20 flex h-0 justify-end pr-3">
-        <div className="flex h-11 items-center gap-1 rounded-xl border border-border bg-card p-1 shadow-sm">
+        <div className="flex h-12 items-center gap-1 rounded-[28px_23px_30px_25px] bg-accent p-1">
           {isDrawing && (
             <>
               {INKS.map((color) => (
@@ -99,14 +100,14 @@ const SmartBoard = ({ data = {}, onUpdate }: SmartBoardProps) => {
               <button onClick={clearInk} aria-label="Clear drawing" className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive"><Trash2 size={18} aria-hidden /></button>
             </>
           )}
-          <button onClick={() => setTool(isDrawing ? 'read' : 'pen')} className="flex h-9 items-center gap-2 rounded-lg px-3 text-sm font-semibold hover:bg-muted">
+          <button onClick={() => setTool(isDrawing ? 'read' : 'pen')} className="flex h-9 items-center gap-2 rounded-[22px_18px_24px_19px] px-3 font-semibold hover:bg-accent">
             {isDrawing ? 'Done' : <><Pencil size={16} aria-hidden /> Draw</>}
           </button>
         </div>
       </div>
 
-      <div ref={pageRef} className="relative min-h-[70vh] px-5 pb-20 pt-16 sm:px-10">
-        <div className="mx-auto max-w-[68ch]"><Markdown className="sm:prose-lg">{content}</Markdown></div>
+      <div ref={pageRef} className="relative min-h-[70vh] px-[clamp(20px,5vw,72px)] pb-20 pt-20 lg:pt-14">
+        <div className={`max-w-[66ch] ${styles.sheet}`}><Markdown>{content}</Markdown></div>
         <canvas
           ref={canvasRef}
           onPointerDown={(event) => draw(event, true)}

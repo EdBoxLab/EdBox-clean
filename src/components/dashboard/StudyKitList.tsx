@@ -52,7 +52,7 @@ export const StudyKitList = ({ kits, status, onDelete }: StudyKitListProps) => {
 
       {failed && <p role="alert" className="mt-3 text-sm text-destructive">That study kit wasn&apos;t deleted. Try again.</p>}
 
-      <ul className="mt-2 divide-y divide-border">
+      <ul className="mt-2">
         {rest.slice(0, 6).map((kit) => (
           <li key={kit.id} className="group flex items-center gap-2">
             <Link href={`/tools/study-kit?id=${kit.id}`} className="min-w-0 flex-1 rounded-lg py-3.5 pl-1">

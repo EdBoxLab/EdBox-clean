@@ -3,6 +3,7 @@
 import dynamic from 'next/dynamic';
 import { X } from 'lucide-react';
 import { type PulseWindow, WindowType } from '../types';
+import styles from '../pulse.module.css';
 import SmartBoard from './Widgets/SmartBoard';
 
 const Loading = () => <div className="m-6 h-40 animate-pulse rounded-2xl bg-muted" />;
@@ -70,23 +71,18 @@ export const Board = ({ boards, activeId, onSelect, onClose, ...actions }: Board
   const active = boards.find(({ id }) => id === activeId);
 
   return (
-    <div className="flex h-full flex-col bg-card">
-      <div role="tablist" aria-label="Lesson boards" className="flex shrink-0 gap-1 overflow-x-auto border-b border-border px-3 no-scrollbar">
-        {boards.map(({ id, title }) => {
-          const isActive = id === activeId;
-          return (
-            <div key={id} className={`flex shrink-0 items-center border-b-2 ${isActive ? 'border-foreground' : 'border-transparent text-muted-foreground'}`}>
-              <button role="tab" aria-selected={isActive} onClick={() => onSelect(id)} className="h-12 max-w-48 truncate pl-3 pr-1 text-[15px] font-medium">{title}</button>
-              <button onClick={() => onClose(id)} aria-label={`Close ${title}`} className="flex h-8 w-8 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-foreground">
-                <X size={15} aria-hidden />
-              </button>
-            </div>
-          );
-        })}
+    <section aria-label="Lesson" className={styles.stack}>
+      <div role="tablist" aria-label="Pages" className={styles.tabs}>
+        {boards.map(({ id, title }) => (
+          <div key={id} className={`${styles.tab} ${id === activeId ? styles.on : ''}`}>
+            <button role="tab" aria-selected={id === activeId} onClick={() => onSelect(id)} className="h-11 max-w-52 truncate pl-4 pr-1 font-semibold">{title}</button>
+            <button onClick={() => onClose(id)} aria-label={`Close ${title}`} className="mr-1.5 grid h-8 w-8 place-items-center rounded-full hover:bg-accent"><X size={15} aria-hidden /></button>
+          </div>
+        ))}
       </div>
-      <div role="tabpanel" className="min-h-0 flex-1 overflow-auto">
-        {active && <Content key={active.id} board={active} {...actions} />}
+      <div role="tabpanel" key={active?.id} className={styles.paper}>
+        {active && <Content board={active} {...actions} />}
       </div>
-    </div>
+    </section>
   );
 };

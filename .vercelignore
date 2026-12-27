@@ -8,3 +8,4 @@ coverage
 .idea
 scripts/load-test.js
 studio
+backend

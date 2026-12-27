@@ -2,8 +2,8 @@
 .grown { opacity: 1; }
 .spot { position: absolute; translate: -50% -50%; border-radius: 50%; cursor: pointer; }
 .spot svg { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: visible; }
-.spot path { fill: none; stroke: var(--foreground); stroke-width: 2.2px; stroke-linecap: round; opacity: 0; transition: opacity 0.25s; }
-.spot:is(:hover, :focus-visible, [aria-pressed='true']) path { opacity: 1; }
+.spot path { fill: #fff; filter: blur(7px); opacity: 0; transition: opacity 0.25s; }
+.spot:is(:hover, :focus-visible, [aria-pressed='true']) path { opacity: 0.34; }
 .tag { position: absolute; width: max-content; max-width: 210px; font: 400 calc(2.1rem * max(1, var(--unit) * 0.76)) / 0.92 var(--font-pen), cursive; pointer-events: none; }
 .tag small { display: block; margin-top: 4px; font: 500 calc(0.86rem * max(1, var(--unit) * 0.8)) / 1.15 var(--font-primary), sans-serif; color: var(--muted-foreground); }
 .right { max-width: 150px; }

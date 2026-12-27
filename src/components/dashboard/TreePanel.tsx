@@ -55,13 +55,13 @@ const Review = ({ lesson, subject, onWater }: { lesson: LessonSummary; subject: 
           <p className="mt-4 font-semibold">{quiz.question}</p>
           <div className="mt-3 grid gap-2">
             {quiz.options.map((option, index) => (
-              <button key={option.text} onClick={() => pick(index)} disabled={choice?.correct} aria-pressed={picked === index} className="btn justify-start text-left aria-pressed:bg-accent disabled:opacity-100">{option.text}</button>
+              <button key={option.text} onClick={() => pick(index)} disabled={choice?.correct} aria-pressed={picked === index} className="btn justify-start text-left aria-pressed:bg-foreground aria-pressed:text-white disabled:opacity-100">{option.text}</button>
             ))}
           </div>
         </>
       )}
       <p ref={replyRef} role="status" className="mt-4 scroll-mb-24 text-lg leading-snug">{failed ? 'That didn’t work. Check your connection and try again.' : choice?.reply ?? (quiz ? '' : 'Finding your question')}</p>
-      {choice && !choice.correct && <Link href={`/learn/${lesson.id}`} className="mt-3 inline-block py-1 font-semibold underline underline-offset-4">See the lesson again</Link>}
+      {choice && !choice.correct && <Link href={`/learn/${lesson.id}`} className="mt-3 inline-block py-1 font-semibold">See the lesson again</Link>}
     </>
   );
 };
@@ -72,7 +72,7 @@ export const TreePanel = ({ tree, onBack, onWater }: TreePanelProps) => {
 
   return (
     <section>
-      <button onClick={onBack} className="mb-3 flex h-11 items-center gap-2 font-semibold hover:text-genie"><ArrowLeft size={19} aria-hidden /> Back to the island</button>
+      <button onClick={onBack} className="mb-3 flex h-11 items-center gap-2 font-semibold text-genie transition-colors hover:text-foreground"><ArrowLeft size={19} aria-hidden /> Back to the island</button>
       {review && (
         <Review
           lesson={review}
@@ -89,7 +89,7 @@ export const TreePanel = ({ tree, onBack, onWater }: TreePanelProps) => {
           {!review && <h1 className="text-[clamp(2.2rem,4.2vw,3.8rem)] leading-none">{tree.subject}</h1>}
           <ul className="mt-5">
             {tree.lessons.map((lesson) => (
-              <li key={lesson.id} className="border-b-[1.5px] border-foreground/20">
+              <li key={lesson.id}>
                 <Link href={`/learn/${lesson.id}`} className="flex items-baseline justify-between gap-4 py-3 hover:text-genie">
                   <span className="font-semibold">{lesson.title}</span>
                   <span className="shrink-0 text-[15px] text-muted-foreground">{daysUntended(lesson) >= THIRST_DAYS ? 'Thirsty' : describeAge(daysUntended(lesson))}</span>

@@ -137,29 +137,29 @@
   color-scheme: light;
   --background: #ffffff;
   --foreground: #123f3b;
-  --card: #ffffff;
+  --card: #edf4f0;
   --card-foreground: #123f3b;
   --popover: #ffffff;
   --popover-foreground: #123f3b;
   --primary: #123f3b;
   --primary-foreground: #ffffff;
   --primary-soft: #d3e4dc;
-  --genie: #2f7f73;
+  --genie: #1a584f;
   --genie-soft: #e6f0eb;
   --secondary: #edf4f0;
   --secondary-foreground: #123f3b;
-  --muted: #edf4f0;
+  --muted: #e4ede7;
   --muted-foreground: #46635f;
   --accent: #d3e4dc;
   --accent-foreground: #123f3b;
   --destructive: #b23c26;
-  --border: #cfded6;
-  --input: #8fb0a5;
+  --border: transparent;
+  --input: transparent;
   --ring: #c24a33;
   --radius: 1rem;
   --sidebar: #ffffff;
   --sidebar-foreground: #123f3b;
-  --sidebar-border: #cfded6;
+  --sidebar-border: transparent;
 }
 
 .desk {
@@ -173,6 +173,26 @@
   font-weight: 400;
   letter-spacing: -0.03em;
   text-wrap: balance;
+}
+
+:root:has(.desk), :root:has(.desk) * { scrollbar-width: none; }
+:root:has(.desk)::-webkit-scrollbar, :root:has(.desk) *::-webkit-scrollbar { display: none; }
+
+.desk :is(input:not([type='range'], [type='checkbox'], [type='radio']), textarea, select) { background-color: #e4ede7; border-color: transparent; }
+.desk .askbox :is(input, textarea) { background: none; }
+
+.ink-prose.prose {
+  --tw-prose-body: var(--foreground);
+  --tw-prose-headings: var(--foreground);
+  --tw-prose-bold: var(--foreground);
+  --tw-prose-links: var(--genie);
+  --tw-prose-code: var(--foreground);
+  --tw-prose-bullets: var(--genie);
+  --tw-prose-counters: var(--genie);
+  --tw-prose-quotes: var(--foreground);
+  --tw-prose-hr: var(--border);
+  --tw-prose-th-borders: var(--foreground);
+  --tw-prose-td-borders: var(--border);
 }
 
 @layer components {
@@ -189,12 +209,12 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.6rem 1.5rem;
-  border: 2px solid var(--foreground);
   border-radius: var(--wobble);
+  background: var(--accent);
   font-weight: 580;
   transition: background-color 0.2s, color 0.2s;
 }
-.btn:hover { background: var(--accent); }
+.btn:hover { background: #bfd6cb; }
 .btn:disabled { opacity: 0.55; }
 .btn-fill { background: var(--foreground); color: #fff; }
 .btn-fill:hover { background: var(--genie); }
@@ -203,8 +223,7 @@
   display: flex;
   align-items: center;
   padding: 0.35rem;
-  background: #fff;
-  border: 2px solid var(--foreground);
+  background: var(--field, #e4ede7);
   border-radius: 34px 28px 36px 30px;
 }
 .askbox:focus-within { box-shadow: 0 0 0 5px #8fc6b4; }

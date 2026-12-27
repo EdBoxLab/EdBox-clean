@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import type { Lesson, Way } from '@/lib/lessons/schema';
+import { runJob } from '@/lib/lessons/stream';
 import { AskGenie } from './AskGenie';
 import { Illustration } from './Illustration';
 import styles from './lesson.module.css';
@@ -13,7 +14,7 @@ import styles from './lesson.module.css';
 const DynamicWidget = dynamic(() => import('@/app/pulse/components/Widgets/DynamicWidget').then((file) => file.DynamicWidget), { ssr: false });
 
 const WAYS: [Way, string][] = [['show', 'Show me'], ['tell', 'Tell me'], ['try', 'Let me try']];
-const link = 'py-2 font-semibold underline decoration-1 underline-offset-[5px] hover:text-genie';
+const link = 'py-2 font-semibold text-genie transition-colors hover:text-foreground';
 
 const save = (id: string, changes: Record<string, unknown>) => fetch(`/api/lessons/${id}`, {
   method: 'PATCH',
@@ -93,11 +94,8 @@ export const LessonView = ({ id }: { id: string }) => {
 
   const build = async (again = false) => {
     setPlay({ isLoading: true });
-    const result = await fetch(`/api/lessons/${id}/play`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ again }),
-    }).then((response) => response.json()).catch(() => ({ error: 'You seem to be offline. Try again when you’re back.' }));
+    const result = await runJob<{ code: string }>(`/api/lessons/${id}/play`, { again })
+      .catch((error: Error) => ({ error: error.message || 'Sign in again to carry on.' }));
     setPlay(result);
   };
 
@@ -126,10 +124,10 @@ export const LessonView = ({ id }: { id: string }) => {
   return (
     <div className="flex h-full flex-col">
       <header className="z-10 flex shrink-0 items-center justify-between gap-3 px-[clamp(12px,3.4vw,44px)] py-3 sm:py-5">
-        <Link href="/dashboard" className="flex h-11 items-center gap-2 font-semibold hover:text-genie">
+        <Link href="/dashboard" className="flex h-11 items-center gap-2 font-semibold text-genie transition-colors hover:text-foreground">
           <ArrowLeft size={20} aria-hidden /> <span className="max-sm:sr-only">My island</span>
         </Link>
-        <div role="group" aria-label="How do you want to learn this?" className="flex rounded-[28px_23px_30px_25px] border-2 border-foreground bg-white p-1">
+        <div role="group" aria-label="How do you want to learn this?" className="flex rounded-[28px_23px_30px_25px] bg-accent p-1">
           {WAYS.map(([value, label]) => (
             <button
               key={value}
@@ -181,7 +179,7 @@ export const LessonView = ({ id }: { id: string }) => {
                       onClick={() => setPicked(index)}
                       disabled={choice?.correct}
                       aria-pressed={picked === index}
-                      className="btn justify-start text-left aria-pressed:bg-accent disabled:opacity-100"
+                      className="btn justify-start text-left aria-pressed:bg-foreground aria-pressed:text-white disabled:opacity-100"
                     >
                       {option.text}
                     </button>

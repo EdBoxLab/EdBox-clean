@@ -8,7 +8,7 @@ export default function LandingPage() {
       <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-[clamp(20px,5vw,96px)] py-4 sm:py-6">
         <Logo />
         <nav className="flex items-center gap-2 font-medium sm:gap-5">
-          <Link href="/login" className="flex h-11 items-center px-2 underline-offset-[6px] hover:underline">Sign in</Link>
+          <Link href="/login" className="flex h-11 items-center px-2">Sign in</Link>
           <Link href="/signup" className="btn btn-fill min-h-11 px-4 py-2 max-[430px]:hidden">Start free</Link>
         </nav>
       </header>

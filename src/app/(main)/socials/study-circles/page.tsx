@@ -25,21 +25,21 @@ const SharedContentCard = ({ content }: { content: any }) => {
   return (
     <div
       onClick={handleClick}
-      className="mt-2 bg-card border border-[#2b2d31] rounded-xl overflow-hidden hover:bg-[#35373c] transition-colors group cursor-pointer max-w-full sm:max-w-sm"
+      className="mt-2 bg-card border border-border rounded-xl overflow-hidden hover:bg-muted transition-colors group cursor-pointer max-w-full sm:max-w-sm"
     >
 
       <div className="flex gap-3 p-3">
-        <div className={`w-12 h-12 rounded-lg flex items-center justify-center shrink-0 ${isCourse ? 'bg-purple-500/10 text-genie' : 'bg-[#5865f2]/10 text-[#5865f2]'}`}>
+        <div className={`w-12 h-12 rounded-lg flex items-center justify-center shrink-0 ${isCourse ? 'bg-purple-500/10 text-genie' : 'bg-primary-soft text-primary'}`}>
           {isCourse ? <GraduationCap className="w-6 h-6" /> : <BookOpen className="w-6 h-6" />}
         </div>
         <div className="min-w-0">
           <h4 className="text-sm font-bold text-foreground truncate">{content.title}</h4>
           <p className="text-xs text-muted-foreground line-clamp-1">{content.description || 'Shared Content'}</p>
           <div className="mt-2 flex items-center gap-2">
-            <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${isCourse ? 'bg-purple-500/20 text-genie' : 'bg-[#5865f2]/20 text-[#5865f2]'}`}>
+            <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${isCourse ? 'bg-purple-500/20 text-genie' : 'bg-primary-soft text-primary'}`}>
               {isCourse ? 'Course' : 'Study Kit'}
             </span>
-            <span className={`text-xs font-bold group-hover:underline ${isCourse ? 'text-genie' : 'text-[#5865f2]'}`}>Tap to Open</span>
+            <span className={`text-xs font-bold group-hover:underline ${isCourse ? 'text-genie' : 'text-primary'}`}>Tap to Open</span>
           </div>
         </div>
       </div>
@@ -71,11 +71,11 @@ const ShareCircleModal = ({ circle, onClose }: { circle: any; onClose: () => voi
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
-      <div className="bg-[#313338] border border-[#1e1f22] rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
-        <div className="p-6 border-b border-[#1e1f22]">
+      <div className="bg-background border border-border rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+        <div className="p-6 border-b border-border">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-bold text-foreground">Share "{circle.name}"</h2>
-            <button onClick={onClose} className="p-2 hover:bg-[#3f4147] rounded-lg transition-colors">
+            <button onClick={onClose} className="p-2 hover:bg-muted rounded-lg transition-colors">
               <X className="w-5 h-5 text-muted-foreground" />
             </button>
           </div>
@@ -83,10 +83,10 @@ const ShareCircleModal = ({ circle, onClose }: { circle: any; onClose: () => voi
         </div>
 
         <div className="p-6 space-y-4">
-          <div className="bg-[#2b2d31] border border-[#1e1f22] rounded-xl p-4 hover:bg-[#35373c] transition-colors">
+          <div className="bg-card border border-border rounded-xl p-4 hover:bg-muted transition-colors">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-full bg-[#5865f2]/10 flex items-center justify-center">
-                <Link className="w-5 h-5 text-[#5865f2]" />
+              <div className="w-10 h-10 rounded-full bg-primary-soft flex items-center justify-center">
+                <Link className="w-5 h-5 text-primary" />
               </div>
               <div>
                 <h3 className="font-bold text-foreground">Share by Link</h3>
@@ -98,13 +98,13 @@ const ShareCircleModal = ({ circle, onClose }: { circle: any; onClose: () => voi
                 type="text"
                 value={shareLink}
                 readOnly
-                className="flex-1 bg-card border border-[#1e1f22] rounded-lg px-3 py-2 text-sm text-foreground truncate outline-none focus:border-[#5865f2]/50"
+                className="flex-1 bg-card border border-border rounded-lg px-3 py-2 text-sm text-foreground truncate outline-none focus:border-primary/50"
               />
               <button
                 onClick={copyLink}
                 className={`px-4 py-2 rounded-lg font-bold text-sm flex items-center gap-2 transition-all ${copiedLink
                   ? 'bg-green-500 text-white'
-                  : 'bg-[#5865f2] hover:bg-[#4752c4] text-white'
+                  : 'bg-primary hover:bg-primary text-white'
                   }`}
               >
                 {copiedLink ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
@@ -113,7 +113,7 @@ const ShareCircleModal = ({ circle, onClose }: { circle: any; onClose: () => voi
             </div>
           </div>
 
-          <div className="bg-[#2b2d31] border border-[#1e1f22] rounded-xl p-4 hover:bg-[#35373c] transition-colors">
+          <div className="bg-card border border-border rounded-xl p-4 hover:bg-muted transition-colors">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center">
                 <Hash className="w-5 h-5 text-genie" />
@@ -124,7 +124,7 @@ const ShareCircleModal = ({ circle, onClose }: { circle: any; onClose: () => voi
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="flex-1 bg-card border border-[#1e1f22] rounded-lg px-4 py-2 text-center">
+              <div className="flex-1 bg-card border border-border rounded-lg px-4 py-2 text-center">
                 <span className="text-2xl font-bold text-genie ">{circle.invite_code}</span>
               </div>
               <button
@@ -141,10 +141,10 @@ const ShareCircleModal = ({ circle, onClose }: { circle: any; onClose: () => voi
           </div>
         </div>
 
-        <div className="p-4 bg-[#2b2d31] border-t border-[#1e1f22]">
+        <div className="p-4 bg-card border-t border-border">
           <button
             onClick={onClose}
-            className="w-full py-3 bg-[#3f4147] hover:bg-[#4e5058] rounded-xl font-bold transition-colors text-foreground"
+            className="w-full py-3 bg-muted hover:bg-muted rounded-xl font-bold transition-colors text-foreground"
           >
             Done
           </button>
@@ -208,13 +208,13 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
   };
 
   return (
-    <div className="min-h-screen bg-[#313338] text-[#dbdee1]">
+    <div className="min-h-screen bg-background text-foreground">
       {/* Sticky Header */}
-      <div className="sticky top-0 z-40 bg-[#313338]/95 border-b border-[#1e1f22]">
+      <div className="sticky top-0 z-40 bg-background border-b border-border">
         <div className="max-w-7xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#5865f2] flex items-center justify-center shadow-lg">
+              <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-lg text-white">
                 {session?.user?.user_metadata?.avatar_url ? (
                   <img src={session.user.user_metadata.avatar_url} alt="" className="w-full h-full rounded-full object-cover" />
                 ) : (
@@ -222,7 +222,7 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
                 )}
               </div>
               <div className="hidden sm:block">
-                <p className="text-xs text-[#949ba4] font-bold ">Student Profile</p>
+                <p className="text-xs text-muted-foreground font-bold ">Student Profile</p>
                 <h2 className="text-foreground text-base font-bold leading-tight">
                   {session?.user?.user_metadata?.full_name || 'Student'} ⚡️
                 </h2>
@@ -231,13 +231,13 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
 
             <div className="flex-1 max-w-md mx-6 hidden md:block">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#949ba4]" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <input
                   type="text"
                   placeholder="Find a circle..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-card border border-transparent focus:border-[#5865f2]/50 rounded-xl py-2 pl-10 pr-4 text-sm outline-none transition-all"
+                  className="w-full bg-card border border-transparent focus:border-primary/50 rounded-xl py-2 pl-10 pr-4 text-sm outline-none transition-all"
                 />
               </div>
             </div>
@@ -245,13 +245,13 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowJoinModal(true)}
-                className="flex items-center gap-2 bg-[#35373c] hover:bg-[#3f4147] text-foreground px-4 py-2 rounded-xl transition-all font-bold text-sm border border-transparent">
+                className="flex items-center gap-2 bg-muted hover:bg-muted text-foreground px-4 py-2 rounded-xl transition-all font-bold text-sm border border-transparent">
                 <UserPlus className="w-4 h-4" />
                 Join
               </button>
               <button
                 onClick={onNewCircle}
-                className="flex items-center gap-2 bg-[#5865f2] hover:bg-[#4752c4] text-foreground px-4 py-2 rounded-xl transition-all font-bold text-sm shadow-lg shadow-[#5865f2]/20">
+                className="flex items-center gap-2 bg-primary hover:bg-primary text-white px-4 py-2 rounded-xl transition-all font-bold text-sm shadow-lg ">
                 <Plus className="w-4 h-4" />
                 Create
               </button>
@@ -264,30 +264,30 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
         {/* Live Rooms - Simplified */}
         <section className="mb-12">
           <div className="flex items-center gap-3 mb-6">
-            <h2 className="text-sm font-bold text-[#949ba4]">Live Rooms</h2>
+            <h2 className="text-sm font-bold text-muted-foreground">Live Rooms</h2>
             <div className="h-px flex-1 bg-card" />
           </div>
           <div className="flex overflow-x-auto gap-6 pb-4 no-scrollbar">
             <button
               onClick={onNewCircle}
               className="flex flex-col items-center gap-3 group">
-              <div className="w-16 h-16 rounded-2xl border-2 border-dashed border-[#4e5058] flex items-center justify-center bg-[#2b2d31] group-hover:bg-[#35373c] group-hover:border-[#5865f2]/50 transition-all">
-                <Plus className="w-6 h-6 text-[#949ba4] group-hover:text-[#5865f2]" />
+              <div className="w-16 h-16 rounded-2xl border-2 border-dashed border-border flex items-center justify-center bg-card group-hover:bg-muted group-hover:border-primary/50 transition-all">
+                <Plus className="w-6 h-6 text-muted-foreground group-hover:text-primary" />
               </div>
-              <p className="text-[#949ba4] text-xs font-bold group-hover:text-foreground tracking-tighter">New Room</p>
+              <p className="text-muted-foreground text-xs font-bold group-hover:text-foreground tracking-tighter">New Room</p>
             </button>
             {filteredCircles.slice(0, 8).map((circle: any) => (
               <div
                 key={circle.id}
                 onClick={() => onSelectCircle(circle)}
                 className="flex flex-col items-center gap-3 group cursor-pointer">
-                <div className="relative w-16 h-16 rounded-2xl bg-[#5865f2] flex items-center justify-center text-2xl font-bold text-foreground shadow-lg group-hover:scale-105 transition-all">
+                <div className="relative w-16 h-16 rounded-2xl bg-primary flex items-center justify-center text-2xl font-bold text-white shadow-lg group-hover:scale-105 transition-all">
                   {circle.name[0]}
-                  <div className="absolute -top-1 -right-1 bg-[#23a559] text-xs font-bold px-1.5 py-0.5 rounded-full border-2 border-[#313338] text-foreground">
+                  <div className="absolute -top-1 -right-1 bg-green-600 text-xs font-bold px-1.5 py-0.5 rounded-full border-2 border-border text-white">
                     {circle.member_count}
                   </div>
                 </div>
-                <p className="text-[#dbdee1] text-xs font-bold truncate w-20 text-center group-hover:text-foreground tracking-tighter">
+                <p className="text-foreground text-xs font-bold truncate w-20 text-center group-hover:text-foreground tracking-tighter">
                   {circle.name}
                 </p>
               </div>
@@ -298,20 +298,20 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
         {/* Circles Feed - Clean Discord-like Cards */}
         <section>
           <div className="flex items-center gap-3 mb-8">
-            <h2 className="text-sm font-bold text-[#949ba4]">Your Circles</h2>
+            <h2 className="text-sm font-bold text-muted-foreground">Your Circles</h2>
             <div className="h-px flex-1 bg-card" />
           </div>
 
           {filteredCircles.length === 0 ? (
-            <div className="text-center py-20 bg-[#2b2d31] rounded-3xl border border-[#1e1f22]">
-              <div className="w-20 h-20 bg-[#313338] rounded-full flex items-center justify-center mx-auto mb-6">
-                <Users className="w-10 h-10 text-[#4e5058]" />
+            <div className="text-center py-20 bg-card rounded-3xl border border-border">
+              <div className="w-20 h-20 bg-background rounded-full flex items-center justify-center mx-auto mb-6">
+                <Users className="w-10 h-10 text-muted-foreground" />
               </div>
               <h3 className="text-xl font-bold text-foreground mb-2">Join the Community</h3>
-              <p className="text-[#949ba4] mb-8 max-w-sm mx-auto">Discover study circles or create your own to start collaborating with peers.</p>
+              <p className="text-muted-foreground mb-8 max-w-sm mx-auto">Discover study circles or create your own to start collaborating with peers.</p>
               <button
                 onClick={onNewCircle}
-                className="bg-[#5865f2] hover:bg-[#4752c4] text-foreground px-8 py-3 rounded-xl font-bold transition-all">
+                className="bg-primary hover:bg-primary text-white px-8 py-3 rounded-xl font-bold transition-all">
                 Create First Circle
               </button>
             </div>
@@ -320,11 +320,11 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
               {filteredCircles.map((circle: any) => (
                 <div
                   key={circle.id}
-                  className="bg-[#2b2d31] rounded-2xl border border-[#1e1f22] overflow-hidden hover:bg-[#313338] transition-all group flex flex-col h-full shadow-lg hover:border-[#5865f2]/30"
+                  className="bg-card rounded-2xl border border-border overflow-hidden hover:bg-background transition-all group flex flex-col h-full shadow-lg hover:border-primary/30"
                 >
                   <div className="p-6 flex-1">
                     <div className="flex justify-between items-start mb-6">
-                      <div className="w-14 h-14 rounded-2xl bg-card border border-[#2b2d31] flex items-center justify-center text-2xl font-bold text-[#5865f2] group-hover:bg-[#5865f2] group-hover:text-foreground transition-all">
+                      <div className="w-14 h-14 rounded-2xl bg-card border border-border flex items-center justify-center text-2xl font-bold text-primary group-hover:bg-primary group-hover:text-foreground transition-all">
                         {circle.name[0]}
                       </div>
                       <button
@@ -333,7 +333,7 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
                           setSelectedCircleForInvite(circle);
                           setShowInviteModal(true);
                         }}
-                        className="p-2 hover:bg-[#3f4147] rounded-xl text-[#949ba4] hover:text-foreground transition-colors"
+                        className="p-2 hover:bg-muted rounded-xl text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <Share2 className="w-5 h-5" />
                       </button>
@@ -341,17 +341,17 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
 
                     <div className="space-y-2">
                       <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold text-foreground group-hover:text-[#5865f2] transition-colors">{circle.name}</h3>
+                        <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">{circle.name}</h3>
                         {circle.is_member && (
-                          <span className="text-xs font-bold bg-[#23a559]/20 text-[#23a559] px-2 py-0.5 rounded border border-[#23a559]/30">Member</span>
+                          <span className="text-xs font-bold bg-green-600/20 text-green-600 px-2 py-0.5 rounded border border-green-600/30">Member</span>
                         )}
                       </div>
-                      <p className="text-[#949ba4] text-sm line-clamp-2 leading-relaxed">
+                      <p className="text-muted-foreground text-sm line-clamp-2 leading-relaxed">
                         {circle.description || 'Join this study circle to collaborate on projects and share knowledge.'}
                       </p>
                     </div>
 
-                    <div className="mt-6 flex items-center gap-4 text-xs font-bold text-[#4e5058] ">
+                    <div className="mt-6 flex items-center gap-4 text-xs font-bold text-muted-foreground ">
                       <div className="flex items-center gap-1.5">
                         <Users className="w-4 h-4" />
                         <span>{circle.member_count} Members</span>
@@ -363,13 +363,13 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
                     </div>
                   </div>
 
-                  <div className="p-4 bg-card border-t border-[#1e1f22]">
+                  <div className="p-4 bg-card border-t border-border">
                     {circle.is_member ? (
                       <button
                         onClick={() => onSelectCircle(circle)}
-                        className="w-full bg-[#5865f2] hover:bg-[#4752c4] text-foreground py-2.5 rounded-xl font-bold text-sm transition-all"
+                        className="w-full bg-primary hover:bg-primary text-white py-2.5 rounded-xl font-bold text-sm transition-all"
                       >
-                        Launch Circle
+                        Open circle
                       </button>
                     ) : (
                       <button
@@ -377,7 +377,7 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
                           fetch(`/api/study-circles/${circle.id}/members`, { method: 'POST' })
                             .then(() => window.location.reload());
                         }}
-                        className="w-full bg-[#35373c] hover:bg-[#3f4147] text-foreground py-2.5 rounded-xl font-bold text-sm transition-all"
+                        className="w-full bg-muted hover:bg-muted text-foreground py-2.5 rounded-xl font-bold text-sm transition-all"
                       >
                         Join Now
                       </button>
@@ -393,20 +393,20 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
       {/* Join by Code Modal */}
       {showJoinModal && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
-          <div className="bg-[#313338] border border-[#1e1f22] p-8 rounded-3xl max-w-md w-full shadow-2xl">
+          <div className="bg-background border border-border p-8 rounded-3xl max-w-md w-full shadow-2xl">
             <h2 className="text-2xl font-bold mb-2 text-foreground text-center">Join Circle</h2>
-            <p className="text-[#949ba4] text-sm text-center mb-8">Enter the unique 8-character invite code.</p>
+            <p className="text-muted-foreground text-sm text-center mb-8">Enter the unique 8-character invite code.</p>
             <form onSubmit={handleJoinByCode} className="space-y-6">
               <input
                 type="text"
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value.toUpperCase())}
-                className="w-full bg-card border border-[#2b2d31] rounded-2xl px-4 py-4 text-foreground placeholder-[#4e5058] focus:border-[#5865f2] outline-none transition-all text-center text-3xl font-bold "
+                className="w-full bg-card border border-border rounded-2xl px-4 py-4 text-foreground text-muted-foreground focus:border-primary outline-none transition-all text-center text-3xl font-bold "
                 placeholder="INV-CODE"
                 maxLength={8}
                 required
               />
-              {joinError && <p className="text-[#ed4245] text-xs font-bold text-center bg-[#ed4245]/10 py-2 rounded-lg">{joinError}</p>}
+              {joinError && <p className="text-red-600 text-xs font-bold text-center bg-red-600/10 py-2 rounded-lg">{joinError}</p>}
               <div className="flex gap-4">
                 <button
                   type="button"
@@ -415,13 +415,13 @@ const CirclesDashboard = ({ circles, onSelectCircle, onNewCircle, session }: {
                     setInviteCode('');
                     setJoinError('');
                   }}
-                  className="flex-1 bg-[#35373c] hover:bg-[#3f4147] text-foreground py-3.5 rounded-xl font-bold transition-all">
+                  className="flex-1 bg-muted hover:bg-muted text-foreground py-3.5 rounded-xl font-bold transition-all">
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isJoining}
-                  className="flex-1 bg-[#5865f2] hover:bg-[#4752c4] text-foreground py-3.5 rounded-xl font-bold disabled:opacity-50 transition-all shadow-lg shadow-[#5865f2]/20">
+                  className="flex-1 bg-primary hover:bg-primary text-white py-3.5 rounded-xl font-bold disabled:opacity-50 transition-all shadow-lg ">
                   {isJoining ? 'Joining...' : 'Confirm'}
                 </button>
               </div>
@@ -704,7 +704,7 @@ const CircleChat = ({ circle, onBack, session }: {
             newParts.push(
               <span
                 key={mention.id + i}
-                className="bg-[#5865f2]/20 text-[#5865f2] px-1 rounded font-bold cursor-pointer hover:bg-[#5865f2] hover:text-foreground transition-colors"
+                className="bg-primary-soft text-primary px-1 rounded font-bold cursor-pointer hover:bg-primary hover:text-foreground transition-colors"
               >
                 @{mention.name}
               </span>
@@ -718,7 +718,7 @@ const CircleChat = ({ circle, onBack, session }: {
   };
 
   return (
-    <div className="fixed inset-0 bg-[#313338] text-[#dbdee1] flex z-50">
+    <div className="fixed inset-0 bg-background text-foreground flex z-50">
       {/* Mobile Sidebar Overlay */}
       {showMobileSidebar && (
         <div
@@ -729,45 +729,45 @@ const CircleChat = ({ circle, onBack, session }: {
 
       {/* Discord-style Sidebar */}
       <aside className={`
-        fixed md:static inset-y-0 left-0 z-50 w-64 bg-[#2b2d31] flex flex-col border-r border-[#1e1f22] transition-transform duration-300 ease-in-out
+        fixed md:static inset-y-0 left-0 z-50 w-64 bg-card flex flex-col border-r border-border transition-transform duration-300 ease-in-out
         ${showMobileSidebar ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
       `}>
-        <div className="h-14 px-4 flex items-center justify-between border-b border-[#1e1f22] shadow-sm">
+        <div className="h-14 px-4 flex items-center justify-between border-b border-border shadow-sm">
           <div className="flex items-center gap-2">
-            <button onClick={onBack} className="p-1.5 hover:bg-[#3f4147] rounded-lg transition-colors text-muted-foreground hover:text-foreground">
+            <button onClick={onBack} className="p-1.5 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground">
               <ArrowLeft className="w-5 h-5" />
             </button>
             <h2 className="font-bold text-foreground truncate text-sm tracking-wide">{circle.name}</h2>
           </div>
           <button
             onClick={() => setShowMobileSidebar(false)}
-            className="md:hidden p-1.5 hover:bg-[#3f4147] rounded-lg transition-colors text-muted-foreground hover:text-foreground"
+            className="md:hidden p-1.5 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-4 border-b border-[#1e1f22]">
-          <div className="flex items-center gap-2 text-[#949ba4] text-xs font-bold ">
+        <div className="p-4 border-b border-border">
+          <div className="flex items-center gap-2 text-muted-foreground text-xs font-bold ">
             <Hash className="w-4 h-4" />
             <span>general</span>
           </div>
         </div>
 
         <div className="flex-1 overflow-y-auto p-3 custom-scrollbar">
-          <div className="text-xs font-bold text-[#949ba4] px-2 py-3">
+          <div className="text-xs font-bold text-muted-foreground px-2 py-3">
             Online — {members.length}
           </div>
           <div className="space-y-0.5">
             {members.map((member) => (
-              <div key={member.id} className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-[#35373c] cursor-pointer group transition-colors">
+              <div key={member.id} className="flex items-center gap-3 px-2 py-2 rounded-lg hover:bg-muted cursor-pointer group transition-colors">
                 <div className="relative shrink-0">
-                  <div className="w-8 h-8 rounded-full bg-[#5865f2] flex items-center justify-center text-xs font-bold text-foreground shadow-lg group-hover:scale-105 transition-transform">
+                  <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-xs font-bold text-white shadow-lg group-hover:scale-105 transition-transform">
                     {member.full_name?.[0]?.toUpperCase() || '?'}
                   </div>
-                  <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-[#23a559] border-2 border-[#2b2d31] rounded-full"></div>
+                  <div className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-green-600 border-2 border-border rounded-full text-white"></div>
                 </div>
-                <span className="text-sm font-medium text-[#949ba4] group-hover:text-foreground truncate transition-colors">
+                <span className="text-sm font-medium text-muted-foreground group-hover:text-foreground truncate transition-colors">
                   {member.full_name || 'Member'}
                 </span>
               </div>
@@ -775,11 +775,11 @@ const CircleChat = ({ circle, onBack, session }: {
           </div>
         </div>
 
-        <div className="p-4 bg-[#232428] border-t border-[#1e1f22]">
+        <div className="p-4 bg-card border-t border-border">
           <button
             onClick={handleLeaveCircle}
             disabled={isLeaving}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-[#ed4245]/10 hover:bg-[#ed4245] text-[#ed4245] hover:text-foreground rounded-xl font-bold text-sm transition-all disabled:opacity-50 active:scale-[0.98]"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 bg-red-600/10 hover:bg-red-600 text-red-600 hover:text-foreground rounded-xl font-bold text-sm transition-all disabled:opacity-50 active:scale-[0.98]"
           >
             <ArrowLeft className="w-4 h-4 rotate-180" />
             {isLeaving ? 'Leaving...' : 'Leave Circle'}
@@ -788,19 +788,19 @@ const CircleChat = ({ circle, onBack, session }: {
       </aside>
 
       {/* Main Chat Area */}
-      <div className="flex-1 flex flex-col min-w-0 bg-[#313338]">
-        <header className="h-14 px-4 flex items-center justify-between border-b border-[#1e1f22] bg-[#313338]/95 sticky top-0 z-30">
+      <div className="flex-1 flex flex-col min-w-0 bg-background">
+        <header className="h-14 px-4 flex items-center justify-between border-b border-border bg-background sticky top-0 z-30">
           <div className="flex items-center gap-2 min-w-0">
             <button
               onClick={() => setShowMobileSidebar(true)}
-              className="md:hidden p-2 hover:bg-[#3f4147] rounded-lg transition-colors text-muted-foreground hover:text-foreground"
+              className="md:hidden p-2 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground"
             >
               <Menu className="w-6 h-6" />
             </button>
-            <Hash className="w-5 h-5 text-[#80848e] shrink-0" />
+            <Hash className="w-5 h-5 text-muted-foreground shrink-0" />
             <span className="font-bold text-foreground truncate">general</span>
-            <div className="hidden sm:block h-6 w-px bg-[#3f4147] mx-2 shrink-0"></div>
-            <span className="hidden lg:block text-sm text-[#949ba4] truncate font-medium">
+            <div className="hidden sm:block h-6 w-px bg-muted mx-2 shrink-0"></div>
+            <span className="hidden lg:block text-sm text-muted-foreground truncate font-medium">
               {circle.description || 'Study circle chat hub'}
             </span>
           </div>
@@ -808,14 +808,14 @@ const CircleChat = ({ circle, onBack, session }: {
           <div className="flex items-center gap-1 shrink-0">
             <button
               onClick={() => setShowInviteModal(true)}
-              className="p-2 hover:bg-[#3f4147] rounded-lg transition-colors text-[#b5bac1] hover:text-foreground group relative"
+              className="p-2 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground group relative"
               title="Invite Members"
             >
               <UserPlus className="w-5 h-5" />
             </button>
             <button
               onClick={() => setShowMobileSidebar(true)}
-              className="p-2 hover:bg-[#3f4147] rounded-lg transition-colors text-[#b5bac1] hover:text-foreground md:hidden"
+              className="p-2 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground md:hidden"
             >
               <Users className="w-5 h-5" />
             </button>
@@ -825,16 +825,16 @@ const CircleChat = ({ circle, onBack, session }: {
         <main className="flex-1 overflow-y-auto px-2 sm:px-4 py-4 scroll-smooth custom-scrollbar">
           {isLoading ? (
             <div className="flex flex-col items-center justify-center h-full">
-              <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#5865f2] mb-4"></div>
-              <p className="text-[#949ba4] text-xs font-bold ">Syncing Hub...</p>
+              <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-primary mb-4"></div>
+              <p className="text-muted-foreground text-xs font-bold ">Syncing Hub...</p>
             </div>
           ) : messages.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center px-6">
-              <div className="w-24 h-24 rounded-[2rem] bg-[#5865f2] flex items-center justify-center mb-8 shadow-2xl shadow-[#5865f2]/30 rotate-3">
+              <div className="w-24 h-24 rounded-[2rem] bg-primary flex items-center justify-center mb-8 shadow-2xl rotate-3 text-white">
                 <MessageCircle className="w-12 h-12 text-foreground" />
               </div>
               <h3 className="text-3xl sm:text-4xl font-bold text-foreground mb-3 tracking-tight">Welcome to #{circle.name}!</h3>
-              <p className="text-[#949ba4] max-w-sm text-lg leading-relaxed font-medium">
+              <p className="text-muted-foreground max-w-sm text-lg leading-relaxed font-medium">
                 This is the beginning of your study journey. Type a message to start collaborating!
               </p>
             </div>
@@ -850,25 +850,25 @@ const CircleChat = ({ circle, onBack, session }: {
                 return (
                   <div
                     key={msg.id || idx}
-                    className={`group hover:bg-[#2e3035] rounded-lg px-2 sm:px-4 py-1 transition-colors relative ${showHeader ? 'mt-6 pt-2' : ''}`}
+                    className={`group hover:bg-muted rounded-lg px-2 sm:px-4 py-1 transition-colors relative ${showHeader ? 'mt-6 pt-2' : ''}`}
                   >
                     {showHeader ? (
                       <div className="flex items-start gap-3 sm:gap-4">
-                        <div className={`w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center font-bold text-sm shadow-lg transition-transform group-hover:scale-105 ${isAI ? 'bg-primary ' : isUser ? 'bg-[#5865f2]' : 'bg-[#ed4245]'
+                        <div className={`w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center font-bold text-sm shadow-lg transition-transform group-hover:scale-105 ${isAI ? 'bg-primary  text-white' : isUser ? 'bg-primary text-white' : 'bg-red-600 text-white'
                           }`}>
                           {isAI ? <Sparkles className="w-5 h-5 text-foreground" /> : <span className="text-foreground">{msg.username?.[0]?.toUpperCase()}</span>}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <span className={`font-bold text-[15px] hover:underline cursor-pointer ${isUser ? 'text-[#5865f2]' : 'text-[#f2a83d]'}`}>
+                            <span className={`font-bold text-[15px] hover:underline cursor-pointer ${isUser ? 'text-primary' : 'text-amber-600'}`}>
                               {msg.username || 'Anonymous'}
                             </span>
                             {isAI && (
-                              <span className="bg-[#5865f2] text-foreground text-xs px-1.5 py-0.5 rounded font-bold ">
+                              <span className="bg-primary text-white text-xs px-1.5 py-0.5 rounded font-bold ">
                                 BOT
                               </span>
                             )}
-                            <span className="text-xs text-[#949ba4] font-medium">
+                            <span className="text-xs text-muted-foreground font-medium">
                               {new Date(msg.created_at).toLocaleString([], {
                                 month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
                               })}
@@ -877,13 +877,13 @@ const CircleChat = ({ circle, onBack, session }: {
                           {isUser && (
                             <button
                               onClick={() => handleDeleteMessage(msg.id)}
-                              className="absolute top-2 right-2 p-1.5 bg-[#2b2d31] rounded-lg text-[#f23f42] opacity-0 group-hover:opacity-100 hover:bg-[#232428] transition-all shadow-sm"
+                              className="absolute top-2 right-2 p-1.5 bg-card rounded-lg text-red-600 opacity-0 group-hover:opacity-100 hover:bg-card transition-all shadow-sm"
                               title="Delete message"
                             >
                               <Trash className="w-4 h-4" />
                             </button>
                           )}
-                          <div className="text-[#dbdee1] mt-0.5 break-words [overflow-wrap:anywhere] leading-relaxed text-[15px] selection:bg-[#5865f2]/30">
+                          <div className="text-foreground mt-0.5 break-words [overflow-wrap:anywhere] leading-relaxed text-[15px] selection:bg-primary-soft">
 
                             {renderMessageContent(msg.content, msg.mentions)}
                           </div>
@@ -899,7 +899,7 @@ const CircleChat = ({ circle, onBack, session }: {
                     ) : (
                       <div className="flex items-start gap-3 sm:gap-4">
                         <div className="w-10 shrink-0 flex items-center justify-center">
-                          <span className="text-xs text-[#949ba4] opacity-0 group-hover:opacity-100 transition-opacity font-medium select-none">
+                          <span className="text-xs text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity font-medium select-none">
                             {new Date(msg.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false })}
                           </span>
                         </div>
@@ -907,13 +907,13 @@ const CircleChat = ({ circle, onBack, session }: {
                           {isUser && (
                             <button
                               onClick={() => handleDeleteMessage(msg.id)}
-                              className="absolute -top-1 right-2 p-1 bg-[#2b2d31] rounded-lg text-[#f23f42] opacity-0 group-hover:opacity-100 hover:bg-[#232428] transition-all shadow-sm scale-90"
+                              className="absolute -top-1 right-2 p-1 bg-card rounded-lg text-red-600 opacity-0 group-hover:opacity-100 hover:bg-card transition-all shadow-sm scale-90"
                               title="Delete message"
                             >
                               <Trash className="w-3.5 h-3.5" />
                             </button>
                           )}
-                          <div className="text-[#dbdee1] break-words leading-relaxed text-[15px] selection:bg-[#5865f2]/30">
+                          <div className="text-foreground break-words leading-relaxed text-[15px] selection:bg-primary-soft">
                             {renderMessageContent(msg.content, msg.mentions)}
                           </div>
                           {msg.shared_content && (
@@ -936,27 +936,27 @@ const CircleChat = ({ circle, onBack, session }: {
 
         <footer className="px-3 sm:px-4 pb-4 sm:pb-8 pt-2">
           {showMentionSuggestions && filteredMembers.length > 0 && (
-            <div className="mb-3 bg-[#2b2d31] border border-[#1e1f22] rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-lg">
-              <div className="px-4 py-2.5 border-b border-[#1e1f22] bg-[#232428]/50 flex items-center justify-between">
-                <span className="text-xs font-bold text-[#949ba4]">Members to mention</span>
-                <span className="text-xs text-[#4e5058] font-bold">ESC to cancel</span>
+            <div className="mb-3 bg-card border border-border rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-lg">
+              <div className="px-4 py-2.5 border-b border-border bg-card flex items-center justify-between">
+                <span className="text-xs font-bold text-muted-foreground">Members to mention</span>
+                <span className="text-xs text-muted-foreground font-bold">ESC to cancel</span>
               </div>
               <div className="max-h-60 overflow-y-auto custom-scrollbar p-1">
                 {filteredMembers.map(member => (
                   <button
                     key={member.id}
                     onClick={() => handleMentionSelect(member)}
-                    className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-[#35373c] rounded-xl transition-all text-left group"
+                    className="w-full flex items-center gap-3 px-3 py-2.5 hover:bg-muted rounded-xl transition-all text-left group"
                   >
                     <div className="relative shrink-0">
-                      <div className="w-9 h-9 rounded-xl bg-[#5865f2] flex items-center justify-center text-xs font-bold text-foreground shadow-lg group-hover:scale-110 transition-transform">
+                      <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-xs font-bold text-white shadow-lg group-hover:scale-110 transition-transform">
                         {member.full_name?.[0]}
                       </div>
-                      <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-[#23a559] border-[3px] border-[#2b2d31] rounded-full"></div>
+                      <div className="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-green-600 border-[3px] border-border rounded-full text-white"></div>
                     </div>
                     <div className="flex flex-col min-w-0">
-                      <span className="text-sm font-bold text-[#dbdee1] group-hover:text-foreground truncate">{member.full_name}</span>
-                      <span className="text-xs text-[#949ba4] font-medium">@{member.full_name.toLowerCase().replace(/\s+/g, '')}</span>
+                      <span className="text-sm font-bold text-foreground group-hover:text-foreground truncate">{member.full_name}</span>
+                      <span className="text-xs text-muted-foreground font-medium">@{member.full_name.toLowerCase().replace(/\s+/g, '')}</span>
                     </div>
                   </button>
                 ))}
@@ -965,21 +965,21 @@ const CircleChat = ({ circle, onBack, session }: {
           )}
 
           {showAttachMenu && (
-            <div className="mb-3 bg-[#2b2d31] border border-[#1e1f22] rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-lg">
-              <div className="p-4 border-b border-[#1e1f22] bg-[#232428]/50 flex items-center justify-between">
+            <div className="mb-3 bg-card border border-border rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-lg">
+              <div className="p-4 border-b border-border bg-card flex items-center justify-between">
                 <span className="font-bold text-xs text-foreground ">Share Content</span>
-                <button onClick={() => setShowAttachMenu(false)} className="p-1 hover:bg-[#3f4147] rounded-lg transition-colors text-[#949ba4] hover:text-foreground">
+                <button onClick={() => setShowAttachMenu(false)} className="p-1 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground">
                   <X className="w-5 h-5" />
                 </button>
               </div>
               <div className="p-3 max-h-72 overflow-y-auto custom-scrollbar">
 
                 {/* Courses Section */}
-                <div className="text-xs font-bold text-[#949ba4] mb-3 ml-2">Your Courses</div>
+                <div className="text-xs font-bold text-muted-foreground mb-3 ml-2">Your Courses</div>
                 {userContent.courses.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-4 text-center px-4 mb-4">
-                    <GraduationCap className="w-6 h-6 text-[#4e5058] mb-2" />
-                    <p className="text-xs text-[#949ba4] font-medium">No courses found.</p>
+                    <GraduationCap className="w-6 h-6 text-muted-foreground mb-2" />
+                    <p className="text-xs text-muted-foreground font-medium">No courses found.</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-1.5 mb-6">
@@ -989,11 +989,11 @@ const CircleChat = ({ circle, onBack, session }: {
                         onClick={() => toggleAttachment(course, 'course')}
                         className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border ${selectedAttachments.find(a => a.id === course.id)
                           ? 'bg-purple-500/10 border-purple-500/50'
-                          : 'bg-card border-transparent hover:bg-[#35373c] hover:border-[#1e1f22]'
+                          : 'bg-card border-transparent hover:bg-muted hover:border-border'
                           }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${selectedAttachments.find(a => a.id === course.id) ? 'bg-purple-500 text-white' : 'bg-[#2b2d31] text-purple-500'
+                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${selectedAttachments.find(a => a.id === course.id) ? 'bg-purple-500 text-white' : 'bg-card text-purple-500'
                             }`}>
                             <GraduationCap className="w-5 h-5" />
                           </div>
@@ -1002,7 +1002,7 @@ const CircleChat = ({ circle, onBack, session }: {
                             <span className="text-xs text-muted-foreground font-medium">Updated recently</span>
                           </div>
                         </div>
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${selectedAttachments.find(a => a.id === course.id) ? 'bg-purple-500 border-purple-500' : 'border-[#4e5058]'
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${selectedAttachments.find(a => a.id === course.id) ? 'bg-purple-500 border-purple-500' : 'border-border'
                           }`}>
                           {selectedAttachments.find(a => a.id === course.id) && <Check className="w-3 h-3 text-foreground" />}
                         </div>
@@ -1012,11 +1012,11 @@ const CircleChat = ({ circle, onBack, session }: {
                 )}
 
                 {/* Study Kits Section */}
-                <div className="text-xs font-bold text-[#949ba4] mb-3 ml-2">Your Study Kits</div>
+                <div className="text-xs font-bold text-muted-foreground mb-3 ml-2">Your Study Kits</div>
                 {userContent.kits.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-4 text-center px-4">
-                    <BookOpen className="w-6 h-6 text-[#4e5058] mb-2" />
-                    <p className="text-xs text-[#949ba4] font-medium">No study kits found. Create one in Tools!</p>
+                    <BookOpen className="w-6 h-6 text-muted-foreground mb-2" />
+                    <p className="text-xs text-muted-foreground font-medium">No study kits found. Create one in Tools!</p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 gap-1.5">
@@ -1025,12 +1025,12 @@ const CircleChat = ({ circle, onBack, session }: {
                         key={kit.id}
                         onClick={() => toggleAttachment(kit, 'study-kit')}
                         className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border ${selectedAttachments.find(a => a.id === kit.id)
-                          ? 'bg-[#5865f2]/10 border-[#5865f2]/50'
-                          : 'bg-card border-transparent hover:bg-[#35373c] hover:border-[#1e1f22]'
+                          ? 'bg-primary-soft border-primary/50'
+                          : 'bg-card border-transparent hover:bg-muted hover:border-border'
                           }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${selectedAttachments.find(a => a.id === kit.id) ? 'bg-[#5865f2] text-foreground' : 'bg-[#2b2d31] text-[#5865f2]'
+                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${selectedAttachments.find(a => a.id === kit.id) ? 'bg-primary text-white' : 'bg-card text-primary'
                             }`}>
                             <BookOpen className="w-5 h-5" />
                           </div>
@@ -1039,7 +1039,7 @@ const CircleChat = ({ circle, onBack, session }: {
                             <span className="text-xs text-muted-foreground font-medium">Updated 2d ago</span>
                           </div>
                         </div>
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${selectedAttachments.find(a => a.id === kit.id) ? 'bg-[#5865f2] border-[#5865f2]' : 'border-[#4e5058]'
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${selectedAttachments.find(a => a.id === kit.id) ? 'bg-primary border-primary text-white' : 'border-border'
                           }`}>
                           {selectedAttachments.find(a => a.id === kit.id) && <Check className="w-3 h-3 text-foreground" />}
                         </div>
@@ -1050,7 +1050,7 @@ const CircleChat = ({ circle, onBack, session }: {
                 {selectedAttachments.length > 0 && (
                   <button
                     onClick={handleSendMessage}
-                    className="w-full mt-4 py-3.5 bg-[#5865f2] hover:bg-[#4752c4] text-foreground rounded-xl font-bold text-sm transition-all shadow-xl shadow-[#5865f2]/30 flex items-center justify-center gap-2"
+                    className="w-full mt-4 py-3.5 bg-primary hover:bg-primary text-white rounded-xl font-bold text-sm transition-all shadow-xl flex items-center justify-center gap-2"
                   >
                     <Send className="w-4 h-4" />
                     Share {selectedAttachments.length} Selected Item{selectedAttachments.length > 1 ? 's' : ''}
@@ -1062,12 +1062,12 @@ const CircleChat = ({ circle, onBack, session }: {
 
           <div className="relative group/input">
             {selectedAttachments.length > 0 && !showAttachMenu && (
-              <div className="absolute bottom-full left-0 right-0 mb-0.5 px-3 py-2 flex gap-2 overflow-x-auto bg-[#2b2d31] border border-b-0 border-[#1e1f22] rounded-t-2xl no-scrollbar ">
+              <div className="absolute bottom-full left-0 right-0 mb-0.5 px-3 py-2 flex gap-2 overflow-x-auto bg-card border border-b-0 border-border rounded-t-2xl no-scrollbar ">
                 {selectedAttachments.map(a => (
-                  <div key={a.id} className="shrink-0 flex items-center gap-2 bg-[#5865f2]/10 border border-[#5865f2]/30 px-3 py-1.5 rounded-xl group/chip transition-all hover:bg-[#5865f2]/20">
-                    <span className="text-xs font-bold text-[#5865f2]">{a.title}</span>
-                    <button onClick={() => toggleAttachment(a, a.type)} className="p-0.5 hover:bg-[#ed4245] hover:text-foreground rounded transition-all">
-                      <X className="w-3.5 h-3.5 text-[#949ba4]" />
+                  <div key={a.id} className="shrink-0 flex items-center gap-2 bg-primary-soft border border-primary/30 px-3 py-1.5 rounded-xl group/chip transition-all hover:bg-primary-soft">
+                    <span className="text-xs font-bold text-primary">{a.title}</span>
+                    <button onClick={() => toggleAttachment(a, a.type)} className="p-0.5 hover:bg-red-600 hover:text-foreground rounded transition-all">
+                      <X className="w-3.5 h-3.5 text-muted-foreground" />
                     </button>
                   </div>
                 ))}
@@ -1076,13 +1076,13 @@ const CircleChat = ({ circle, onBack, session }: {
 
             <form
               onSubmit={handleSendMessage}
-              className={`flex items-center gap-2 sm:gap-3 bg-[#383a40] px-3 sm:px-4 py-1 shadow-2xl transition-all border-2 border-transparent focus-within:border-[#5865f2]/30 ${selectedAttachments.length > 0 ? 'rounded-b-2xl rounded-t-none border-t-[#1e1f22]' : 'rounded-2xl'
+              className={`flex items-center gap-2 sm:gap-3 bg-muted px-3 sm:px-4 py-1 shadow-2xl transition-all border-2 border-transparent focus-within:border-primary/30 ${selectedAttachments.length > 0 ? 'rounded-b-2xl rounded-t-none border-t-border' : 'rounded-2xl'
                 }`}
             >
               <button
                 type="button"
                 onClick={() => setShowAttachMenu(!showAttachMenu)}
-                className={`p-2 rounded-xl transition-all shrink-0 ${showAttachMenu ? 'bg-[#5865f2] text-foreground rotate-45' : 'text-[#b5bac1] hover:text-foreground hover:bg-[#4e5058]'
+                className={`p-2 rounded-xl transition-all shrink-0 ${showAttachMenu ? 'bg-primary text-white rotate-45' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
                   }`}
               >
                 <Plus className="w-5 h-5" />
@@ -1091,7 +1091,7 @@ const CircleChat = ({ circle, onBack, session }: {
               <div className="flex-1 relative min-w-0">
                 <input
                   ref={inputRef}
-                  className="w-full bg-transparent py-3 text-[#dbdee1] placeholder-[#6d6f78] outline-none font-medium text-[15px]"
+                  className="w-full bg-transparent py-3 text-foreground text-muted-foreground outline-none font-medium text-[15px]"
                   placeholder={`Message #${circle.name}`}
                   type="text"
                   value={newMessage}
@@ -1102,14 +1102,14 @@ const CircleChat = ({ circle, onBack, session }: {
               <div className="flex items-center gap-1 shrink-0">
                 <button
                   type="button"
-                  className="p-2 text-[#b5bac1] hover:text-foreground hover:bg-[#4e5058] rounded-xl transition-all hidden sm:flex"
+                  className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-all hidden sm:flex"
                 >
                   <Sparkles className="w-5 h-5" />
                 </button>
                 <button
                   type="submit"
                   disabled={!newMessage.trim() && selectedAttachments.length === 0}
-                  className="p-2.5 bg-[#5865f2] text-foreground rounded-xl disabled:bg-transparent disabled:text-[#4e5058] disabled:cursor-not-allowed transition-all hover:bg-[#4752c4] active:scale-90"
+                  className="p-2.5 bg-primary text-white rounded-xl disabled:bg-transparent disabled:text-muted-foreground disabled:cursor-not-allowed transition-all hover:bg-primary active:scale-90"
                 >
                   <Send className="w-5 h-5" />
                 </button>
@@ -1117,8 +1117,8 @@ const CircleChat = ({ circle, onBack, session }: {
             </form>
           </div>
 
-          <p className="mt-2 text-xs text-[#949ba4] text-center font-medium hidden sm:block">
-            Pro tip: type <span className="text-[#5865f2] font-bold">@</span> to mention someone or use the <span className="text-[#5865f2] font-bold">+</span> to share study kits.
+          <p className="mt-2 text-xs text-muted-foreground text-center font-medium hidden sm:block">
+            Pro tip: type <span className="text-primary font-bold">@</span> to mention someone or use the <span className="text-primary font-bold">+</span> to share study kits.
           </p>
         </footer>
       </div >
@@ -1182,44 +1182,44 @@ const CreateCircleModal = ({ onClose, onCircleCreated, session }: {
 
   return (
     <div className="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-[100] p-4">
-      <div className="bg-[#313338] border border-[#1e1f22] p-8 rounded-3xl max-w-md w-full shadow-2xl">
+      <div className="bg-background border border-border p-8 rounded-3xl max-w-md w-full shadow-2xl">
         <h2 className="text-2xl font-bold mb-2 text-foreground text-center tracking-tighter">Create Study Circle</h2>
-        <p className="text-[#949ba4] text-sm text-center mb-8">Set up your new workspace and invite your squad.</p>
+        <p className="text-muted-foreground text-sm text-center mb-8">Set up your new workspace and invite your squad.</p>
         <form onSubmit={handleSubmit} className="space-y-6">
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#949ba4] ml-1">Circle Name</label>
+            <label className="text-xs font-bold text-muted-foreground ml-1">Circle Name</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full bg-card border border-[#2b2d31] rounded-2xl px-4 py-3.5 text-foreground placeholder-[#4e5058] focus:border-[#5865f2] outline-none transition-all font-bold"
+              className="w-full bg-card border border-border rounded-2xl px-4 py-3.5 text-foreground text-muted-foreground focus:border-primary outline-none transition-all font-bold"
               placeholder="e.g., Quantum Mechanics Lab"
               required
             />
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-bold text-[#949ba4] ml-1">Mission / Description</label>
+            <label className="text-xs font-bold text-muted-foreground ml-1">Mission / Description</label>
             <textarea
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full bg-card border border-[#2b2d31] rounded-2xl px-4 py-3.5 text-foreground placeholder-[#4e5058] focus:border-[#5865f2] outline-none transition-all font-medium resize-none"
+              className="w-full bg-card border border-border rounded-2xl px-4 py-3.5 text-foreground text-muted-foreground focus:border-primary outline-none transition-all font-medium resize-none"
               rows={3}
               placeholder="What will you achieve together?"
               required
             />
           </div>
-          {error && <p className="text-[#ed4245] text-xs font-bold text-center bg-[#ed4245]/10 py-2 rounded-lg">{error}</p>}
+          {error && <p className="text-red-600 text-xs font-bold text-center bg-red-600/10 py-2 rounded-lg">{error}</p>}
           <div className="flex gap-4 pt-2">
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 py-3.5 rounded-xl bg-[#35373c] hover:bg-[#3f4147] text-foreground font-bold transition-all">
+              className="flex-1 py-3.5 rounded-xl bg-muted hover:bg-muted text-foreground font-bold transition-all">
               Cancel
             </button>
             <button
               type="submit"
               disabled={isLoading || !session || !session.user || !session.user.id}
-              className="flex-1 py-3.5 rounded-xl bg-[#5865f2] hover:bg-[#4752c4] text-foreground font-bold disabled:opacity-50 transition-all shadow-lg shadow-[#5865f2]/20">
+              className="flex-1 py-3.5 rounded-xl bg-primary hover:bg-primary text-white font-bold disabled:opacity-50 transition-all shadow-lg ">
               {isLoading ? 'Creating...' : 'Create Hub'}
             </button>
           </div>
@@ -1331,10 +1331,10 @@ function StudyCirclesContent() {
 
   if (isLoading || autoJoinStatus === 'joining') {
     return (
-      <div className="flex justify-center items-center h-screen bg-[#313338]">
+      <div className="flex justify-center items-center h-screen bg-background">
         <div className="flex flex-col items-center gap-6">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5865f2]"></div>
-          <p className="text-[#949ba4] font-bold text-xs">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+          <p className="text-muted-foreground font-bold text-xs">
             {autoJoinStatus === 'joining' ? 'Syncing Network...' : 'Connecting to Hub...'}
           </p>
         </div>
@@ -1344,21 +1344,21 @@ function StudyCirclesContent() {
 
   if (autoJoinStatus === 'error') {
     return (
-      <div className="flex justify-center items-center h-screen bg-[#313338]">
-        <div className="flex flex-col items-center gap-6 max-w-md text-center p-8 bg-[#2b2d31] rounded-3xl border border-[#ed4245]/20 shadow-2xl">
-          <div className="w-16 h-16 rounded-full bg-[#ed4245]/10 flex items-center justify-center">
-            <X className="w-8 h-8 text-[#ed4245]" />
+      <div className="flex justify-center items-center h-screen bg-background">
+        <div className="flex flex-col items-center gap-6 max-w-md text-center p-8 bg-card rounded-3xl border border-red-600/20 shadow-2xl">
+          <div className="w-16 h-16 rounded-full bg-red-600/10 flex items-center justify-center">
+            <X className="w-8 h-8 text-red-600" />
           </div>
           <div className="space-y-2">
             <h2 className="text-2xl font-bold text-foreground tracking-tighter">Connection Failed</h2>
-            <p className="text-[#949ba4] font-medium leading-relaxed">{autoJoinError}</p>
+            <p className="text-muted-foreground font-medium leading-relaxed">{autoJoinError}</p>
           </div>
           <button
             onClick={() => {
               setAutoJoinStatus('idle');
               router.replace('/socials/study-circles');
             }}
-            className="w-full py-4 bg-[#5865f2] hover:bg-[#4752c4] rounded-xl font-bold text-foreground transition-all shadow-lg shadow-[#5865f2]/20"
+            className="w-full py-4 bg-primary hover:bg-primary rounded-xl font-bold text-white transition-all shadow-lg "
           >
             Return to Circles
           </button>
@@ -1398,8 +1398,8 @@ function StudyCirclesContent() {
 export default function StudyCirclesPage() {
   return (
     <Suspense fallback={
-      <div className="flex justify-center items-center h-screen bg-[#313338]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#5865f2]"></div>
+      <div className="flex justify-center items-center h-screen bg-background">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
       </div>
     }>
       <StudyCirclesContent />

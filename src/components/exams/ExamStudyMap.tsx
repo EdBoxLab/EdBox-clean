@@ -47,11 +47,11 @@ export const ExamStudyMap = ({ exam }: ExamStudyMapProps) => {
                     <h2 className="text-lg font-semibold text-foreground">{domain.name}</h2>
                     <p className="mt-1 text-sm text-foreground">{domain.questionCount} questions scheduled for review</p>
                   </div>
-                  <p className="text-sm font-semibold text-[#93C5FD]">{domain.readiness}%</p>
+                  <p className="text-sm font-semibold text-primary">{domain.readiness}%</p>
                 </div>
                 <div className="mt-4 h-2 rounded-full bg-muted">
                   <div
-                    className="h-2 rounded-full bg-[#3B82F6] transition-all duration-300 ease-out"
+                    className="h-2 rounded-full bg-primary transition-all duration-300 ease-out"
                     style={{ width: `${domain.readiness}%` }}
                   />
                 </div>
@@ -75,7 +75,7 @@ export const ExamStudyMap = ({ exam }: ExamStudyMapProps) => {
             <div className="mt-6 flex flex-col gap-3">
               <Link
                 href={`/exams/${exam.slug}/study/quiz/${summary.weakestDomain.slug}`}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3B82F6] px-5 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
               >
                 Open quiz shell
                 <span aria-hidden="true">→</span>

@@ -275,7 +275,7 @@ export default function NotesPage() {
                                 initial={{ scale: 0, rotate: -45 }}
                                 animate={{ scale: 1, rotate: 0 }}
                                 onClick={createNewNote}
-                                className="fixed bottom-8 right-8 w-14 h-14 bg-green-500 rounded-2xl flex items-center justify-center text-black shadow-xl shadow-green-500/20 active:scale-95 transition-transform z-50"
+                                className="fixed bottom-24 right-5 w-14 h-14 bg-primary rounded-2xl flex items-center justify-center text-white shadow-lg active:scale-95 transition-transform z-50"
                             >
                                 <Plus className="w-7 h-7" />
                             </motion.button>
@@ -328,7 +328,7 @@ export default function NotesPage() {
                                 <button
                                     onClick={() => handleSave(true)}
                                     disabled={isSaving}
-                                    className="h-10 md:h-11 px-4 md:px-6 bg-green-500 hover:bg-green-400 text-black font-bold rounded-xl transition-all flex items-center gap-2 active:scale-95 disabled:opacity-50"
+                                    className="h-10 md:h-11 px-4 md:px-6 bg-primary hover:bg-primary/90 text-white font-semibold rounded-xl transition-all flex items-center gap-2 active:scale-95 disabled:opacity-50"
                                 >
                                     {isSaving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
                                     <span className="hidden md:inline">Save</span>
@@ -346,11 +346,10 @@ export default function NotesPage() {
 
                         {/* Editor Area */}
                         <div className="flex-1 p-6 md:p-10 relative overflow-hidden flex flex-col">
-                            <div className="absolute top-0 left-0 w-full h-20 bg-primary-soft z-0 pointer-events-none" />
                             <textarea
                                 value={content}
                                 onChange={(e) => setContent(e.target.value)}
-                                placeholder="Write something incredible..."
+                                placeholder="Start writing..."
                                 className="w-full h-full bg-transparent text-base md:text-lg leading-relaxed text-foreground placeholder:text-muted-foreground focus:outline-none resize-none custom-scrollbar font-medium z-10"
                                 spellCheck={false}
                             />
@@ -369,21 +368,6 @@ export default function NotesPage() {
                 )}
             </AnimatePresence>
 
-            <style jsx global>{`
-                .custom-scrollbar::-webkit-scrollbar {
-                    width: 4px;
-                }
-                .custom-scrollbar::-webkit-scrollbar-track {
-                    background: transparent;
-                }
-                .custom-scrollbar::-webkit-scrollbar-thumb {
-                    background: #27272a;
-                    border-radius: 10px;
-                }
-                .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-                    background: #3f3f46;
-                }
-            `}</style>
         </div>
     );
 }

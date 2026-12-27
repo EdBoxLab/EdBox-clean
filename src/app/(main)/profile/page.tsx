@@ -156,7 +156,7 @@ export default function ProfilePage() {
   const currentAvatar = selectedEmoji || avatarUrl;
 
   return (
-    <div className="min-h-screen bg-primary-soft p-4 sm:p-6 md:p-8">
+    <div className="min-h-screen p-4 sm:p-6 md:p-8">
 <div className="max-w-4xl mx-auto space-y-6">
           <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -164,7 +164,7 @@ export default function ProfilePage() {
           className="flex items-center gap-3"
         >
           <div className="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white">
-            <UserIcon className="w-7 h-7 text-foreground" />
+            <UserIcon className="w-7 h-7 text-white" />
           </div>
           <div>
             <h1 className="text-3xl font-bold text-foreground">
@@ -242,7 +242,7 @@ export default function ProfilePage() {
                         className="p-4 bg-muted rounded-xl border border-border"
                       >
                         <div className="grid grid-cols-6 sm:grid-cols-8 gap-3 max-h-[400px] overflow-y-auto scrollbar-thin scrollbar-thumb-zinc-700 scrollbar-track-zinc-900">
-                          {AVAILABLE_AVATARS.map((emoji, idx) => (
+                          {[...new Set(AVAILABLE_AVATARS)].map((emoji, idx) => (
                             <motion.button
                               key={emoji}
                               type="button"

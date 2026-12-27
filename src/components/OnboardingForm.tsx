@@ -218,8 +218,7 @@ export default function OnboardingForm({ onComplete }: { onComplete?: (profile: 
   return (
     <div className="fixed inset-0 bg-card flex flex-col items-center p-4 overflow-y-auto overscroll-contain scroll-smooth z-[100]">
       <div className="fixed inset-0 overflow-hidden pointer-events-none -z-10">
-        <div className="absolute -top-1/2 -left-1/2 w-full h-full bg-primary/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute -bottom-1/2 -right-1/2 w-full h-full bg-purple-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+        
       </div>
 
       <motion.div
@@ -244,7 +243,7 @@ export default function OnboardingForm({ onComplete }: { onComplete?: (profile: 
                 animate={{ scale: 1 }}
                 className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg  text-white"
               >
-                <Sparkles className="w-8 h-8 text-foreground" />
+                <Sparkles className="w-8 h-8 text-white" />
               </motion.div>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2 text-foreground">
                 Welcome to EdBox
@@ -306,31 +305,31 @@ export default function OnboardingForm({ onComplete }: { onComplete?: (profile: 
                         styles={{
                           control: (base) => ({
                             ...base,
-                            backgroundColor: 'rgba(39, 39, 42, 0.5)',
-                            borderColor: '#3f3f46',
+                            backgroundColor: 'var(--card)',
+                            borderColor: 'var(--input)',
                             borderRadius: '0.75rem',
                             padding: '2px',
-                            color: 'white',
+                            color: 'var(--foreground)',
                             boxShadow: 'none',
-                            '&:hover': { borderColor: '#52525b' }
+                            '&:hover': { borderColor: 'var(--primary)' }
                           }),
                           menu: (base) => ({
                             ...base,
-                            backgroundColor: '#18181b',
-                            border: '1px solid #3f3f46',
+                            backgroundColor: 'var(--popover)',
+                            border: '1px solid var(--border)',
                             borderRadius: '0.75rem',
                             zIndex: 100
                           }),
                           option: (base, state) => ({
                             ...base,
-                            backgroundColor: state.isFocused ? '#27272a' : 'transparent',
-                            color: 'white',
+                            backgroundColor: state.isFocused ? 'var(--muted)' : 'transparent',
+                            color: 'var(--foreground)',
                             cursor: 'pointer',
-                            '&:active': { backgroundColor: '#3f3f46' }
+                            '&:active': { backgroundColor: 'var(--accent)' }
                           }),
-                          singleValue: (base) => ({ ...base, color: 'white' }),
-                          input: (base) => ({ ...base, color: 'white' }),
-                          placeholder: (base) => ({ ...base, color: '#71717a' })
+                          singleValue: (base) => ({ ...base, color: 'var(--foreground)' }),
+                          input: (base) => ({ ...base, color: 'var(--foreground)' }),
+                          placeholder: (base) => ({ ...base, color: 'var(--muted-foreground)' })
                         }}
                       />
                     </div>

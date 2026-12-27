@@ -155,7 +155,7 @@ export const ExamQuizWorkspace = ({ examSlug, domainSlug }: ExamQuizWorkspacePro
                       key={option}
                       type="button"
                       onClick={() => handleSelect(question.id, option)}
-                      className={`rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-200 active:scale-95 ${selected ? 'border-[#3B82F6] bg-[#3B82F6]/10 text-foreground' : 'border-border bg-muted text-foreground hover:border-border hover:bg-muted'}`}
+                      className={`rounded-2xl border px-4 py-3 text-left text-sm transition-all duration-200 active:scale-95 ${selected ? 'border-primary bg-primary/10 text-foreground' : 'border-border bg-muted text-foreground hover:border-border hover:bg-muted'}`}
                     >
                       {option}
                     </button>
@@ -172,7 +172,7 @@ export const ExamQuizWorkspace = ({ examSlug, domainSlug }: ExamQuizWorkspacePro
               type="button"
               onClick={handleSubmit}
               disabled={submitting || questions.length === 0}
-              className="inline-flex items-center justify-center rounded-full bg-[#3B82F6] px-6 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center justify-center rounded-full bg-primary px-6 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? 'Submitting...' : 'Submit answers'}
             </button>

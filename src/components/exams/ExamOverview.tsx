@@ -13,7 +13,7 @@ export const ExamOverview = ({ exam }: ExamOverviewProps) => {
       <div className="rounded-[28px] border border-border bg-muted p-6 shadow-[0_24px_80px_rgba(0,0,0,0.28)] md:p-10">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-3xl space-y-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#8B5CF6]/25 bg-[#8B5CF6]/10 px-3 py-1 text-xs font-semibold text-[#C4B5FD]">
+            <div className="inline-flex items-center gap-2 rounded-full border border-genie/25 bg-genie/10 px-3 py-1 text-xs font-semibold text-genie">
               {exam.slug}
             </div>
 
@@ -64,7 +64,7 @@ export const ExamOverview = ({ exam }: ExamOverviewProps) => {
             <div className="mt-6 space-y-3">
               {exam.highlights.map((highlight) => (
                 <div key={highlight} className="flex items-start gap-3 rounded-2xl border border-border bg-muted p-3">
-                  <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-[#8B5CF6]/35 text-xs font-semibold text-[#C4B5FD]">•</span>
+                  <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-genie/35 text-xs font-semibold text-genie">•</span>
                   <p className="text-sm leading-6 text-foreground">{highlight}</p>
                 </div>
               ))}
@@ -73,7 +73,7 @@ export const ExamOverview = ({ exam }: ExamOverviewProps) => {
             <div className="mt-6 flex flex-col gap-3">
               <Link
                 href="/signup"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#3B82F6] px-5 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg active:scale-95"
               >
                 Start free
                 <span aria-hidden="true">→</span>
@@ -111,11 +111,11 @@ export const ExamOverview = ({ exam }: ExamOverviewProps) => {
                       <p className="font-medium text-foreground">{domain.name}</p>
                       <p className="text-sm text-foreground">{domain.questionCount} questions · {Math.round(domain.weight * 100)}% of exam</p>
                     </div>
-                    <p className="text-sm font-semibold text-[#93C5FD]">{domain.readiness}%</p>
+                    <p className="text-sm font-semibold text-primary">{domain.readiness}%</p>
                   </div>
                   <div className="h-2 rounded-full bg-muted">
                     <div
-                      className="h-2 rounded-full bg-[#3B82F6] transition-all duration-300 ease-out"
+                      className="h-2 rounded-full bg-primary transition-all duration-300 ease-out"
                       style={{ width: `${domain.readiness}%` }}
                     />
                   </div>

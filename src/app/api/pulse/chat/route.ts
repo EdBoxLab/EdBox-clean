@@ -24,7 +24,7 @@ export async function POST(request: NextRequest) {
 
   try {
     const body = await request.json();
-    const { message, sessionId, currentWindows, activityContext, demoMode } = body;
+    const { message, sessionId, currentWindows, activityContext, demoMode, earlier } = body;
 
     let cleanMessage = message;
     let activeSkillTitle = '';
@@ -87,7 +87,12 @@ export async function POST(request: NextRequest) {
     const historyKey = `${auth.user.id}:${sessionId}`;
     let history = sessionMessages.get(historyKey);
     if (!history) {
-      history = [];
+      history = Array.isArray(earlier)
+        ? earlier.slice(-16)
+          .filter((item: any) => ['user', 'model'].includes(item?.role) && typeof item.text === 'string' && item.text)
+          .map((item: any) => ({ role: item.role, parts: [{ text: item.text.slice(0, 4000) }] }))
+        : [];
+      while (history.length && history[0].role !== 'user') history.shift();
       sessionMessages.set(historyKey, history);
       log('PULSE-CHAT', 'New session initialized', { sessionId });
     }

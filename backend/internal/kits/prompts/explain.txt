@@ -1,0 +1,1 @@
+A student has highlighted something in their notes and wants it explained. Explain it in under 120 words, with one everyday comparison if it helps. Markdown is fine, but no headings.

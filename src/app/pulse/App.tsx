@@ -2,10 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Code, GraduationCap, NotebookPen, Pencil, Plus, SquarePen } from 'lucide-react';
+import { ArrowLeft, Code, GraduationCap, MessagesSquare, NotebookPen, Pencil, Plus, SquarePen } from 'lucide-react';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Board } from './components/Board';
 import { Conversation } from './components/Conversation';
+import { History } from './components/History';
 import { Welcome } from './components/Welcome';
 import SkillPickerModal from './components/Widgets/SkillPickerModal';
 import styles from './pulse.module.css';
@@ -22,11 +23,24 @@ const App = () => {
   const pulse = usePulse();
   const [view, setView] = useState<'chat' | 'board'>('chat');
   const [isPicking, setIsPicking] = useState(false);
+  const [isBrowsing, setIsBrowsing] = useState(false);
   const hasBoard = pulse.boards.length > 0;
 
   useEffect(() => {
     setView(pulse.boards.length ? 'board' : 'chat');
   }, [pulse.boards.length]);
+
+  const history = isBrowsing && (
+    <History
+      chats={pulse.chats}
+      error={pulse.historyError}
+      current={pulse.currentChat}
+      onLoad={pulse.loadChats}
+      onOpen={pulse.openChat}
+      onDelete={pulse.deleteChat}
+      onClose={() => setIsBrowsing(false)}
+    />
+  );
 
   const picker = isPicking && (
     <SkillPickerModal
@@ -45,8 +59,12 @@ const App = () => {
           onToggleLive={pulse.toggleLive}
           onOpenTool={(type, label) => pulse.openBoard(type, {}, label)}
           onPickCourse={() => setIsPicking(true)}
+          chats={pulse.chats ?? []}
+          onOpenChat={pulse.openChat}
+          onBrowse={() => setIsBrowsing(true)}
         />
         {picker}
+        {history}
       </>
     );
   }
@@ -69,9 +87,12 @@ const App = () => {
         )}
 
         <div className="flex">
+          <button onClick={() => setIsBrowsing(true)} aria-label="Earlier chats" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
+            <MessagesSquare size={18} aria-hidden /> <span className="hidden lg:inline">Earlier chats</span>
+          </button>
           <DropdownMenu>
             <DropdownMenuTrigger className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white" aria-label="Open a tool">
-              <Plus size={18} aria-hidden /> <span className="hidden sm:inline">Open a tool</span>
+              <Plus size={18} aria-hidden /> <span className="hidden lg:inline">Open a tool</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52 rounded-xl p-1.5">
               {TOOLS.map(({ label, icon: Icon, type }) => (
@@ -85,7 +106,7 @@ const App = () => {
             </DropdownMenuContent>
           </DropdownMenu>
           <button onClick={pulse.startOver} aria-label="Start something new" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
-            <SquarePen size={18} aria-hidden /> <span className="hidden sm:inline">Start something new</span>
+            <SquarePen size={18} aria-hidden /> <span className="hidden lg:inline">Start something new</span>
           </button>
         </div>
       </header>
@@ -107,6 +128,7 @@ const App = () => {
         )}
       </main>
       {picker}
+      {history}
     </div>
   );
 };

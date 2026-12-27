@@ -5,6 +5,7 @@ import { DropField } from '@/components/brand/DropField';
 import { Genie } from '@/components/brand/Genie';
 import { TopBar } from '@/components/TopBar';
 import { WindowType } from '../types';
+import type { SavedChat } from '../usePulse';
 import styles from '../pulse.module.css';
 import { Composer } from './Composer';
 
@@ -15,6 +16,9 @@ interface WelcomeProps {
   onToggleLive: () => void;
   onOpenTool: (type: WindowType, label: string) => void;
   onPickCourse: () => void;
+  chats: SavedChat[];
+  onOpenChat: (id: string) => Promise<boolean>;
+  onBrowse: () => void;
 }
 
 const STARTERS = [
@@ -35,7 +39,7 @@ const place = (width: number, height: number, portrait: boolean) => portrait
   ? { x: width / 2, y: height * 0.26, scale: Math.min(width * 0.27, height * 0.14) }
   : { x: width * 0.755, y: height * 0.5, scale: Math.min(width * 0.135, height * 0.27) };
 
-export const Welcome = ({ onOpenTool, onPickCourse, ...composer }: WelcomeProps) => {
+export const Welcome = ({ onOpenTool, onPickCourse, chats, onOpenChat, onBrowse, ...composer }: WelcomeProps) => {
   const [text, setText] = useState('');
   const [spelled, setSpelled] = useState('');
 
@@ -56,6 +60,17 @@ export const Welcome = ({ onOpenTool, onPickCourse, ...composer }: WelcomeProps)
           <div className="mt-4 flex flex-wrap gap-x-6">
             {STARTERS.map((prompt) => <button key={prompt} onClick={() => composer.onAsk(prompt)} className={link}>{prompt}</button>)}
           </div>
+          {chats.length > 0 && (
+            <div className="mt-5">
+              <p className="text-muted-foreground">Carry on with</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {chats.slice(0, 3).map(({ id, title }) => (
+                  <button key={id} onClick={() => onOpenChat(id)} className="max-w-[15rem] truncate rounded-[20px_16px_22px_18px] bg-secondary px-4 py-2.5 font-medium transition-colors hover:bg-accent">{title}</button>
+                ))}
+                <button onClick={onBrowse} className="px-2 font-semibold text-genie transition-colors hover:text-foreground">All chats</button>
+              </div>
+            </div>
+          )}
           <div className="mt-5 flex flex-wrap items-baseline gap-x-5 text-muted-foreground">
             <span>Or open</span>
             {TOOLS.map(([type, label]) => <button key={type} onClick={() => onOpenTool(type, label)} className={link}>{label}</button>)}

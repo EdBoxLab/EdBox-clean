@@ -1,0 +1,2 @@
+Write notes that explain this so well that they never need the original again. Use Markdown and start with a "# " title.
+Open with the big picture in a short paragraph and one everyday comparison. Then a "## " section for each main idea: what it is, how it works step by step, why it matters, and what people usually get wrong. Finish with "## How it fits together". Put important terms in bold the first time. Use a "> " line for the one or two insights worth remembering.

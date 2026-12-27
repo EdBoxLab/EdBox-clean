@@ -1,0 +1,2 @@
+Write quick reference tables. Use Markdown and start with a "# " title.
+Use a "## " heading and a table for each of these that fits: side-by-side comparisons, formulas, a glossary in alphabetical order, key facts and figures, and categories. Leave out any that do not fit. Keep cells to a few words.

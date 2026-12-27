@@ -10,59 +10,42 @@ import (
 	"strings"
 	"time"
 
+	"edbox/backend/internal/account"
 	"edbox/backend/internal/ai"
+	"edbox/backend/internal/jobs"
 	"edbox/backend/internal/limit"
 	"edbox/backend/internal/supabase"
 	"edbox/backend/internal/web"
 )
 
-const repeatWindow = 10 * time.Minute
+const (
+	repeatWindow = 10 * time.Minute
+	jobLimit     = 5 * time.Minute
+)
 
 type Service struct {
 	db       *supabase.Client
 	store    store
 	writer   ai.Writer
 	limit    *limit.Limiter
-	jobs     *jobs
+	jobs     *jobs.Queue
 	patience time.Duration
 }
 
 func New(db *supabase.Client, writer ai.Writer, limiter *limit.Limiter) *Service {
-	return &Service{db: db, store: store{db}, writer: writer, limit: limiter, jobs: newJobs(), patience: 2 * time.Minute}
+	return &Service{db: db, store: store{db}, writer: writer, limit: limiter, jobs: jobs.New(), patience: 2 * time.Minute}
 }
 
-func (s *Service) Finish(ctx context.Context) { s.jobs.finish(ctx) }
-
-type route func(w http.ResponseWriter, r *http.Request, user supabase.User) error
+func (s *Service) Finish(ctx context.Context) { s.jobs.Finish(ctx) }
 
 func (s *Service) Routes(mux *http.ServeMux) {
-	mux.Handle("GET /api/lessons", s.signedIn(s.list))
-	mux.Handle("POST /api/lessons", s.signedIn(s.create))
-	mux.Handle("GET /api/lessons/{id}", s.signedIn(s.show))
-	mux.Handle("PATCH /api/lessons/{id}", s.signedIn(s.change))
-	mux.Handle("DELETE /api/lessons/{id}", s.signedIn(s.remove))
-	mux.Handle("POST /api/lessons/{id}/ask", s.signedIn(s.ask))
-	mux.Handle("POST /api/lessons/{id}/play", s.signedIn(s.play))
-}
-
-func (s *Service) signedIn(next route) http.Handler {
-	return web.Handler(func(w http.ResponseWriter, r *http.Request) error {
-		user, err := s.db.SignedIn(r)
-		if errors.Is(err, supabase.ErrSignedOut) {
-			return web.Fail(http.StatusUnauthorized, "Unauthorized", nil)
-		}
-		if err != nil {
-			return web.Fail(http.StatusServiceUnavailable, "We can’t check your sign-in right now. Try again soon.", err)
-		}
-		return next(w, r, user)
-	})
-}
-
-func (s *Service) allow(ctx context.Context, user supabase.User) error {
-	if !s.limit.Allow(ctx, user.ID) {
-		return web.Fail(http.StatusTooManyRequests, "Too many requests. Please wait a few minutes.", nil)
-	}
-	return nil
+	mux.Handle("GET /api/lessons", account.SignedIn(s.db, s.list))
+	mux.Handle("POST /api/lessons", account.SignedIn(s.db, s.create))
+	mux.Handle("GET /api/lessons/{id}", account.SignedIn(s.db, s.show))
+	mux.Handle("PATCH /api/lessons/{id}", account.SignedIn(s.db, s.change))
+	mux.Handle("DELETE /api/lessons/{id}", account.SignedIn(s.db, s.remove))
+	mux.Handle("POST /api/lessons/{id}/ask", account.SignedIn(s.db, s.ask))
+	mux.Handle("POST /api/lessons/{id}/play", account.SignedIn(s.db, s.play))
 }
 
 func (s *Service) list(w http.ResponseWriter, r *http.Request, user supabase.User) error {
@@ -92,19 +75,19 @@ func (s *Service) create(w http.ResponseWriter, r *http.Request, user supabase.U
 	if topic == "" {
 		return web.Fail(http.StatusBadRequest, "Tell Genie what you want to learn", nil)
 	}
-	if err := s.allow(r.Context(), user); err != nil {
+	if err := account.Allow(r.Context(), s.limit, user); err != nil {
 		return err
 	}
 
-	j := s.jobs.join(r.Context(), "lesson:"+user.ID+":"+topic, func(ctx context.Context, report func(Progress)) (map[string]any, error) {
+	j := s.jobs.Join(r.Context(), "lesson:"+user.ID+":"+topic, jobLimit, func(ctx context.Context, report func(any)) (map[string]any, error) {
 		id, err := s.teach(ctx, user, topic, report)
 		return map[string]any{"id": id}, err
 	})
-	j.stream(w, r, "Genie couldn’t finish that lesson. Try again.")
+	j.Stream(w, r, "Genie couldn’t finish that lesson. Try again.")
 	return nil
 }
 
-func (s *Service) teach(ctx context.Context, user supabase.User, topic string, report func(Progress)) (string, error) {
+func (s *Service) teach(ctx context.Context, user supabase.User, topic string, report func(any)) (string, error) {
 	past, err := s.store.past(ctx, user)
 	if err != nil {
 		return "", web.Fail(http.StatusServiceUnavailable, "Lessons aren’t available right now. Try again soon.", err)
@@ -114,7 +97,7 @@ func (s *Service) teach(ctx context.Context, user supabase.User, topic string, r
 			return lesson.ID, nil
 		}
 	}
-	if err := s.store.spendMessage(ctx, user); err != nil {
+	if err := account.Spend(ctx, s.db, user, account.GenieMessage); err != nil {
 		return "", err
 	}
 
@@ -122,7 +105,7 @@ func (s *Service) teach(ctx context.Context, user supabase.User, topic string, r
 	learner.country = s.store.country(ctx, user)
 	request := ai.Request{System: lessonSystem, Prompt: lessonPrompt(topic, learner), JSON: true, MaxTokens: 16000}
 	var content Content
-	err = s.twice(ctx, request, func(soFar string) { report(readProgress(soFar)) }, func(answer string) (err error) {
+	err = ai.Twice(ctx, s.writer, s.patience, request, func(soFar string) { report(readProgress(soFar)) }, func(answer string) (err error) {
 		content, err = ParseContent(answer)
 		return err
 	})
@@ -151,24 +134,6 @@ func understand(lessons []past) learner {
 	}
 	l.needsSimple = simplified >= max(2, latest)
 	return l
-}
-
-func (s *Service) twice(ctx context.Context, request ai.Request, onText func(string), use func(answer string) error) error {
-	attempt := func() error {
-		ctx, cancel := context.WithTimeout(ctx, s.patience)
-		defer cancel()
-		answer, err := s.writer.Write(ctx, request, onText)
-		if err != nil {
-			return err
-		}
-		return use(answer)
-	}
-	err := attempt()
-	if err == nil || ctx.Err() != nil {
-		return err
-	}
-	slog.Warn("AI attempt failed, trying once more", "error", err)
-	return attempt()
 }
 
 func (s *Service) change(w http.ResponseWriter, r *http.Request, user supabase.User) error {
@@ -255,10 +220,10 @@ func (s *Service) ask(w http.ResponseWriter, r *http.Request, user supabase.User
 	if err != nil {
 		return err
 	}
-	if err := s.allow(r.Context(), user); err != nil {
+	if err := account.Allow(r.Context(), s.limit, user); err != nil {
 		return err
 	}
-	if err := s.store.spendMessage(r.Context(), user); err != nil {
+	if err := account.Spend(r.Context(), s.db, user, account.GenieMessage); err != nil {
 		return err
 	}
 	at := lesson.Step
@@ -284,30 +249,30 @@ func (s *Service) play(w http.ResponseWriter, r *http.Request, user supabase.Use
 	}
 	saved := lesson.Content.Play != "" && !body.Again
 	if !saved {
-		if err := s.allow(r.Context(), user); err != nil {
+		if err := account.Allow(r.Context(), s.limit, user); err != nil {
 			return err
 		}
 	}
-	j := s.jobs.join(r.Context(), "play:"+user.ID+":"+lesson.ID, func(ctx context.Context, _ func(Progress)) (map[string]any, error) {
+	j := s.jobs.Join(r.Context(), "play:"+user.ID+":"+lesson.ID, jobLimit, func(ctx context.Context, _ func(any)) (map[string]any, error) {
 		if saved {
 			return map[string]any{"code": lesson.Content.Play}, nil
 		}
 		code, err := s.build(ctx, user, lesson)
 		return map[string]any{"code": code}, err
 	})
-	j.stream(w, r, "Genie couldn’t build that. Try again.")
+	j.Stream(w, r, "Genie couldn’t build that. Try again.")
 	return nil
 }
 
 func (s *Service) build(ctx context.Context, user supabase.User, lesson Lesson) (string, error) {
-	if err := s.store.spendMessage(ctx, user); err != nil {
+	if err := account.Spend(ctx, s.db, user, account.GenieMessage); err != nil {
 		return "", err
 	}
 	request := ai.Request{System: playSystem, Prompt: playPrompt(lesson), JSON: true, MaxTokens: 14000}
 	var activity struct {
 		Code string `json:"code"`
 	}
-	err := s.twice(ctx, request, nil, func(answer string) error {
+	err := ai.Twice(ctx, s.writer, s.patience, request, nil, func(answer string) error {
 		if err := json.Unmarshal([]byte(onlyJSON(answer)), &activity); err != nil {
 			return err
 		}

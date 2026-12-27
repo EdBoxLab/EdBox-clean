@@ -25,6 +25,12 @@ export interface LessonContent {
   play?: string;
 }
 
+export interface LessonProgress {
+  title?: string;
+  headings?: string[];
+  marks?: number;
+}
+
 export interface LessonSummary {
   id: string;
   title: string;

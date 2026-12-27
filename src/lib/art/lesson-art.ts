@@ -30,7 +30,7 @@ export const createLessonArt = ({ drawing, steps }: LessonContent): Art => {
       const isBackdrop = !!area && !!mark.fill && area.width * area.height > CANVAS.width * CANVAS.height * 0.3;
 
       if (area && mark.fill) {
-        washes.push({ ...area, outline: { color: mark.fill, points: isEllipse ? outline : closeLoop(outline, sharp), sharp: isEllipse || sharp, opacity: isBackdrop ? 0.6 : 0.85 }, from: at(0), to: at(0.2), wobble: isBackdrop ? 16 : 7 });
+        washes.push({ ...area, outline: { color: mark.fill, points: isEllipse ? outline : closeLoop(outline, sharp), sharp: isEllipse || sharp, opacity: isBackdrop ? 0.6 : 0.94 }, solid: true, from: at(0), to: at(0.2), wobble: isBackdrop ? 16 : 7 });
       }
       if (isBackdrop) return;
       strokes.push({

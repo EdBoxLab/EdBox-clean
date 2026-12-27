@@ -11,7 +11,9 @@ import (
 	"time"
 
 	"edbox/backend/internal/ai"
+	"edbox/backend/internal/chats"
 	"edbox/backend/internal/config"
+	"edbox/backend/internal/kits"
 	"edbox/backend/internal/lessons"
 	"edbox/backend/internal/limit"
 	"edbox/backend/internal/supabase"
@@ -34,7 +36,7 @@ func run() error {
 	if err != nil {
 		return err
 	}
-	var writer ai.Writer = ai.NewRemote(settings.GeminiKeys, settings.GeminiModel, settings.GroqKeys)
+	var writer ai.Writer = ai.NewRemote(settings.GeminiKeys, settings.GeminiModel, settings.GeminiFast, settings.GroqKeys)
 	if settings.LocalAI {
 		writer = ai.NewClaude(settings.LocalAIModel)
 	}
@@ -42,10 +44,22 @@ func run() error {
 		slog.Warn("no Redis set, so rate limiting is off")
 	}
 
-	service := lessons.New(db, writer, limit.New(settings.RedisURL, settings.RedisToken, 60, 10*time.Minute))
+	limiter := func(name string, max int) *limit.Limiter {
+		return limit.New(name, settings.RedisURL, settings.RedisToken, max, 10*time.Minute)
+	}
+	services := []interface {
+		Routes(*http.ServeMux)
+		Finish(context.Context)
+	}{
+		lessons.New(db, writer, limiter("ai", 60)),
+		chats.New(db),
+		kits.New(db, writer, limiter("study-kit", 20), kits.NewAdLimit(settings.RedisURL, settings.RedisToken)),
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { web.JSON(w, http.StatusOK, map[string]bool{"ok": true}) })
-	service.Routes(mux)
+	for _, service := range services {
+		service.Routes(mux)
+	}
 
 	protection := http.NewCrossOriginProtection()
 	if err := protection.AddTrustedOrigin(settings.AppURL); err != nil {
@@ -75,7 +89,9 @@ func run() error {
 		grace, done := context.WithTimeout(context.Background(), 25*time.Second)
 		defer done()
 		err := server.Shutdown(grace)
-		service.Finish(grace)
+		for _, service := range services {
+			service.Finish(grace)
+		}
 		return err
 	}
 }

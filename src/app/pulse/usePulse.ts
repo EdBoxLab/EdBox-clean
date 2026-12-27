@@ -40,6 +40,20 @@ const toLesson = (data: WidgetData): WidgetData => {
   return content ? { ...data, content } : data;
 };
 
+export interface SavedChat {
+  id: string;
+  title: string;
+  updated_at: string;
+}
+
+const CHATS = '/api/genie-chats';
+
+const saveChat = (id: string, messages: ChatMessage[], boards: PulseWindow[]) => fetch(`${CHATS}/${id}`, {
+  method: 'PUT',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ messages, boards }),
+}).then((response) => response.ok).catch(() => false);
+
 const isLessonBoard = (type: WindowType) => type === WindowType.BLACKBOARD || type === WindowType.SMART_BOARD;
 
 export const usePulse = () => {
@@ -49,6 +63,9 @@ export const usePulse = () => {
   const [isThinking, setIsThinking] = useState(false);
   const [live, setLive] = useState<'off' | 'on' | 'paused'>('off');
   const [isRestored, setIsRestored] = useState(false);
+  const [chats, setChats] = useState<SavedChat[] | null>(null);
+  const [historyError, setHistoryError] = useState('');
+  const messagesRef = useRef(messages);
   const sessionId = useRef('');
   const userId = useRef<string | null>(null);
   const boardsRef = useRef(boards);
@@ -136,6 +153,7 @@ export const usePulse = () => {
     if (!text.trim() || isThinking) return;
     if (visibleText) setMessages((list) => [...list, createMessage('user', visibleText)]);
     setIsThinking(true);
+    const askedIn = sessionId.current;
     interactionTracker.log({ type: 'type', details: `User sent message: ${text.slice(0, 50)}` });
 
     try {
@@ -143,19 +161,22 @@ export const usePulse = () => {
         message: text,
         sessionId: sessionId.current,
         currentWindows: boardsRef.current,
+        earlier: messagesRef.current.map(({ role, text: said }) => ({ role, text: said })),
         activityContext: interactionTracker.getContextSummary(),
       });
+      if (askedIn !== sessionId.current) return;
       const known = new Set(boardsRef.current.map(({ id }) => id));
       toolCalls.forEach(({ name, args }) => runTool(name, args));
       const lesson = boardsRef.current.find(({ id, type }) => !known.has(id) && isLessonBoard(type));
       if (lesson) selectBoard(lesson.id);
       if (response) setMessages((list) => [...list, createMessage('model', response)]);
     } catch (error) {
+      if (askedIn !== sessionId.current) return;
       const reason = error instanceof Error ? error.message : '';
       const isKnown = /limit|too many|sign|unauthorized|used all/i.test(reason);
       setMessages((list) => [...list, createMessage('system', isKnown ? reason : 'Genie couldn’t answer that. Check your connection and ask again.')]);
     } finally {
-      setIsThinking(false);
+      if (askedIn === sessionId.current) setIsThinking(false);
     }
   };
 
@@ -185,9 +206,56 @@ export const usePulse = () => {
     });
   };
 
-  const startOver = () => {
+  const keepCurrent = async () => {
+    if (messagesRef.current.length || boardsRef.current.length) await saveChat(sessionId.current, messagesRef.current, boardsRef.current);
+  };
+
+  const loadChats = useCallback(async () => {
+    setHistoryError('');
+    try {
+      const response = await fetch(CHATS);
+      if (!response.ok) throw new Error();
+      setChats((await response.json()).chats);
+    } catch {
+      setHistoryError('We couldn’t load your chats. Try again in a moment.');
+    }
+  }, []);
+
+  const startOver = async () => {
     if (live !== 'off') toggleLive();
+    const saving = keepCurrent();
     sessionId.current = crypto.randomUUID();
+    setIsThinking(false);
+    setMessages([]);
+    commit([]);
+    await saving;
+    loadChats();
+  };
+
+  const openChat = async (id: string) => {
+    if (id === sessionId.current) return true;
+    setHistoryError('');
+    if (live !== 'off') toggleLive();
+    await keepCurrent();
+    const chat = await fetch(`${CHATS}/${id}`).then(async (response) => response.ok ? (await response.json()).chat : null).catch(() => null);
+    if (!chat) {
+      setHistoryError('We couldn’t open that chat. Try again.');
+      return false;
+    }
+    sessionId.current = id;
+    setIsThinking(false);
+    setMessages(chat.messages ?? []);
+    commit(chat.boards ?? []);
+    return true;
+  };
+
+  const deleteChat = async (id: string) => {
+    const response = await fetch(`${CHATS}/${id}`, { method: 'DELETE' }).catch(() => null);
+    if (!response?.ok && response?.status !== 404) return setHistoryError('That chat wasn’t deleted. Try again.');
+    setChats((list) => list?.filter((chat) => chat.id !== id) ?? null);
+    if (id !== sessionId.current) return;
+    sessionId.current = crypto.randomUUID();
+    setIsThinking(false);
     setMessages([]);
     commit([]);
   };
@@ -232,7 +300,18 @@ export const usePulse = () => {
     }
   }, [isRestored, messages, boards, activeId]);
 
+  useEffect(() => { messagesRef.current = messages; }, [messages]);
+
+  useEffect(() => {
+    if (!isRestored || isThinking || !(messages.length || boards.length)) return;
+    const id = sessionId.current;
+    const timer = setTimeout(() => saveChat(id, messages, boards), 1200);
+    return () => clearTimeout(timer);
+  }, [isRestored, isThinking, messages, boards]);
+
+  useEffect(() => { loadChats(); }, [loadChats]);
+
   useEffect(() => () => liveGenieService.disconnect(), []);
 
-  return { messages, boards, activeId, isThinking, live, ask, runCode, openBoard, closeBoard, selectBoard, updateBoard, toggleLive, startOver };
+  return { messages, boards, activeId, isThinking, live, ask, runCode, openBoard, closeBoard, selectBoard, updateBoard, toggleLive, startOver, chats, historyError, currentChat: sessionId.current, loadChats, openChat, deleteChat };
 };

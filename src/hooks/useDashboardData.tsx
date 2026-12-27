@@ -25,22 +25,6 @@ interface Profile {
   onboarding_completed?: boolean | null;
 }
 
-const LABELS: Record<string, [string, string]> = {
-  flashcards: ['flashcard', 'flashcards'],
-  quizzes: ['question', 'questions'],
-};
-
-const describeContents = (content: Record<string, unknown> | null): string[] => {
-  if (!content) return [];
-  if (Array.isArray(content.chapters)) return [`${content.chapters.length} chapters`];
-
-  const counts = Object.entries(LABELS).flatMap(([key, [one, many]]) => {
-    const items = content[key];
-    return Array.isArray(items) && items.length ? [`${items.length} ${items.length === 1 ? one : many}`] : [];
-  });
-  return [...counts, ...(content.notes ? ['notes'] : []), ...(content.mindmaps ? ['mind map'] : [])];
-};
-
 const loadStudyKits = async (): Promise<StudyKitSummary[]> => {
   const response = await fetch('/api/study-kit/list');
   if (!response.ok) throw new Error('Could not load study kits');
@@ -49,16 +33,41 @@ const loadStudyKits = async (): Promise<StudyKitSummary[]> => {
     id: kit.id,
     title: kit.title || 'Untitled study kit',
     createdAt: kit.created_at,
-    contents: describeContents(kit.generated_content),
+    contents: kit.contents ?? [],
   }));
+};
+
+export const useStudyKits = () => {
+  const [kits, setKits] = useState<StudyKitSummary[]>([]);
+  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+
+  useEffect(() => {
+    let isCurrent = true;
+    loadStudyKits()
+      .then((found) => {
+        if (!isCurrent) return;
+        setKits(found);
+        setStatus('ready');
+      })
+      .catch(() => isCurrent && setStatus('error'));
+    return () => { isCurrent = false; };
+  }, []);
+
+  const deleteKit = async (id: string) => {
+    const response = await fetch(`/api/study-kit/${id}`, { method: 'DELETE' }).catch(() => null);
+    if (!response?.ok) return false;
+    setKits((list) => list.filter((kit) => kit.id !== id));
+    return true;
+  };
+
+  return { kits, status, deleteKit };
 };
 
 export const useDashboardData = () => {
   const router = useRouter();
   const [profile, setProfile] = useState<Profile | null>(null);
   const [loading, setLoading] = useState(true);
-  const [studyKits, setStudyKits] = useState<StudyKitSummary[]>([]);
-  const [kitsStatus, setKitsStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const { kits: studyKits, status: kitsStatus, deleteKit: deleteStudyKit } = useStudyKits();
 
   useEffect(() => {
     let isCurrent = true;
@@ -77,23 +86,9 @@ export const useDashboardData = () => {
     };
 
     loadProfile().catch(() => isCurrent && setLoading(false));
-    loadStudyKits()
-      .then((kits) => {
-        if (!isCurrent) return;
-        setStudyKits(kits);
-        setKitsStatus('ready');
-      })
-      .catch(() => isCurrent && setKitsStatus('error'));
 
     return () => { isCurrent = false; };
   }, [router]);
-
-  const deleteStudyKit = async (id: string) => {
-    const response = await fetch(`/api/study-kit/${id}`, { method: 'DELETE' });
-    if (!response.ok) return false;
-    setStudyKits((kits) => kits.filter((kit) => kit.id !== id));
-    return true;
-  };
 
   return { profile, setProfile, loading, studyKits, kitsStatus, deleteStudyKit };
 };

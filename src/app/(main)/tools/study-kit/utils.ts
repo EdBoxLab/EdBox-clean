@@ -29,7 +29,7 @@ export function flattenChapterContent(content: any): any {
         for (const ch of chapters) {
             if (ch.notes?.[nt]) {
                 if (chapters.length > 1) {
-                    parts.push(`\n\n---\n\n## 📖 ${ch.title}\n\n${ch.notes[nt]}`);
+                    parts.push(`\n\n---\n\n# ${ch.title}\n\n${ch.notes[nt]}`);
                 } else {
                     parts.push(ch.notes[nt]);
                 }
@@ -158,7 +158,8 @@ export function normalizeContent(rawContent: any, requestedTypes: string[] = [])
 
         normalized.flashcards = cards.map((card: any) => ({
             front: card.front || card.question || 'No content',
-            back: card.back || card.answer || 'No content'
+            back: card.back || card.answer || 'No content',
+            hint: card.hint || ''
         }));
     }
 

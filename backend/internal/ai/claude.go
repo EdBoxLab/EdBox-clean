@@ -55,9 +55,18 @@ func (c *Claude) Write(ctx context.Context, request Request, onText func(string)
 			command.Env = append(command.Env, entry)
 		}
 	}
+	content := []any{}
+	for _, file := range request.Files {
+		kind := "image"
+		if file.MIME == "application/pdf" {
+			kind = "document"
+		}
+		content = append(content, map[string]any{"type": kind, "source": map[string]any{"type": "base64", "media_type": file.MIME, "data": file.Data}})
+	}
+	content = append(content, map[string]any{"type": "text", "text": request.Prompt})
 	input, err := json.Marshal(map[string]any{
 		"type":    "user",
-		"message": map[string]any{"role": "user", "content": []any{map[string]any{"type": "text", "text": request.Prompt}}},
+		"message": map[string]any{"role": "user", "content": content},
 	})
 	if err != nil {
 		return "", err

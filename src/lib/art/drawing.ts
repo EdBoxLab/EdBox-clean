@@ -19,6 +19,7 @@ export interface Wash {
   from: number;
   to: number;
   wobble?: number;
+  solid?: boolean;
   name?: string;
 }
 
@@ -77,11 +78,13 @@ const curve = (points: Point[], sharp = false) => {
   return `${path}L${at(points[points.length - 1])}`;
 };
 
+export const paintUrl = (wash: Wash, index: number) => `data:image/svg+xml,${encodeURIComponent(watercolour(wash, index))}`;
+
 const watercolour = ({ blobs = [], outline, x, y, width, height, wobble = 24 }: Wash, index: number) => {
   const shapes = outline
     ? `<path fill="${outline.color}" opacity="${outline.opacity ?? 0.8}" d="${curve(outline.points.map(([px, py]) => [(px - x) / width * 100, (py - y) / height * 100]), outline.sharp)}Z"/>`
     : blobs.map(({ color, cx, cy, rx, ry, opacity }) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${color}" opacity="${opacity}"/>`).join('');
-  return `<svg xmlns="${SVG}" viewBox="-20 -20 140 140" width="${width * 1.4}" height="${height * 1.4}" preserveAspectRatio="none"><filter id="w" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="${index * 7 + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${wobble}" xChannelSelector="R" yChannelSelector="G" result="d"/><feMorphology in="d" operator="erode" radius=".7" result="e"/><feComposite in="d" in2="e" operator="out" result="edge"/><feTurbulence type="fractalNoise" baseFrequency=".016 .024" numOctaves="3" seed="${index + 40}" result="g"/><feColorMatrix in="g" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 -2.6 0 2" result="pool"/><feComposite in="d" in2="pool" operator="in" result="body"/><feMerge><feMergeNode in="body"/><feMergeNode in="edge"/></feMerge></filter><g filter="url(#w)">${shapes}</g></svg>`;
+  return `<svg xmlns="${SVG}" viewBox="-20 -20 140 140" width="${width * 1.4}" height="${height * 1.4}" preserveAspectRatio="none"><filter id="w" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${index * 7 + 3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="${wobble}" xChannelSelector="R" yChannelSelector="G" result="d"/><feMorphology in="d" operator="erode" radius=".7" result="e"/><feComposite in="d" in2="e" operator="out" result="edge"/><feGaussianBlur in="edge" stdDeviation=".5" result="rim"/><feComponentTransfer in="rim" result="soft"><feFuncA type="linear" slope=".35"/></feComponentTransfer><feMerge><feMergeNode in="d"/><feMergeNode in="soft"/></feMerge></filter><g filter="url(#w)">${shapes}</g></svg>`;
 };
 
 const paintWash = (wash: Wash, index: number) => {
@@ -90,9 +93,9 @@ const paintWash = (wash: Wash, index: number) => {
   const image = new Image();
   node.width = Math.min(2400, width * 2.1);
   node.height = Math.min(2400, height * 2.1);
-  node.style.cssText = `position:absolute;left:${x - width * 0.2}px;top:${y - height * 0.2}px;width:${width * 1.4}px;height:${height * 1.4}px;mix-blend-mode:multiply;opacity:0`;
+  node.style.cssText = `position:absolute;left:${x - width * 0.2}px;top:${y - height * 0.2}px;width:${width * 1.4}px;height:${height * 1.4}px;mix-blend-mode:${wash.solid ? 'normal' : 'multiply'};opacity:0`;
   image.onload = () => node.getContext('2d')?.drawImage(image, 0, 0, node.width, node.height);
-  image.src = `data:image/svg+xml,${encodeURIComponent(watercolour(wash, index))}`;
+  image.src = paintUrl(wash, index);
   return node;
 };
 

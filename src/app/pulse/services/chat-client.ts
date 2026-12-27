@@ -17,6 +17,7 @@ export interface ChatRequest {
     lastActive?: string;
   };
   currentWindows?: any[];
+  earlier?: { role: string; text: string }[];
 }
 
 export interface ChatResponse {

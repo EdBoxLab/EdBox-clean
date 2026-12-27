@@ -1,0 +1,26 @@
+.deck { position: relative; height: clamp(19rem, 46vh, 26rem); perspective: 1600px; }
+.card { position: absolute; inset: 0; z-index: 2; width: 100%; transform-style: preserve-3d; transition: transform 0.65s cubic-bezier(0.3, 0.8, 0.25, 1); animation: deal 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.flipped { transform: rotateY(180deg); }
+@keyframes deal { from { opacity: 0; transform: translateY(26px) rotate(-3deg) scale(0.96); } }
+.face { position: absolute; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: clamp(24px, 5vw, 56px); border-radius: 40px 32px 42px 34px; background: #f6e3d2; backface-visibility: hidden; text-align: center; }
+.back { background: #123f3b; transform: rotateY(180deg); }
+.back :is(p, li, strong, div) { color: #fff; }
+.under { position: absolute; inset: 0; border-radius: 40px 32px 42px 34px; background: #dcebf4; transform: rotate(3.2deg) translateY(8px); }
+.second { background: #e4ecd3; transform: rotate(-2.4deg) translateY(4px); }
+
+.map { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, 26%) minmax(0, 1fr); align-items: stretch; column-gap: clamp(24px, 7vw, 110px); }
+.strands { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; }
+.strands path { fill: none; stroke-width: 11px; stroke-linecap: round; opacity: 0.5; animation: reach 0.9s both ease-out; }
+@keyframes reach { from { opacity: 0; } }
+.centre { z-index: 1; grid-column: 2; grid-row: 1; align-self: center; padding: 26px 22px; border-radius: 44px 36px 46px 38px; background: #123f3b; color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.05; text-align: center; }
+.left, .right { z-index: 1; grid-row: 1; display: flex; flex-direction: column; justify-content: space-around; gap: 16px; }
+.left { grid-column: 1; }
+.right { grid-column: 3; }
+.branch { width: 100%; padding: 18px 22px; border-radius: 28px 22px 30px 24px; background: color-mix(in srgb, var(--paint) 26%, #fff); text-align: left; transition: background-color 0.25s; }
+.branch:hover { background: color-mix(in srgb, var(--paint) 38%, #fff); }
+
+@media (max-width: 860px) {
+  .map { display: flex; flex-direction: column; gap: 14px; }
+  .strands { display: none; }
+  .left, .right { gap: 14px; }
+}

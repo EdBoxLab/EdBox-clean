@@ -66,22 +66,6 @@ func TestProgressReadsHalfWrittenJSON(t *testing.T) {
 	}
 }
 
-func TestPremium(t *testing.T) {
-	now := time.Now()
-	text := func(s string) *string { return &s }
-	later, earlier := now.Add(time.Hour), now.Add(-time.Hour)
-	for want, plans := range map[bool][]subscription{
-		true:  {{Plan: text("premium_monthly"), Status: text("active")}, {Plan: text("premium"), Status: text("cancelled"), PaidTo: &later}},
-		false: {{}, {Plan: text("free")}, {Plan: text("premium"), Status: text("cancelled"), PaidTo: &earlier}},
-	} {
-		for _, plan := range plans {
-			if plan.premium(now) != want {
-				t.Errorf("premium(%+v) should be %v", plan, want)
-			}
-		}
-	}
-}
-
 type fakeWriter struct {
 	mu      sync.Mutex
 	answers []string
@@ -147,7 +131,7 @@ func newWorld(t *testing.T, writer *fakeWriter) *world {
 		t.Fatal(err)
 	}
 	mux := http.NewServeMux()
-	w.service = New(db, writer, limit.New("", "", 60, time.Minute))
+	w.service = New(db, writer, limit.New("ai", "", "", 60, time.Minute))
 	w.service.Routes(mux)
 	app := httptest.NewServer(mux)
 	t.Cleanup(func() { app.Close(); database.Close() })

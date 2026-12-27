@@ -1,128 +1,52 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, Loader2, BookOpen } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
+import { Genie } from '@/components/brand/Genie';
+import { Markdown } from '@/components/Markdown';
 
 interface GenieSidePanelProps {
-    isOpen: boolean;
-    onClose: () => void;
-    contextText: string;
+  isOpen: boolean;
+  onClose: () => void;
+  contextText: string;
 }
 
-export function GenieSidePanel({ isOpen, onClose, contextText }: GenieSidePanelProps) {
-    const [explanation, setExplanation] = useState<string>('');
-    const [isLoading, setIsLoading] = useState(false);
+const Explanation = ({ text, onClose }: { text: string; onClose: () => void }) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [answer, setAnswer] = useState('');
+  const [error, setError] = useState('');
 
-    useEffect(() => {
-        if (isOpen && contextText) {
-            handleExplain();
-        } else {
-            setExplanation(''); // Reset on close
-        }
-    }, [isOpen, contextText]);
+  const explain = useCallback(async () => {
+    setError('');
+    const result = await fetch('/api/study-kit/explain', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) })
+      .then((response) => response.json())
+      .catch(() => ({ error: 'You seem to be offline. Try again when you’re back.' }));
+    if (result.answer) setAnswer(result.answer);
+    else setError(result.error ?? 'Genie couldn’t explain that. Try again.');
+  }, [text]);
 
-    const handleExplain = async () => {
-        setIsLoading(true);
-        setExplanation('');
+  useEffect(() => {
+    dialogRef.current?.showModal();
+    explain();
+  }, [explain]);
 
-        try {
-            // We use a simplified fetch here, assuming an API endpoint exists or reusing the generation endpoint in a lightweight way.
-            // For now, let's use the study-kit generate-more endpoint but repurposed, or even better, a new quick endpoint.
-            // Since we don't have a dedicated "explain snippet" endpoint yet, I'll simulate or use the chat API if available. 
-            // Looking at file structure, `api/chat` might be best, but `api/study-kit/generate` is safer for now if we craft the prompt right.
+  return (
+    <dialog
+      ref={dialogRef}
+      onClose={onClose}
+      onClick={(event) => event.target === dialogRef.current && onClose()}
+      aria-label="Genie explains"
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white p-6 text-foreground backdrop:bg-[#123f3b]/30 open:animate-in open:slide-in-from-right-24 open:fade-in sm:rounded-l-[32px]"
+    >
+      <button onClick={onClose} aria-label="Close" className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-secondary hover:bg-accent"><X size={20} aria-hidden /></button>
+      <Genie className="h-16 w-16" isThinking={!answer && !error} />
+      <p className="mt-5 line-clamp-4 rounded-[22px_18px_24px_19px] bg-secondary px-4 py-3 font-medium">{text}</p>
+      <div role="status" className="mt-5 text-lg">
+        {answer ? <Markdown>{answer}</Markdown> : error ? <><p>{error}</p><button onClick={explain} className="btn btn-fill mt-4">Try again</button></> : <span className="pen">Hmm, let me think</span>}
+      </div>
+    </dialog>
+  );
+};
 
-            // Let's assume we use a specialized prompt to the generate endpoint for now for simplicity, 
-            // OR ideally we should use the `GenieAssistant` logic. 
-            // Given the constraints, I will use `api/study-kit/generate` with a custom prompt for a "note" of depth "summary" on this specific text.
-
-            const response = await fetch('/api/study-kit/generate', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    prompt: `Explain this concept simply: "${contextText}"`,
-                    contentTypes: ['notes'],
-                    notesDepth: 'summary', // Short explanation
-                    itemCount: 1,
-                    customInstructions: 'Act as a tutor explaining a specific term. Be concise (max 150 words). Use "Compare to" or "Analogy" if helpful.'
-                })
-            });
-
-            const data = await response.json();
-            if (data.success && data.content && data.content.notes) {
-                setExplanation(data.content.notes);
-            } else {
-                setExplanation('Sorry, I couldn\'t explain that right now.');
-            }
-        } catch (error) {
-            console.error('Genie explanation failed:', error);
-            setExplanation('An error occurred while asking Genie.');
-        } finally {
-            setIsLoading(false);
-        }
-    };
-
-    return (
-        <AnimatePresence>
-            {isOpen && (
-                <>
-                    {/* Backdrop */}
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        onClick={onClose}
-                        className="fixed inset-0 bg-black/20 backdrop-blur-[1px] z-[60]"
-                    />
-
-                    {/* Panel */}
-                    <motion.div
-                        initial={{ x: '100%' }}
-                        animate={{ x: 0 }}
-                        exit={{ x: '100%' }}
-                        transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-                        className="fixed right-0 top-0 bottom-0 w-full sm:w-[400px] bg-background border-l border-border shadow-2xl z-[70] flex flex-col"
-                    >
-                        {/* Header */}
-                        <div className="p-4 border-b border-border flex items-center justify-between bg-card">
-                            <div className="flex items-center gap-2 text-primary font-bold">
-                                <Sparkles className="w-4 h-4" />
-                                <span>Genie Explains</span>
-                            </div>
-                            <button onClick={onClose} className="p-2 hover:bg-muted rounded-lg transition text-muted-foreground hover:text-foreground">
-                                <X className="w-5 h-5" />
-                            </button>
-                        </div>
-
-                        {/* Content */}
-                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar">
-                            <div className="mb-6">
-                                <h4 className="text-xs text-muted-foreground font-bold mb-2 flex items-center gap-2">
-                                    <BookOpen className="w-3 h-3" /> Selected Context
-                                </h4>
-                                <div className="p-3 bg-card rounded-lg border-l-2 border-primary text-foreground text-sm italic">
-                                    "{contextText}"
-                                </div>
-                            </div>
-
-                            {isLoading ? (
-                                <div className="flex flex-col items-center justify-center py-12 text-muted-foreground gap-3">
-                                    <Loader2 className="w-8 h-8 animate-spin text-primary0" />
-                                    <p className="text-sm">Consulting the library...</p>
-                                </div>
-                            ) : (
-                                <div className="prose prose-sm max-w-none">
-                                    <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                                        {explanation}
-                                    </ReactMarkdown>
-                                </div>
-                            )}
-                        </div>
-                    </motion.div>
-                </>
-            )}
-        </AnimatePresence>
-    );
-}
+export const GenieSidePanel = ({ isOpen, onClose, contextText }: GenieSidePanelProps) =>
+  isOpen && contextText ? <Explanation key={contextText} text={contextText} onClose={onClose} /> : null;

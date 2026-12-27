@@ -20,10 +20,35 @@ type Request struct {
 	Prompt    string
 	JSON      bool
 	MaxTokens int
+	Fast      bool
+	Files     []File
+}
+
+type File struct {
+	MIME string
+	Data string
 }
 
 type Writer interface {
 	Write(ctx context.Context, request Request, onText func(soFar string)) (string, error)
+}
+
+func Twice(ctx context.Context, writer Writer, patience time.Duration, request Request, onText func(string), use func(answer string) error) error {
+	attempt := func() error {
+		ctx, cancel := context.WithTimeout(ctx, patience)
+		defer cancel()
+		answer, err := writer.Write(ctx, request, onText)
+		if err != nil {
+			return err
+		}
+		return use(answer)
+	}
+	err := attempt()
+	if err == nil || ctx.Err() != nil {
+		return err
+	}
+	slog.Warn("AI attempt failed, trying once more", "error", err)
+	return attempt()
 }
 
 type key struct {
@@ -39,14 +64,15 @@ type Remote struct {
 	rest      map[string]time.Time
 	next      int
 	model     string
+	fast      string
 	geminiURL string
 	groqURL   string
 }
 
 var errBusy = errors.New("key is out of quota")
 
-func NewRemote(geminiKeys []string, geminiModel string, groqKeys []string) *Remote {
-	r := &Remote{http: &http.Client{}, rest: map[string]time.Time{}, model: geminiModel,
+func NewRemote(geminiKeys []string, geminiModel, fastModel string, groqKeys []string) *Remote {
+	r := &Remote{http: &http.Client{}, rest: map[string]time.Time{}, model: geminiModel, fast: fastModel,
 		geminiURL: "https://generativelanguage.googleapis.com/v1beta/models/", groqURL: "https://api.groq.com/openai/v1/chat/completions"}
 	for _, value := range geminiKeys {
 		r.keys = append(r.keys, key{"gemini", value, r.gemini})
@@ -112,20 +138,29 @@ func (r *Remote) Write(ctx context.Context, request Request, onText func(string)
 }
 
 func (r *Remote) gemini(ctx context.Context, apiKey string, request Request, onText func(string)) (string, error) {
+	model := r.model
+	if request.Fast {
+		model = r.fast
+	}
+	parts := []any{}
+	for _, file := range request.Files {
+		parts = append(parts, map[string]any{"inlineData": map[string]any{"mimeType": file.MIME, "data": file.Data}})
+	}
+	parts = append(parts, map[string]any{"text": request.Prompt})
 	generation := map[string]any{"maxOutputTokens": request.MaxTokens, "temperature": 0.7}
 	if request.JSON {
 		generation["responseMimeType"] = "application/json"
 	}
-	if strings.HasPrefix(r.model, "gemini-3") {
+	if strings.HasPrefix(model, "gemini-3") {
 		generation["thinkingConfig"] = map[string]any{"thinkingLevel": "low"}
 	}
 	body := map[string]any{
 		"systemInstruction": map[string]any{"parts": []any{map[string]any{"text": request.System}}},
-		"contents":          []any{map[string]any{"role": "user", "parts": []any{map[string]any{"text": request.Prompt}}}},
+		"contents":          []any{map[string]any{"role": "user", "parts": parts}},
 		"generationConfig":  generation,
 	}
 	var finish string
-	text, err := r.stream(ctx, r.geminiURL+r.model+":streamGenerateContent?alt=sse",
+	text, err := r.stream(ctx, r.geminiURL+model+":streamGenerateContent?alt=sse",
 		http.Header{"X-Goog-Api-Key": {apiKey}}, body, onText, func(data []byte) (string, error) {
 			var event struct {
 				Candidates []struct {
@@ -161,6 +196,9 @@ func (r *Remote) gemini(ctx context.Context, apiKey string, request Request, onT
 }
 
 func (r *Remote) groq(ctx context.Context, apiKey string, request Request, onText func(string)) (string, error) {
+	if len(request.Files) > 0 {
+		return "", errors.New("groq cannot read files")
+	}
 	body := map[string]any{
 		"model":       "llama-3.3-70b-versatile",
 		"temperature": 0.7,

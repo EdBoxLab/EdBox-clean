@@ -5,9 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import OnboardingForm from '@/components/OnboardingForm';
 import { Island, MAX_TREES } from '@/components/dashboard/Island';
-import { StudyKitList } from '@/components/dashboard/StudyKitList';
 import { TreePanel } from '@/components/dashboard/TreePanel';
-import { WeekStreak } from '@/components/dashboard/WeekStreak';
+import { Underground } from '@/components/dashboard/Underground';
 import { useDashboardData } from '@/hooks/useDashboardData';
 import { useLessons } from '@/hooks/useLessons';
 import { takeFirstQuestion } from '@/lib/first-question';
@@ -119,13 +118,7 @@ const Dashboard = () => {
         </div>
       </section>
 
-      <div className="mx-auto grid max-w-6xl items-start gap-10 px-[clamp(20px,5vw,80px)] py-14 lg:grid-cols-[1fr_20rem] lg:py-20">
-        <section className="min-w-0">
-          <h2 className="mb-5 text-[clamp(1.9rem,3.6vw,2.8rem)] leading-tight">Your notes and kits</h2>
-          <StudyKitList kits={studyKits} status={kitsStatus} onDelete={deleteStudyKit} />
-        </section>
-        <WeekStreak />
-      </div>
+      <Underground kits={studyKits} status={kitsStatus} onDelete={deleteStudyKit} />
     </>
   );
 };

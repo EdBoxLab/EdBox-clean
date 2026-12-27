@@ -15,6 +15,7 @@ type Config struct {
 	ServiceKey   string
 	GeminiKeys   []string
 	GeminiModel  string
+	GeminiFast   string
 	GroqKeys     []string
 	RedisURL     string
 	RedisToken   string
@@ -31,6 +32,7 @@ func Load() (Config, error) {
 		ServiceKey:   os.Getenv("SUPABASE_SERVICE_ROLE_KEY"),
 		GeminiKeys:   numbered("GEMINI_API_KEY", 15),
 		GeminiModel:  either(os.Getenv("GEMINI_MODEL"), "gemini-3.1-pro-preview"),
+		GeminiFast:   either(os.Getenv("GEMINI_FAST_MODEL"), "gemini-3.1-flash-lite-preview"),
 		GroqKeys:     numbered("GROQ_API_KEY", 38),
 		RedisURL:     strings.TrimRight(os.Getenv("UPSTASH_REDIS_REST_URL"), "/"),
 		RedisToken:   os.Getenv("UPSTASH_REDIS_REST_TOKEN"),

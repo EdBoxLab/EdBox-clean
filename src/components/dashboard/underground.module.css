@@ -1,0 +1,7 @@
+.ground { --grow: 0; position: relative; isolation: isolate; background: linear-gradient(#e9c4ae, #f3dccd 60%, #f7e7dc); }
+.turf { position: absolute; z-index: 1; inset-inline: 0; bottom: calc(100% - 2px); width: 100%; height: clamp(64px, 9vw, 120px); }
+.soil { z-index: -2; }
+.roots { position: absolute; z-index: -1; --rise: clamp(34px, 4.8vw, 64px); inset: calc(var(--rise) * -1) 0 0; width: 100%; height: calc(100% + var(--rise)); }
+.roots path { fill: none; stroke: #c08c6e; stroke-linecap: round; opacity: 0.34; stroke-dasharray: 1 1.02; stroke-dashoffset: calc(1 - clamp(0, (var(--grow) - var(--from)) * 3.4, 1)); }
+.inside { max-width: 80rem; margin-inline: auto; padding: clamp(56px, 8vw, 110px) clamp(20px, 5vw, 80px) clamp(64px, 9vw, 120px); }
+@media (prefers-reduced-motion: reduce) { .roots path { stroke-dashoffset: 0; } }

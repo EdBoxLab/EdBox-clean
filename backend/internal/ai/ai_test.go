@@ -28,7 +28,7 @@ func TestGeminiMovesToTheNextKeyAndIgnoresThoughts(t *testing.T) {
 	}))
 	defer server.Close()
 
-	remote := NewRemote([]string{"one", "two"}, "gemini-3.1-pro-preview", nil)
+	remote := NewRemote([]string{"one", "two"}, "gemini-3.1-pro-preview", "gemini-3.1-flash-lite-preview", nil)
 	remote.geminiURL = server.URL + "/"
 	var steps []string
 	text, err := remote.Write(context.Background(), Request{JSON: true}, func(soFar string) { steps = append(steps, soFar) })
@@ -50,7 +50,7 @@ func TestFallsBackToGroqWhenGeminiIsCutShort(t *testing.T) {
 	}))
 	defer groq.Close()
 
-	remote := NewRemote([]string{"one", "two"}, "gemini-3.1-pro-preview", []string{"g"})
+	remote := NewRemote([]string{"one", "two"}, "gemini-3.1-pro-preview", "gemini-3.1-flash-lite-preview", []string{"g"})
 	remote.geminiURL, remote.groqURL = gemini.URL+"/", groq.URL
 	if text, err := remote.Write(context.Background(), Request{}, nil); err != nil || text != "whole" {
 		t.Fatalf("got %q %v", text, err)

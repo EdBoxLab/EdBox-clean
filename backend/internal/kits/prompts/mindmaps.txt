@@ -1,0 +1,2 @@
+Make a mind map with 4 to 7 branches that show how the ideas fit together.
+Return only a JSON object: {"central": "the topic", "branches": [{"topic": "", "subtopics": ["3 to 5 short points"], "details": "two to four sentences explaining this branch, with an example"}]}

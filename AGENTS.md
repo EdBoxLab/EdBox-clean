@@ -3,7 +3,7 @@ EdBox is a comprehensive educational platform designed to empower learners with 
 
 ## Tech Stack
 - **Frontend**: Next.js 16 (App Router)
-- **Backend**: Go in `backend/`, standard library only. Lessons live there now; other API routes in `src/app/api` move over one area at a time
+- **Backend**: Go in `backend/`, standard library only. Lessons, study kits and saved Genie chats live there; other API routes in `src/app/api` move over one area at a time
 - **Database & Auth**: Supabase (PostgreSQL, Auth, Storage)
 - **Styling**: Tailwind CSS
 - **AI Models**: Google Gemini, Groq (Llama), 

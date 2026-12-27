@@ -31,7 +31,3 @@ func readProgress(soFar string) Progress {
 	progress.Marks = strings.Count(soFar, `"kind"`)
 	return progress
 }
-
-func (p Progress) same(other Progress) bool {
-	return p.Title == other.Title && len(p.Headings) == len(other.Headings) && p.Marks == other.Marks
-}

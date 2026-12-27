@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import type { Lesson, Way } from '@/lib/lessons/schema';
-import { runJob } from '@/lib/lessons/stream';
+import { runJob } from '@/lib/jobs';
 import { AskGenie } from './AskGenie';
 import { Illustration } from './Illustration';
 import styles from './lesson.module.css';

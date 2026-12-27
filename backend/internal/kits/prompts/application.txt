@@ -1,0 +1,2 @@
+Write notes about using this in real life. Use Markdown and start with a "# " title.
+Cover: "## Where you will meet this" with real situations, "## Worked examples" with two or three complete problems solved one step at a time, "## Which one do I use?" for choosing between ideas, and "## Try these" with 3 or 4 practice problems, each with a hint. Use code only if the subject is programming.

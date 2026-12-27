@@ -11,14 +11,14 @@ import (
 )
 
 type Limiter struct {
-	url, token string
-	max        int
-	window     time.Duration
-	http       *http.Client
+	name, url, token string
+	max              int
+	window           time.Duration
+	http             *http.Client
 }
 
-func New(url, token string, max int, window time.Duration) *Limiter {
-	return &Limiter{url: url, token: token, max: max, window: window, http: &http.Client{Timeout: 3 * time.Second}}
+func New(name, url, token string, max int, window time.Duration) *Limiter {
+	return &Limiter{name: name, url: url, token: token, max: max, window: window, http: &http.Client{Timeout: 3 * time.Second}}
 }
 
 func (l *Limiter) Allow(ctx context.Context, user string) bool {
@@ -26,7 +26,7 @@ func (l *Limiter) Allow(ctx context.Context, user string) bool {
 		return true
 	}
 	seconds := int64(l.window.Seconds())
-	key := fmt.Sprintf("edbox:ratelimit:backend-ai:%s:%d", user, time.Now().Unix()/seconds)
+	key := fmt.Sprintf("edbox:ratelimit:backend-%s:%s:%d", l.name, user, time.Now().Unix()/seconds)
 	body, _ := json.Marshal([][]any{{"INCR", key}, {"EXPIRE", key, seconds}})
 	request, err := http.NewRequestWithContext(ctx, http.MethodPost, l.url+"/pipeline", bytes.NewReader(body))
 	if err != nil {

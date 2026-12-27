@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { DropField } from '@/components/brand/DropField';
 import { Logo } from '@/components/brand/Logo';
-import { runJob, SignedOut, type LessonProgress } from '@/lib/lessons/stream';
+import { runJob, SignedOut } from '@/lib/jobs';
+import type { LessonProgress } from '@/lib/lessons/schema';
 
 const PLANS = ['Finding the simplest way in', 'Planning the picture', 'Choosing the best example', 'Making it simpler still'];
 
@@ -25,7 +26,7 @@ export const Growing = ({ topic }: { topic: string }) => {
     setFailure('');
     setProgress({});
     setPlan(0);
-    runJob<{ id: string }>('/api/lessons', { topic }, setProgress)
+    runJob<{ id: string }, LessonProgress>('/api/lessons', { topic }, setProgress)
       .then(({ id }) => router.replace(`/learn/${id}`))
       .catch((error: Error) => error instanceof SignedOut ? router.replace('/login') : setFailure(error.message));
   }, [topic, router]);

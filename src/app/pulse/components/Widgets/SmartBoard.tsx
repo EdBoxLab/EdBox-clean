@@ -2,8 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Eraser, Pencil, Trash2 } from 'lucide-react';
-import { Markdown } from '@/components/Markdown';
-import styles from '../../pulse.module.css';
+import { Sheet } from '@/components/Sheet';
 
 interface SmartBoardProps {
   data?: { content?: string; imageData?: string; action?: 'clear' | 'write'; [key: string]: any };
@@ -107,7 +106,7 @@ const SmartBoard = ({ data = {}, onUpdate }: SmartBoardProps) => {
       </div>
 
       <div ref={pageRef} className="relative min-h-[70vh] px-[clamp(20px,5vw,72px)] pb-20 pt-20 lg:pt-14">
-        <div className={`max-w-[66ch] ${styles.sheet}`}><Markdown>{content}</Markdown></div>
+        <Sheet>{content}</Sheet>
         <canvas
           ref={canvasRef}
           onPointerDown={(event) => draw(event, true)}

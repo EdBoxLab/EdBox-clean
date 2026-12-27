@@ -26,7 +26,11 @@ Open http://localhost:3000 and sign in with `dev@edbox.local` / `edbox-local`. T
 
 Your chats stay on your computer, in the `.local` folder. Your questions count towards your own Claude limits.
 
-## Put it online
+## The public site
+
+`npm run build:site` builds the front page on its own into `site/out`. That folder is what runs at https://edbox.rimbra.live. It has no sign-in, database or AI.
+
+## Host the whole app
 
 The `Dockerfile` builds one container with the website and the Go backend. Set the variables in `.env.example`. A public site can't run on a personal Claude subscription, so it needs its own AI keys.
 
@@ -36,3 +40,7 @@ The `Dockerfile` builds one container with the website and the Go backend. Set t
 - `src/`: Next.js app
 - `npm run studio`: design canvas on http://localhost:4400
 - `npm test`, `npm run type-check`, and `go test ./...` inside `backend/`
+
+## Licence
+
+[AGPL-3.0](LICENSE). Use it, change it and share it. If you run a changed version for other people, share your code under the same licence.

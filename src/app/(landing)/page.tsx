@@ -18,8 +18,8 @@ export default function LandingPage() {
         <section className="relative bg-[#123f3b] text-white">
           <div className="mx-auto grid max-w-6xl gap-12 px-[clamp(20px,5vw,96px)] py-20 sm:py-28 lg:grid-cols-[1.1fr_1fr] lg:items-end">
             <div>
-              <h2 className="text-[clamp(2.2rem,5.4vw,4.4rem)] leading-[1.03]">Got an exam? Bring your notes.</h2>
-              <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#d3e4dc]">Upload what your teacher gave you. EdBox turns it into flashcards, quizzes and a summary you’ll want to read.</p>
+              <h2 className="text-[clamp(2.2rem,5.4vw,4.4rem)] leading-[1.03]">Stuck on something? Ask Genie.</h2>
+              <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#d3e4dc]">It draws you something to play with, then keeps going until it makes sense.</p>
             </div>
             <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:justify-end">
               <Link href="/signup" className="btn border-white bg-white text-[#123f3b] hover:bg-[#d3e4dc]">Start free</Link>

@@ -166,7 +166,7 @@ const Caption = ({ from, to = 3, kind = '', children }: { from: number; to?: num
   <div className={`${styles.caption} ${styles[kind] ?? ''}`} data-from={from} data-to={to}>{children}</div>
 );
 
-export const Story = () => {
+export const Story = ({ ending }: { ending?: ReactNode }) => {
   const stageRef = useRef<HTMLDivElement>(null);
   const storyRef = useRef<ReturnType<typeof startStory> | null>(null);
   const [question, setQuestion] = useState('');
@@ -230,10 +230,12 @@ export const Story = () => {
         </Caption>
         <Caption from={0.94} kind="last">
           <h2>Nobody else’s island looks like yours.</h2>
-          <form onSubmit={begin} className={`askbox ${styles.form}`}>
-            <input value={question} onChange={(event) => setQuestion(event.target.value)} aria-label="Ask your first question" placeholder="Ask your first question" />
-            <button className="btn btn-fill">Plant it</button>
-          </form>
+          {ending ?? (
+            <form onSubmit={begin} className={`askbox ${styles.form}`}>
+              <input value={question} onChange={(event) => setQuestion(event.target.value)} aria-label="Ask your first question" placeholder="Ask your first question" />
+              <button className="btn btn-fill">Plant it</button>
+            </form>
+          )}
         </Caption>
       </div>
     </div>

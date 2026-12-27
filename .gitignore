@@ -299,3 +299,8 @@ next-env.d.ts
 
 .local/
 public/widget-runtime.*
+
+/site/.next
+/site/out
+/site/public
+/site/next-env.d.ts

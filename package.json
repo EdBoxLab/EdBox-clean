@@ -2,6 +2,7 @@
   "name": "edbox",
   "version": "0.1.0",
   "private": true,
+  "license": "AGPL-3.0-only",
   "scripts": {
     "dev": "node scripts/build-widget-runtime.mjs && next dev --turbo",
     "build": "node scripts/build-widget-runtime.mjs && next build --webpack",
@@ -12,7 +13,8 @@
     "vercel-build": "node scripts/build-widget-runtime.mjs && next build --webpack",
     "local": "node scripts/local.mjs",
     "build:widgets": "node scripts/build-widget-runtime.mjs",
-    "studio": "node studio/server.mjs"
+    "studio": "node studio/server.mjs",
+    "build:site": "node scripts/build-site.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.40.0",

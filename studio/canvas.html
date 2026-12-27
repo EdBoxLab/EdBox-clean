@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>EdBox studio</title>
+<style>
+@font-face { font-family: Figtree; src: url(/fonts/figtree.woff2); font-weight: 300 900; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { font: 500 15px/1.45 Figtree, sans-serif; color: #202724; background: #d9dedb; user-select: none; }
+#view { position: absolute; inset: 0; cursor: grab; touch-action: none; }
+#view.drag { cursor: grabbing; }
+#world { position: absolute; transform-origin: 0 0; will-change: transform; }
+.group { position: absolute; font-size: 84px; font-weight: 650; letter-spacing: -.03em; white-space: nowrap; }
+.frame { position: absolute; }
+.frame header { position: absolute; left: 0; right: 0; bottom: calc(100% + 18px); font-size: 30px; line-height: 1.25; }
+.frame header b { font-weight: 650; display: block; }
+.frame header span { color: #59645f; }
+.sheet { position: relative; width: 100%; height: 100%; background: #eef1ef center / cover no-repeat; overflow: hidden; border-radius: 6px; }
+.frame.picked .sheet { outline: 10px solid #e2532b; outline-offset: 8px; }
+.sheet iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.frame:not(.active) iframe { pointer-events: none; }
+.bar { position: absolute; top: calc(100% + 20px); left: 0; right: 0; display: flex; gap: 14px; font-size: 28px; }
+.bar button, .bar a { font: inherit; color: inherit; text-decoration: none; border: 0; background: #fff; border-radius: 16px; padding: 14px 26px; cursor: pointer; white-space: nowrap; }
+.bar button:hover, .bar a:hover { background: #202724; color: #fff; }
+.picked .pick { background: #e2532b; color: #fff; }
+.bar textarea { flex: 1; min-width: 0; font: inherit; color: inherit; resize: none; height: 68px; overflow: hidden; border: 0; border-radius: 16px; padding: 14px 22px; background: #fff; user-select: text; }
+.bar textarea:focus, .bar :focus-visible, #tools :focus-visible { outline: 4px solid #1f7a6c; }
+#tools { position: fixed; left: 16px; bottom: 16px; display: flex; gap: 4px; background: #202724; color: #fff; border-radius: 12px; padding: 5px; }
+#tools button { font: inherit; color: inherit; background: none; border: 0; border-radius: 8px; min-width: 40px; height: 36px; padding: 0 12px; cursor: pointer; }
+#tools button:hover { background: #ffffff22; }
+body:has(.active) #tip { opacity: 0; }
+#tip { position: fixed; right: 18px; bottom: 24px; color: #59645f; }
+</style>
+<div id="view"><div id="world"></div></div>
+<div id="tools"><button data-zoom=".8" aria-label="Zoom out">−</button><button id="fit">Show all</button><button data-zoom="1.25" aria-label="Zoom in">+</button></div>
+<div id="tip">Drag to move, scroll to zoom, double-click a design to use it, Esc to leave it</div>
+<script type="module">
+const view = document.querySelector('#view'), world = document.querySelector('#world');
+const GAP = 150, ROW = 420, LIVE_LIMIT = 2;
+let camera = JSON.parse(localStorage.camera ?? 'null'), frames = [], notes = {}, bounds = { width: 1, height: 1 }, active = null, live = [];
+
+const apply = () => { world.style.transform = `translate(${camera.x}px,${camera.y}px) scale(${camera.z})`; localStorage.camera = JSON.stringify(camera); };
+const fit = ({ x = 0, y = 0, width, height }, pad = 70) => {
+  const z = Math.min((innerWidth - pad * 2) / width, (innerHeight - pad * 2) / height, 1);
+  camera = { z, x: (innerWidth - width * z) / 2 - x * z, y: (innerHeight - height * z) / 2 - y * z };
+  apply();
+};
+const zoom = (factor, cx = innerWidth / 2, cy = innerHeight / 2) => {
+  const z = Math.min(2, Math.max(.05, camera.z * factor)), k = z / camera.z;
+  camera = { z, x: cx - (cx - camera.x) * k, y: cy - (cy - camera.y) * k };
+  apply();
+};
+const save = (id, change) => { notes[id] = { ...notes[id], ...change }; fetch('/api/notes', { method: 'POST', body: JSON.stringify({ id, ...notes[id] }) }); };
+const stop = (item) => { item.node.querySelector('iframe')?.remove(); live = live.filter((other) => other !== item); };
+const play = (item) => {
+  if (live.includes(item)) return;
+  while (live.length >= LIVE_LIMIT) stop(live[0]);
+  const frame = document.createElement('iframe');
+  frame.src = item.src; frame.title = item.title;
+  item.node.querySelector('.sheet').append(frame);
+  live.push(item);
+};
+const leave = () => { active?.node.classList.remove('active'); active = null; };
+const enter = (item) => { leave(); play(item); active = item; item.node.classList.add('active'); fit(item, 60); };
+
+const render = async () => {
+  const data = await (await fetch('/api/frames')).json();
+  notes = data.notes; world.replaceChildren(); frames = []; live = []; active = null;
+  let y = 0, right = 0;
+  for (const { group, frames: list } of data.groups) {
+    const label = Object.assign(document.createElement('div'), { className: 'group', textContent: group.replace(/^\d+-/, '').replaceAll('-', ' ') });
+    label.style.cssText = `left:0;top:${y}px`; world.append(label); y += 230;
+    let x = 0, tall = 0;
+    for (const data of list) {
+      const item = { ...data, x, y }, node = item.node = document.createElement('section');
+      node.className = `frame ${notes[item.id]?.picked ? 'picked' : ''}`;
+      node.style.cssText = `left:${x}px;top:${y}px;width:${item.width}px;height:${item.height}px`;
+      node.innerHTML = '<header><b></b><span></span></header><div class="sheet"></div><div class="bar"><button class="pick">I like this</button><textarea placeholder="Write a note for Claude"></textarea><button class="use">Use it</button><a target="_blank">Full screen</a></div>';
+      node.querySelector('b').textContent = item.title; node.querySelector('span').textContent = item.idea;
+      if (item.poster) node.querySelector('.sheet').style.backgroundImage = `url("${item.poster}")`; else queueMicrotask(() => play(item));
+      node.querySelector('a').href = item.src; node.querySelector('.use').onclick = () => enter(item);
+      node.querySelector('.pick').onclick = () => save(item.id, { picked: node.classList.toggle('picked') });
+      const box = node.querySelector('textarea'); box.value = notes[item.id]?.note ?? ''; box.onchange = () => save(item.id, { note: box.value });
+      node.querySelector('.sheet').ondblclick = () => enter(item);
+      world.append(node); frames.push(item); x += item.width + GAP; tall = Math.max(tall, item.height);
+    }
+    right = Math.max(right, x - GAP); y += tall + ROW;
+  }
+  bounds = { width: right, height: y - ROW + 120 };
+  camera ? apply() : fit(bounds);
+};
+
+view.addEventListener('wheel', (event) => { event.preventDefault(); event.shiftKey ? (camera.x -= event.deltaY, apply()) : zoom(Math.exp(-event.deltaY * .0014), event.clientX, event.clientY); }, { passive: false });
+view.addEventListener('pointerdown', (event) => {
+  if (event.target.closest('.bar') || event.button > 1) return;
+  if (active && !active.node.contains(event.target)) leave();
+  const start = { x: event.clientX - camera.x, y: event.clientY - camera.y };
+  view.classList.add('drag');
+  const move = (next) => { camera.x = next.clientX - start.x; camera.y = next.clientY - start.y; apply(); };
+  const end = () => { view.classList.remove('drag'); removeEventListener('pointermove', move); removeEventListener('pointerup', end); };
+  addEventListener('pointermove', move); addEventListener('pointerup', end);
+});
+addEventListener('keydown', (event) => { if (event.key === 'Escape') { leave(); document.activeElement.blur(); } });
+document.querySelectorAll('[data-zoom]').forEach((button) => { button.onclick = () => zoom(Number(button.dataset.zoom)); });
+document.querySelector('#fit').onclick = () => { leave(); fit(bounds); };
+new EventSource('/api/events').onmessage = render;
+render();
+</script>
+</html>

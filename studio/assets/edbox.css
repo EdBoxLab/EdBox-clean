@@ -1,0 +1,10 @@
+@font-face{font-family:Hedvig;src:url(/fonts/hedvig.woff2)}@font-face{font-family:Onest;src:url(/fonts/onest.woff2);font-weight:100 900}@font-face{font-family:Pen;src:url(/fonts/pen.woff2)}
+:root{--ink:#123f3b;--soft:#46635f;--leaf:#2f7f73;--mist:#d3e4dc;--coral:#c24a33;--wobble:28px 23px 30px 25px}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;color:var(--ink);background:#fff;font:450 18px/1.5 Onest;overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Hedvig;font-weight:400;letter-spacing:-.03em;line-height:1.05;text-wrap:balance}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0}a{color:inherit}
+.pen{font:400 28px/1.05 Pen}.fill{background:var(--ink);color:#fff;border-radius:var(--wobble);padding:15px 26px;font-weight:580;text-decoration:none;display:inline-block}.fill:hover{background:var(--leaf)}
+.line{border:2px solid var(--ink);border-radius:var(--wobble);padding:13px 22px;font-weight:550}.line:hover,.line[aria-pressed=true]{background:var(--mist)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:12px}
+.brand{display:flex;align-items:center;gap:9px;font:400 27px Hedvig;letter-spacing:-.02em;text-decoration:none}.brand svg{width:34px}
+.askbox{display:flex;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:34px 28px 36px 30px;padding:6px}.askbox:focus-within{box-shadow:0 0 0 5px #8fc6b4}.askbox input{flex:1;min-width:0;border:0;background:none;outline:0;padding:0 16px;font-size:19px}.askbox input::placeholder{color:#55706c}.askbox .fill{padding:14px 22px;border-radius:27px 22px 29px 24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>1. The living e</title><meta name="size" content="1280x860"><meta name="idea" content="An e drawn from a box. The outside changes with the subject, the e never does.">
+<style>
+@font-face{font-family:Onest;src:url(/fonts/onest.woff2);font-weight:100 900}
+*{box-sizing:border-box}body{margin:0;height:860px;font:500 17px/1.4 Onest;color:#12312b;background:#f3f6f4;display:grid;grid-template:560px 1fr/1fr 1fr}
+.hero{background:#12312b;color:#ffcf5c;display:grid;place-items:center}.hero svg{width:330px}
+.word{display:flex;align-items:center;justify-content:center;gap:22px;font-size:104px;font-weight:640;letter-spacing:-.055em}.word svg{width:104px}
+.set{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,1fr)}.set div{display:flex;flex-direction:column;justify-content:space-between;padding:26px}.set svg{width:104px}
+</style><body><div class="hero"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"><path id="p"/></svg></div>
+<div class="word"><span id="w" style="display:contents"></span><span>edbox</span></div><div class="set" id="s"></div>
+<script type="module">import{mark,live}from'/assets/mark.js';live(document.querySelector('#p'));document.querySelector('#w').innerHTML=mark('box');
+document.querySelector('#s').innerHTML=[['box','Everyday','#ffffff','#12312b'],['flower','Biology','#bfe3a8','#1d4a2c'],['arch','History','#ffcf5c','#5a2a12'],['round','Physics','#a9d5f5','#123a63'],['leaf','Languages','#ffb59b','#6b1f1a'],['hill','Geography','#d9cdf7','#37246e']].map(([k,n,b,c])=>`<div style="background:${b};color:${c}">${mark(k)}<span>${n}</span></div>`).join('')</script></body></html>

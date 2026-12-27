@@ -7,3 +7,4 @@ coverage
 .vscode
 .idea
 scripts/load-test.js
+studio

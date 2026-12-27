@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>3. Four ways in</title><meta name="size" content="1280x860"><meta name="idea" content="One box made of four different corners: four ways to understand the same thing.">
+<style>
+@font-face{font-family:Unbounded;src:url(/fonts/unbounded.woff2);font-weight:200 900}
+*{box-sizing:border-box}body{margin:0;height:860px;background:#e4e8f6;color:#1b1f4b;display:grid;grid-template-columns:1fr 1fr;align-items:center;font-family:Unbounded}
+.big{display:grid;place-items:center;height:100%;background:#ffd84d}.m{display:grid;grid-template-columns:1fr 1fr;gap:6%;aspect-ratio:1;width:var(--w)}.m b{background:currentColor;transition:border-radius 1s cubic-bezier(.7,0,.2,1)}
+.m b:nth-child(1){border-radius:50%}.m b:nth-child(2){border-radius:0 100% 0 0}.m b:nth-child(3){border-radius:100% 0 100% 0}.m b:nth-child(4){border-radius:14%;background:#ff5a3c}
+.r{display:grid;gap:90px;padding:0 70px}.word{display:flex;align-items:center;gap:22px;font-size:76px;font-weight:500;letter-spacing:-.05em}.sizes{display:flex;gap:34px;align-items:end}
+</style><body><div class="big"><div class="m" style="--w:340px" id="b"><b></b><b></b><b></b><b></b></div></div><div class="r"><div class="word"><div class="m" style="--w:86px"><b></b><b></b><b></b><b></b></div>edbox</div><div class="sizes"><div class="m" style="--w:96px"><b></b><b></b><b></b><b></b></div><div class="m" style="--w:48px"><b></b><b></b><b></b><b></b></div><div class="m" style="--w:28px"><b></b><b></b><b></b><b></b></div><div class="m" style="--w:18px"><b></b><b></b><b></b><b></b></div></div></div>
+<script>const R=['50%','0 100% 0 0','100% 0 100% 0','14%'],T=[...document.querySelectorAll('#b b')];let n=0;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)setInterval(()=>{n++;T.forEach((t,i)=>t.style.borderRadius=R[(i+n)%4])},1900)</script></body></html>

@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>2. Open box</title><meta name="size" content="1280x860"><meta name="idea" content="A box opening like a book, with something rising out of it.">
+<style>
+@font-face{font-family:Hedvig;src:url(/fonts/hedvig.woff2)}
+*{box-sizing:border-box}body{margin:0;height:860px;background:#f7d9cc;color:#3b1d3f;font-family:Hedvig;display:grid;grid-template-columns:1.1fr 1fr;align-items:center}
+.big{height:100%;background:#3b1d3f;display:grid;place-items:center}.big svg{width:380px}.r{padding:0 80px;display:grid;gap:90px}.word{display:flex;align-items:center;gap:20px;font-size:104px;letter-spacing:-.04em}.word svg{width:112px}.sizes{display:flex;align-items:end;gap:34px}
+@media(prefers-reduced-motion:no-preference){.big .sun{animation:up 5s cubic-bezier(.5,0,.2,1) infinite alternate}.big .l{animation:l 5s cubic-bezier(.5,0,.2,1) infinite alternate;transform-origin:50px 52px}.big .rr{animation:r 5s cubic-bezier(.5,0,.2,1) infinite alternate;transform-origin:50px 52px}}
+@keyframes up{from{transform:translateY(26px)}}@keyframes l{from{transform:rotate(27deg)}}@keyframes r{from{transform:rotate(-27deg)}}
+</style><body><template id="m"><svg viewBox="0 0 100 100"><circle class="sun" cx="50" cy="29" r="15" fill="#ff7a4d"/><path class="l" d="M50 52 12 35v33l38 20z" fill="var(--a)"/><path class="rr" d="M50 52 88 35v33L50 88z" fill="var(--b)"/></svg></template>
+<div class="big" style="--a:#f7d9cc;--b:#e6a9a0"></div><div class="r" style="--a:#3b1d3f;--b:#7a4a78"><div class="word"><i data-w="112"></i>EdBox</div><div class="sizes"><i data-w="96"></i><i data-w="48"></i><i data-w="28"></i><i data-w="18"></i></div></div>
+<script>const t=document.querySelector('#m');document.querySelector('.big').append(t.content.cloneNode(true));document.querySelectorAll('i').forEach(i=>{const n=t.content.cloneNode(true);n.firstChild.style.width=i.dataset.w+'px';i.replaceWith(n)})</script></body></html>

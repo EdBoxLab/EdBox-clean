@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>One story</title><meta name="size" content="1280x800"><meta name="idea" content="Ask, watch it become a seed, learn it as it's drawn, then find it growing on your island.">
+<meta name="viewport" content="width=device-width">
+<style>
+@font-face{font-family:Hedvig;src:url(/fonts/hedvig.woff2)}@font-face{font-family:Onest;src:url(/fonts/onest.woff2);font-weight:100 900}@font-face{font-family:Pen;src:url(/fonts/pen.woff2)}
+:root{--ink:#123f3b}*{box-sizing:border-box}html{scrollbar-width:none}body{margin:0;height:1300vh;background:#fff;color:var(--ink);font:450 19px/1.5 Onest;overflow-x:hidden}
+#scene,#dots,#isle{position:fixed;inset:0;width:100%;height:100%}#dots{pointer-events:none;mix-blend-mode:multiply}#isle{pointer-events:none}
+.scene{position:absolute;left:50%;top:50%;width:1280px;height:800px;transform-origin:0 0}.wash{position:absolute;mix-blend-mode:multiply}.scene>svg{position:absolute;inset:0;overflow:visible}
+.ink path{fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}.say{position:absolute;opacity:0;visibility:hidden}.pen{font:400 31px/1.02 Pen;white-space:pre-line}.mid{font:400 46px/1.1 Hedvig;letter-spacing:-.025em;text-wrap:balance}
+.top{position:fixed;left:44px;top:30px;display:flex;align-items:center;gap:10px;font:400 28px Hedvig;letter-spacing:-.02em;z-index:5}.top svg{width:36px}
+.step{position:fixed;left:64px;z-index:4;width:min(520px,calc(100vw - 48px));opacity:0;visibility:hidden}.step h1,.step h2{margin:0;font:400 74px/1.01 Hedvig;letter-spacing:-.035em;text-wrap:balance}.step h2{font-size:54px;line-height:1.06}.step p{margin:18px 0 0;max-width:25em}
+#ask{top:50%;translate:0 -50%}.world{top:46%;translate:0 -50%}
+form{display:flex;margin-top:34px;background:#fff;border:2px solid var(--ink);border-radius:34px 28px 36px 30px;padding:7px}form:focus-within{box-shadow:0 0 0 5px #8fc6b4}
+input{flex:1;min-width:0;border:0;background:none;outline:0;font:450 20px Onest;color:inherit;padding:0 18px}input::placeholder{color:#55706c}form button{border:0;border-radius:27px 22px 29px 24px;background:var(--ink);color:#fff;font:580 18px Onest;padding:15px 24px;cursor:pointer}button:focus-visible{outline:3px solid #e2654c;outline-offset:3px}
+#hint{font:400 29px Pen;margin-top:22px;rotate:-2deg}
+@media(max-width:760px){.top{left:24px}.step{left:24px}#ask{top:auto;bottom:30px;translate:none}.world{top:auto;bottom:44px;translate:none}.step h1{font-size:46px}.step h2{font-size:38px}form button{padding:15px 18px}}
+</style><body>
+<div id="scene"><div class="scene"></div></div><canvas id="dots" aria-hidden="true"></canvas><canvas id="isle" role="img" aria-label="An island where trees and a house grow as you scroll"></canvas>
+<div class="top"><span id="m" style="display:contents"></span>edbox</div>
+<section class="step" id="ask" data-a="-1" data-b=".055"><h1>What do you want to understand?</h1><form><input aria-label="What do you want to understand?" placeholder="Plants, gravity, DNA, your name"><button>Show me</button></form><div id="hint">Then scroll, and plant it.</div></section>
+<section class="step world" data-a=".7" data-b=".785"><h2>And now it’s yours.</h2><p>What you understand doesn’t disappear when you close the page. It takes root here.</p></section>
+<section class="step world" data-a=".8" data-b=".88"><h2>Every subject grows its own way.</h2><p>The more it makes sense to you, the taller it stands.</p></section>
+<section class="step world" data-a=".935" data-b="3"><h2>Nobody else’s island looks like yours.</h2><form><input aria-label="Ask your first question" placeholder="Ask your first question"><button>Plant it</button></form></section>
+<script type="module">
+import{mark}from'/assets/mark.js';import{TOPICS,make,text}from'/assets/forms.js';import{createLesson}from'/assets/lesson.js';
+document.querySelector('#m').innerHTML=mark('leaf',{width:11});
+const $=(q)=>document.querySelector(q),clamp=(v)=>Math.max(0,Math.min(1,v)),span=(p,a,b)=>clamp((p-a)/(b-a)),smooth=(t)=>t*t*(3-2*t),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sceneBox=$('#scene'),scene=$('.scene'),lesson=createLesson(scene),steps=[...document.querySelectorAll('.step')];
+const dots=$('#dots'),dg=dots.getContext('2d'),isle=$('#isle'),ig=isle.getContext('2d'),blot=document.createElement('canvas'),bg=blot.getContext('2d');
+const N=3000,T=new Float32Array(N*3),P=new Float32Array(N*3).map(()=>(Math.random()-.5)*5),V=new Float32Array(N*3),D=new Float32Array(N).map(()=>Math.random()),PAINT=['#2f7f73','#86bf62','#6fb1dd','#f08672','#e9b949'],KIND=new Uint8Array(N).map(()=>{const r=Math.random();return r<.42?0:r<.7?1:r<.84?2:r<.94?3:4});
+const drops=PAINT.map((color)=>Array.from({length:3},()=>{const c=document.createElement('canvas');c.width=c.height=32;const x=c.getContext('2d');for(let k=0;k<3;k++){x.globalAlpha=.34;x.fillStyle=color;x.beginPath();for(let i=0;i<=14;i++){const a=i/14*Math.PI*2,r=(13.5-k*3)*(.82+Math.random()*.2);x.lineTo(16+r*Math.cos(a),16+r*Math.sin(a))}x.fill()}return c}));
+const ragged=Array.from({length:120},(_,i)=>{const a=i/120*Math.PI*2;return 1+.06*Math.sin(a*3+1)+.045*Math.sin(a*5+2)+.022*Math.sin(a*11)+.01*Math.sin(a*19+4)});
+const trace=(g,x,y,R,phase)=>{const at=(i)=>{const k=(i+120)%120,a=k/120*Math.PI*2,r=R*(ragged[k]+.016*Math.sin(a*4+phase));return[x+r*Math.cos(a),y+r*Math.sin(a)]};g.beginPath();for(let i=0;i<=120;i++){const p=at(i),q=at(i+1);g.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}g.closePath()};
+const frames=[],COUNT=60;let W,H,K,shown=0,drawn=-1,shape='leaf',spin=0,swing=.75,vw=0,last=performance.now(),auto=true,mouse=[-999,-999],loaded=0;
+for(let i=0;i<COUNT;i++){const im=new Image();im.onload=()=>{frames[i]=im;loaded++;drawn=-1};im.src=`/assets/isle/${String(1+i*2).padStart(3,'0')}.jpg`}
+const size=()=>{W=innerWidth;H=innerHeight;for(const c of[dots,isle,blot]){c.width=W;c.height=H}K=W/H<1.2?H/800:Math.max(W/1280,H/800);scene.style.transform=`scale(${K}) translate(-50%,-50%)`;drawn=-1};addEventListener('resize',size);size();
+const seedAt=()=>[W/2+(820-640)*K,H/2+(626-400)*K];
+const form=(name,maker)=>{shape=name;for(let i=0;i<N;i++)T.set(maker(i),i*3)};form('leaf',make.leaf);
+const order=['leaf','helix','pendulum','planet','heart','wave'];let turn=0;setInterval(()=>{if(auto&&!document.hidden&&shown<.02){const n=order[++turn%order.length];form(n,make[n])}},4600);
+const plant=(q)=>{auto=false;const hit=Object.entries(TOPICS).find(([,t])=>t[0].test(q));hit?form(hit[0],make[hit[0]]):form('text',text(q.slice(0,16)));swing=.75;vw=0};
+document.querySelectorAll('form').forEach((f,i)=>f.onsubmit=(e)=>{e.preventDefault();const q=f.querySelector('input').value.trim();if(!q)return;plant(q);if(i)scrollTo({top:0,behavior:still?'auto':'smooth'})});
+addEventListener('pointermove',(e)=>mouse=[e.clientX,e.clientY]);
+const drawDots=(p,dt,t,gap)=>{const beats=Math.max(1,Math.min(8,Math.round(gap*60)));const fall=span(p,.05,.15);dg.clearRect(0,0,W,H);if(p>.17)return;const small=W<760,S=Math.min(W*.25,H*.27),cx=small?W/2:W*.7,cy=small?H*.3:H*.47,flat=['text','pendulum','heart'].includes(shape);
+ spin+=still?0:dt*.3;if(shape==='pendulum'){vw+=-4.2*Math.sin(swing)*dt;swing+=vw*dt}const a=flat?Math.sin(spin)*.35:shape==='leaf'?Math.sin(spin)*.8:spin,c=Math.cos(a),s=Math.sin(a),ps=Math.sin(swing),pc=Math.cos(swing),[sx,sy]=seedAt();
+ for(let i=0;i<N;i++){const j=i*3;let x=T[j],y=T[j+1],z=T[j+2];if(shape==='wave')y+=.24*Math.sin(x*3+t*2)+.1*Math.sin(z*4+x+t*1.4);else if(shape==='pendulum'&&y<1.24){const q=y-1.25,nx=x*pc-q*ps;y=1.25+x*ps+q*pc;x=nx}
+  const goal=[x,y,z];for(let k=0;k<3;k++)for(let e=0;e<beats;e++){V[j+k]=(V[j+k]+(goal[k]-P[j+k])*(.02+D[i]*.02))*.82;P[j+k]+=V[j+k]}
+  const rx=P[j]*c-P[j+2]*s,rz=P[j]*s+P[j+2]*c,d=4.6/(4.6+rz);let X=cx+rx*S*d,Y=cy-P[j+1]*S*d;const mx=X-mouse[0],my=Y-mouse[1],m=Math.hypot(mx,my);if(m<90&&m>0&&!fall){X+=mx/m*(1-m/90)*30;Y+=my/m*(1-m/90)*30}
+  const f=smooth(clamp((fall-D[i]*.45)/.55));if(f>=1)continue;const arc=Math.sin(f*Math.PI);X+=(sx-X)*f+Math.sin(f*7+D[i]*20)*46*arc*K;Y+=(sy-Y)*f*f-(60+D[i]*90)*arc*K*.5;
+  const r=(4+D[i]**2*8)*d*(1-f*.55)*(small?.75:1);dg.globalAlpha=Math.min(1,.45+.5*d*d);dg.drawImage(drops[KIND[i]][i%3],X-r/2,Y-r/2,r,r)}dg.globalAlpha=1};
+const drawIsle=(p)=>{const open=span(p,.6,.72);ig.clearRect(0,0,W,H);if(!open)return;const n=clamp((p-.69)/.27)*(COUNT-1),im=frames[Math.round(n)]??frames.slice(0,n|0).findLast(Boolean)??frames.find(Boolean);if(!im)return;
+ const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;ig.globalCompositeOperation='source-over';ig.drawImage(im,(W-w)*(W<760?.86:.5),(H-h)/2-(W<760?H*.12:0),w,h);if(open>=1)return;
+ const[x,y]=seedAt(),R=Math.hypot(Math.max(x,W-x),Math.max(y,H-y))*1.2*smooth(open);bg.clearRect(0,0,W,H);bg.fillStyle='#000';[[1,.3,3],[.965,.35,9],[.93,.55,16],[.87,1,22]].forEach(([q,al,soft],l)=>{bg.globalAlpha=al;bg.filter=`blur(${soft*K*.6}px)`;trace(bg,x,y,R*q,l*1.7+open*3);bg.fill()});bg.filter='none';
+ ig.globalCompositeOperation='destination-in';ig.drawImage(blot,0,0);ig.globalCompositeOperation='source-over';ig.globalAlpha=.4*(1-open);ig.strokeStyle='#6d9f95';ig.lineWidth=2.5*K;trace(ig,x,y,R,open*3);ig.stroke();ig.globalAlpha=1};
+const tick=(now)=>{const gap=Math.min(.2,(now-last)/1000),dt=Math.min(.033,gap);last=now;const goal=scrollY/(document.body.scrollHeight-innerHeight);shown=still||Math.abs(goal-shown)<.0001?goal:shown+(goal-shown)*(1-Math.exp(-gap*6.5));
+ if(shown<.18)drawDots(shown,dt,now/1000,gap);else if(drawn<.18)dg.clearRect(0,0,W,H);
+ if(shown!==drawn){drawn=shown;const p=shown,q=clamp((p-.085)/.5)*.8;lesson(p<.03?0:q);sceneBox.style.visibility=p>.73?'hidden':'visible';drawIsle(p);
+  for(const n of steps){const a=+n.dataset.a,b=+n.dataset.b,i=clamp((p-a)/.02),v=i*(1-span(p,b-.015,b));n.style.opacity=v;n.style.visibility=v>.01?'visible':'hidden';n.style.transform=`translateY(${(1-i)*22}px)`}}requestAnimationFrame(tick)};
+document.fonts.load('400 80px Hedvig').finally(()=>requestAnimationFrame(tick));
+</script></body></html>

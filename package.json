@@ -11,7 +11,8 @@
     "test": "jest",
     "vercel-build": "node scripts/build-widget-runtime.mjs && next build --webpack",
     "local": "node scripts/local.mjs",
-    "build:widgets": "node scripts/build-widget-runtime.mjs"
+    "build:widgets": "node scripts/build-widget-runtime.mjs",
+    "studio": "node studio/server.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.40.0",

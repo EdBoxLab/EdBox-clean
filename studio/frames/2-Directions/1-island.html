@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A. Your island</title><meta name="size" content="1280x800"><meta name="idea" content="A quiet place that's yours. Everything you understand grows there. Made in Blender.">
+<meta name="viewport" content="width=device-width">
+<style>
+@font-face{font-family:Hedvig;src:url(/fonts/hedvig.woff2)}@font-face{font-family:Onest;src:url(/fonts/onest.woff2);font-weight:100 900}
+*{box-sizing:border-box}html{scrollbar-width:none}body{margin:0;height:560vh;background:#cfd8d0;color:#123f3b;font:450 19px/1.5 Onest}
+canvas{position:fixed;inset:0;width:100%;height:100%}.top{position:fixed;left:44px;right:44px;top:32px;display:flex;justify-content:space-between;align-items:center;z-index:2}.logo{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:620;letter-spacing:-.045em}.logo svg{width:32px}
+.say{position:fixed;left:64px;top:50%;width:min(500px,calc(100vw - 88px));translate:0 -50%;opacity:0;visibility:hidden}.say h1,.say h2{margin:0;font:400 70px/1.02 Hedvig;letter-spacing:-.035em;text-wrap:balance}.say h2{font-size:52px;line-height:1.08}.say p{margin:20px 0 0;max-width:25em}
+.go{display:inline-block;margin-top:28px;background:#123f3b;color:#f4f1e4;text-decoration:none;font-weight:580;padding:17px 30px;border-radius:14px}.go:focus-visible{outline:3px solid #e2654c;outline-offset:3px}
+@media(max-width:700px){.say{left:24px;top:auto;bottom:40px;translate:none}.say h1{font-size:46px}.say h2{font-size:36px}.top{left:24px;right:24px}}
+</style><body><canvas aria-label="A small island growing trees and a house as you scroll" role="img"></canvas><div class="top"><div class="logo"><span id="m" style="display:contents"></span>edbox</div></div>
+<div class="say" data-a="-1" data-b=".13"><h1>Somewhere quiet to understand things.</h1><p>Scroll, and watch what happens when you do.</p></div>
+<div class="say" data-a=".17" data-b=".4"><h2>It starts with one good question.</h2><p>Ask about anything. The first small thing takes root.</p></div>
+<div class="say" data-a=".44" data-b=".66"><h2>What you understand grows here.</h2><p>Each tree is a subject. The more it makes sense to you, the taller it stands.</p></div>
+<div class="say" data-a=".7" data-b=".87"><h2>What you’re forgetting asks for water.</h2><p>No alarms and no guilt. A leaf droops, and two minutes brings it back.</p></div>
+<div class="say" data-a=".9" data-b="2"><h2>Nobody else’s island looks like yours.</h2><a class="go" href="#">Start mine</a></div>
+<script type="module">
+import{mark}from'/assets/mark.js';document.querySelector('#m').innerHTML=mark('hill');
+const canvas=document.querySelector('canvas'),g=canvas.getContext('2d'),files=Array.from({length:60},(_,i)=>`/assets/island/${String(1+i*2).padStart(3,'0')}.jpg`),frames=[],says=[...document.querySelectorAll('.say')],clamp=(v)=>Math.max(0,Math.min(1,v)),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let shown=0,drawn=-1,W,H,mx=0,px=0;files.forEach((src,i)=>{const im=new Image();im.onload=()=>{frames[i]=im;drawn=-1};im.src=src});
+const size=()=>{W=canvas.width=innerWidth;H=canvas.height=innerHeight;drawn=-1};addEventListener('resize',size);size();addEventListener('pointermove',(e)=>{mx=e.clientX/W-.5});
+const put=(im,a)=>{if(!im||a<=0)return;const k=Math.max(W/im.width,H/im.height)*1.03,w=im.width*k,h=im.height*k;g.globalAlpha=a;g.drawImage(im,(W-w)*(W<700?.86:.5)-px*22,(H-h)/2-(W<700?H*.1:0),w,h)};
+const paint=()=>{const goal=scrollY/(document.body.scrollHeight-innerHeight),before=px;if(!still)px+=(mx-px)*.05;shown=still||Math.abs(goal-shown)<.0003?goal:shown+(goal-shown)*.09;
+ if(shown!==drawn||Math.abs(px-before)>.0002){drawn=shown;const f=clamp(shown)*(files.length-1),i=Math.round(f),near=frames[i]??frames.slice(0,i).findLast(Boolean)??frames.find(Boolean);g.globalAlpha=1;put(near,1);
+  for(const n of says){const a=+n.dataset.a,b=+n.dataset.b,i=clamp((shown-a)/.04),o=1-clamp((shown-b+.03)/.03),v=i*o;n.style.opacity=v;n.style.visibility=v>.01?'visible':'hidden';n.style.transform=`translateY(${(1-i)*24-(1-o)*16}px)`}}requestAnimationFrame(paint)};paint();
+</script></body></html>

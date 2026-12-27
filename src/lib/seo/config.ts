@@ -26,7 +26,7 @@ export const seoConfig = {
     'learning management system',
     'e-learning platform',
   ],
-  ogImage: '/logo.png',
+  ogImage: '/og-image.png',
   twitterHandle: '@edbox',
   author: {
     name: 'EdBox Team',
@@ -102,7 +102,7 @@ export const structuredDataBase = {
   '@type': 'EducationalOrganization',
   name: seoConfig.siteName,
   url: seoConfig.siteUrl,
-  logo: `${seoConfig.siteUrl}/logo_new.jpg`,
+  logo: `${seoConfig.siteUrl}/icon-512.png`,
   description: seoConfig.defaultDescription,
   sameAs: seoConfig.organization.sameAs,
   foundingDate: seoConfig.organization.foundingDate,

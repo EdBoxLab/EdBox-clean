@@ -1,0 +1,19 @@
+.tree { opacity: 0; transition: opacity 0.6s; }
+.grown { opacity: 1; }
+.spot { position: absolute; translate: -50% -50%; border-radius: 50%; cursor: pointer; }
+.spot svg { position: absolute; inset: -6%; width: 112%; height: 112%; overflow: visible; }
+.spot path { fill: none; stroke: var(--foreground); stroke-width: 2.2px; stroke-linecap: round; opacity: 0; transition: opacity 0.25s; }
+.spot:is(:hover, :focus-visible, [aria-pressed='true']) path { opacity: 1; }
+.tag { position: absolute; width: max-content; max-width: 210px; font: 400 calc(2.1rem * max(1, var(--unit) * 0.76)) / 0.92 var(--font-pen), cursive; pointer-events: none; }
+.tag small { display: block; margin-top: 4px; font: 500 calc(0.86rem * max(1, var(--unit) * 0.8)) / 1.15 var(--font-primary), sans-serif; color: var(--muted-foreground); }
+.right { max-width: 150px; }
+.left { translate: -100% 0; text-align: right; }
+.first { left: 1115px; top: 330px; max-width: none; translate: -50% 0; text-align: center; opacity: 0; rotate: -3deg; transition: opacity 0.6s; }
+.first.grown { opacity: 1; }
+.rain { position: absolute; height: 0; pointer-events: none; }
+.rain i { position: absolute; width: 12px; height: 16px; background: #5b9fd0; border-radius: 60% 40% 55% 45% / 75% 65% 40% 35%; animation: fall 1.1s cubic-bezier(0.5, 0, 0.9, 0.6) both; }
+@keyframes fall {
+  from { transform: translateY(-150px); opacity: 0; }
+  25% { opacity: 0.85; }
+  to { transform: translateY(40px) scale(1.4, 0.4); opacity: 0; }
+}

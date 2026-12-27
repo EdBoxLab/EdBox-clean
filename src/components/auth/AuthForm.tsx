@@ -3,9 +3,10 @@
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Eye, EyeOff } from 'lucide-react';
+import { Logo } from '@/components/brand/Logo';
 
 export const authLink = 'font-semibold text-primary underline-offset-4 hover:underline';
-const primaryButton = 'flex h-12 w-full items-center justify-center rounded-xl bg-primary px-5 font-semibold text-white transition-colors hover:bg-primary/90 disabled:opacity-60';
+const primaryButton = 'btn btn-fill w-full';
 
 interface AuthPageProps {
   title: string;
@@ -16,12 +17,9 @@ interface AuthPageProps {
 
 export const AuthPage = ({ title, subtitle, children, footer }: AuthPageProps) => (
   <div className="desk flex min-h-dvh flex-col bg-card px-5 py-6 sm:px-8">
-    <Link href="/" className="flex w-fit items-center gap-2.5">
-      <img src="/logo%20(1).ico" alt="" width={28} height={28} className="rounded-lg" />
-      <span className="text-lg font-semibold tracking-tight">EdBox</span>
-    </Link>
+    <Logo />
     <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-10">
-      <h1 className="text-balance text-3xl font-semibold tracking-tight">{title}</h1>
+      <h1 className="text-balance text-[2.6rem] leading-[1.05]">{title}</h1>
       {subtitle && <p className="mt-2 text-muted-foreground">{subtitle}</p>}
       {children && <div className="mt-8">{children}</div>}
       {footer && <div className="mt-8 space-y-2 text-[15px] text-muted-foreground">{footer}</div>}
@@ -82,7 +80,7 @@ export const GoogleButton = ({ onClick }: { onClick: () => void }) => (
     <button
       type="button"
       onClick={onClick}
-      className="flex h-12 w-full items-center justify-center gap-3 rounded-xl border border-input font-semibold transition-colors hover:bg-muted"
+      className="btn w-full"
     >
       <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden>
         <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5a5.5 5.5 0 0 1-2.4 3.6v3h3.9c2.2-2.1 3.5-5.2 3.5-8.8Z" />

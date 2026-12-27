@@ -12,7 +12,7 @@ function AboutPageStructuredData() {
         "@type": "EducationalOrganization",
         "name": "EdBox",
         "url": "https://edbox.study",
-        "logo": "https://edbox.study/EdBoxLogo.png",
+        "logo": "https://edbox.study/icon-512.png",
         "description": "AI-powered learning platform that makes you actually understand through active practice, not passive watching.",
         "foundingDate": "2023",
         "founders": [

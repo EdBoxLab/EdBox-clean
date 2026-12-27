@@ -7,21 +7,9 @@ import { seoConfig } from "@/lib/seo/config";
 import { OrganizationSchema, WebsiteSchema, SoftwareApplicationSchema } from "@/lib/seo/structured-data";
 import ClientLayout from "./ClientLayout";
 import { SpeedInsights } from "@vercel/speed-insights/next"
-const inter = localFont({
-  src: "../fonts/inter.woff2",
-  weight: "100 900",
-  variable: "--font-primary",
-});
-
-// EdBox Brand System - Single Source of Truth
-const EDBOX_BRAND = {
-  colors: {
-    primary: "#3B82F6",       // Primary blue - clarity, learning, trust
-    secondary: "#8B5CF6",     // Purple - intelligence, AI
-    bgLight: "#FFFFFF",       // Clean white
-    bgDark: "#0F172A",        // Dark mode background
-  }
-} as const;
+const onest = localFont({ src: '../fonts/onest.woff2', weight: '100 900', variable: '--font-primary' });
+const hedvig = localFont({ src: '../fonts/hedvig.woff2', variable: '--font-hedvig' });
+const pen = localFont({ src: '../fonts/pen.woff2', variable: '--font-pen', preload: false });
 
 export const metadata: Metadata = {
   metadataBase: new URL(seoConfig.siteUrl),
@@ -97,18 +85,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
-        {/* PWA Theme Colors - Dark Mode Only */}
-        <meta name="theme-color" content={EDBOX_BRAND.colors.bgDark} />
+        <meta name="theme-color" content="#c3cbc2" />
 
         {/* Apple PWA - Enhanced */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="EdBox" />
-
-        {/* Icons - Using EdBoxLogo.png */}
-        <link rel="apple-touch-icon" href="/EdBoxLogo.png" />
-        <link rel="icon" type="image/png" href="/EdBoxLogo.png" />
-        <link rel="icon" type="image/x-icon" href="/logo_new.ico" />
+        <link rel="apple-touch-icon" href="/icon-512.png" />
 
         {/* Verification */}
         <meta name="google-site-verification" content="YzGOxq7ul48yIOan9gd3sigS4kTp-9aiimYHo01po0s" />
@@ -125,7 +108,7 @@ export default function RootLayout({
         <WebsiteSchema />
         <SoftwareApplicationSchema />
       </head>
-      <body className={`${inter.variable} font-sans antialiased bg-background text-foreground`}>
+      <body className={`${onest.variable} ${hedvig.variable} ${pen.variable} font-sans antialiased bg-background text-foreground`}>
         <ClientLayout>{children}</ClientLayout>
         <Analytics />
         <SpeedInsights />

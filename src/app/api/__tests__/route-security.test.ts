@@ -49,10 +49,23 @@ it('has an auth check in every route that is not deliberately public', () => {
   const open = (fs.readdirSync(root, { recursive: true }) as string[])
     .map((file) => file.replace(/\\/g, '/'))
     .filter((file) => file.endsWith('/route.ts'))
-    .filter((file) => !/guard\(|auth\.getUser\(|requireAdmin\(/.test(fs.readFileSync(path.join(root, file), 'utf8')))
+    .filter((file) => !/guard\(|findLesson\(|auth\.getUser\(|requireAdmin\(/.test(fs.readFileSync(path.join(root, file), 'utf8')))
     .map((file) => file.replace('/route.ts', ''))
     .filter((route) => !PUBLIC_ROUTES.includes(route));
   expect(open).toEqual([]);
+});
+
+it('keeps every lesson route behind sign-in', async () => {
+  const context = { params: Promise.resolve({ id: 'l1' }) };
+  const [list, lesson, ask, play] = await Promise.all([
+    import('../lessons/route'), import('../lessons/[id]/route'), import('../lessons/[id]/ask/route'), import('../lessons/[id]/play/route'),
+  ]);
+  const responses = await Promise.all([
+    list.GET(), list.POST(post({ topic: 'tides' })),
+    lesson.GET(post({}), context), lesson.PATCH(post({ step: 1 }), context), lesson.DELETE(post({}), context),
+    ask.POST(post({ question: 'why?' }), context), play.POST(post({}), context),
+  ]);
+  expect(responses.map(({ status }) => status)).toEqual(Array(7).fill(401));
 });
 
 it('never returns the Gemini key', async () => {

@@ -1,23 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { supabase } from '@/lib/supabase/client';
 import { runJob, SignedOut } from '@/lib/jobs';
 import { WIDGET_CONFIGS } from './constants';
 import { liveGenieService } from './services/live';
-import { upsertSessionProgress } from './services/widget-persistence';
 import { type ChatMessage, type PulseWindow, WindowType } from './types';
 
 type WidgetData = NonNullable<PulseWindow['data']>;
 type ToolArgs = Record<string, any>;
 
-const REAL_BOARDS = new Set([WindowType.BLACKBOARD, WindowType.SMART_BOARD, WindowType.CODE_EDITOR, WindowType.NOTE_WRITER, WindowType.NEURON_VISUALIZER, WindowType.SKILL_GRAPH, WindowType.SKILL_SESSION, WindowType.STUDY_KIT]);
+const REAL_BOARDS = new Set([WindowType.BLACKBOARD, WindowType.SMART_BOARD, WindowType.CODE_EDITOR, WindowType.NOTE_WRITER, WindowType.NEURON_VISUALIZER]);
 const STORAGE_KEY = 'pulse_session_v2';
-const LEARNING_LINKS: Record<string, (params: URLSearchParams) => [WindowType, WidgetData]> = {
-  STUDY_KIT: (params) => [WindowType.STUDY_KIT, { kitId: params.get('id') }],
-  SKILL_SESSION: (params) => [WindowType.SKILL_SESSION, { skillId: params.get('skillId'), graphId: params.get('graphId') }],
-  COURSE: (params) => [WindowType.SKILL_GRAPH, { graphId: params.get('id') }],
-  SKILL_GRAPH: (params) => [WindowType.SKILL_GRAPH, { graphId: params.get('id') }],
-  NOTE: (params) => [WindowType.NOTE_WRITER, { noteId: params.get('id') }],
-};
 
 const createMessage = (role: ChatMessage['role'], text: string): ChatMessage =>
   ({ id: crypto.randomUUID(), role, text, timestamp: Date.now() });
@@ -41,7 +32,7 @@ const toLesson = (data: WidgetData): WidgetData => {
 };
 
 interface Part {
-  kind: 'say' | 'lesson' | 'edit' | 'code' | 'output' | 'activity' | 'learned';
+  kind: 'say' | 'lesson' | 'edit' | 'code' | 'output' | 'activity';
   title?: string;
   text: string;
   done: boolean;
@@ -61,6 +52,8 @@ const saveChat = (id: string, messages: ChatMessage[], boards: PulseWindow[]) =>
   body: JSON.stringify({ messages, boards }),
 }).then((response) => response.ok).catch(() => false);
 
+const keepKnown = (boards: PulseWindow[] = []) => boards.filter(({ type }) => type in WIDGET_CONFIGS);
+
 const isLessonBoard = (type: WindowType) => type === WindowType.BLACKBOARD || type === WindowType.SMART_BOARD;
 
 export const usePulse = () => {
@@ -75,7 +68,6 @@ export const usePulse = () => {
   const [historyError, setHistoryError] = useState('');
   const messagesRef = useRef(messages);
   const sessionId = useRef('');
-  const userId = useRef<string | null>(null);
   const boardsRef = useRef(boards);
   const activeRef = useRef(activeId);
   const hasStarted = useRef(false);
@@ -105,20 +97,6 @@ export const usePulse = () => {
       || (isLessonBoard(type as WindowType) && isLessonBoard(board.type));
     const active = boardsRef.current.find(({ id }) => id === activeRef.current);
     return active && matches(active) ? active : boardsRef.current.findLast(matches);
-  };
-
-  const saveProgress = ({ action, topic, next_stage, signal, confidence, summary }: ToolArgs) => {
-    const { skillId, graphId } = findBoard(WindowType.SKILL_SESSION)?.data ?? {};
-    if (!userId.current || !skillId || !graphId) return;
-    upsertSessionProgress({
-      user_id: userId.current,
-      skill_id: skillId,
-      graph_id: graphId,
-      conversation_summary: summary || '',
-      ...(action === 'topic_covered' && topic && { topics_covered: [topic] }),
-      ...(action === 'advance_stage' && next_stage && { current_stage: next_stage }),
-      ...(action === 'mastery_signal' && { mastery_signals: { [signal || 'general']: confidence || 0.5 } }),
-    });
   };
 
   const runTool = (name: string, args: ToolArgs) => {
@@ -154,8 +132,6 @@ export const usePulse = () => {
         const board = findBoard(WindowType.CODE_EDITOR);
         return board && updateBoard(board.id, { executionTrigger: (board.data?.executionTrigger || 0) + 1 });
       }
-      case 'update_skill_progress':
-        return saveProgress(args);
     }
   };
 
@@ -195,9 +171,6 @@ export const usePulse = () => {
       if (kind === 'activity') {
         hasActivity = true;
         openBoard(WindowType.CUSTOM_GENERATED, { code: text }, title);
-      }
-      if (kind === 'learned') {
-        try { saveProgress(JSON.parse(text)); } catch { return; }
       }
     };
 
@@ -319,7 +292,7 @@ export const usePulse = () => {
     }
     sessionId.current = id;
     setMessages(chat.messages ?? []);
-    commit(chat.boards ?? []);
+    commit(keepKnown(chat.boards));
     return true;
   };
 
@@ -337,19 +310,19 @@ export const usePulse = () => {
   useEffect(() => {
     if (hasStarted.current) return;
     hasStarted.current = true;
-    supabase.auth.getUser().then(({ data }: { data: { user: { id: string } | null } }) => { userId.current = data.user?.id ?? null; });
 
     const params = new URLSearchParams(window.location.search);
     const question = params.get('ask');
-    const link = LEARNING_LINKS[params.get('type') ?? '']?.(params);
+    const chat = params.get('chat');
+    const isNew = params.has('new');
     sessionId.current = crypto.randomUUID();
-    if (question || link) window.history.replaceState({}, '', window.location.pathname);
+    if (question || chat || isNew) window.history.replaceState({}, '', window.location.pathname);
 
     if (question) {
       ask(question);
-    } else if (link) {
-      openBoard(...link, params.get('skillTitle') ?? undefined);
-    } else {
+    } else if (chat) {
+      openChat(chat);
+    } else if (!isNew) {
       try {
         const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '{}');
         if (saved.sessionId) sessionId.current = saved.sessionId;
@@ -357,7 +330,7 @@ export const usePulse = () => {
         setMessages(restored.at(-1)?.role === 'user'
           ? [...restored, createMessage('system', 'That answer was interrupted. Ask again to continue.')]
           : restored);
-        commit(saved.boards ?? [], saved.activeId);
+        commit(keepKnown(saved.boards), saved.activeId);
       } catch {
         localStorage.removeItem(STORAGE_KEY);
       }

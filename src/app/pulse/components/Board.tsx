@@ -11,9 +11,6 @@ const CodeEditor = dynamic(() => import('./Widgets/CodeEditor'), { loading: Load
 const DynamicWidget = dynamic(() => import('./Widgets/DynamicWidget').then((file) => file.DynamicWidget), { loading: Loading });
 const NeuronVisualizer = dynamic(() => import('./Widgets/NeuronVisualizer'), { loading: Loading });
 const NoteWriter = dynamic(() => import('./Widgets/NoteWriter'), { loading: Loading });
-const PulseStudyKit = dynamic(() => import('./Widgets/PulseStudyKit'), { loading: Loading });
-const SkillGraphWidget = dynamic(() => import('./Widgets/SkillGraphWidget'), { loading: Loading });
-const SkillSessionWidget = dynamic(() => import('./Widgets/SkillSessionWidget'), { loading: Loading });
 
 interface BoardProps {
   boards: PulseWindow[];
@@ -55,12 +52,6 @@ const Content = ({ board, onUpdate, onRunCode, onAsk }: ContentProps) => {
       return <NoteWriter initialText={data.text} onUpdate={(text) => update({ text })} />;
     case WindowType.NEURON_VISUALIZER:
       return <NeuronVisualizer data={data} onUpdate={update} />;
-    case WindowType.STUDY_KIT:
-      return <PulseStudyKit window={board} />;
-    case WindowType.SKILL_GRAPH:
-      return <SkillGraphWidget window={board} />;
-    case WindowType.SKILL_SESSION:
-      return <SkillSessionWidget window={board} onSendGenieMessage={onAsk} />;
     default:
       return null;
   }

@@ -19,7 +19,7 @@ const greet = () => {
 
 const Dashboard = () => {
   const router = useRouter();
-  const { profile, setProfile, loading, studyKits, kitsStatus, deleteStudyKit } = useDashboardData();
+  const { profile, setProfile, loading } = useDashboardData();
   const { trees, unfinished, status, markReviewed } = useLessons();
   const [question, setQuestion] = useState('');
   const [selected, setSelected] = useState<string | null>(null);
@@ -83,7 +83,6 @@ const Dashboard = () => {
                 <input value={question} onChange={(event) => setQuestion(event.target.value)} aria-label="What’s on your mind?" placeholder="Ask anything" maxLength={600} />
                 <button className="btn btn-fill">Teach me</button>
               </form>
-              <Link href="/tools/study-kit" className="mt-3 inline-block py-2 font-semibold text-genie transition-colors hover:text-foreground">Or add your class notes</Link>
 
               {status === 'error' && <p role="alert" className="mt-5">We couldn’t load your island. Refresh to try again.</p>}
 
@@ -118,7 +117,7 @@ const Dashboard = () => {
         </div>
       </section>
 
-      <Underground kits={studyKits} status={kitsStatus} onDelete={deleteStudyKit} />
+      <Underground />
     </>
   );
 };

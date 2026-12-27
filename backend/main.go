@@ -14,7 +14,6 @@ import (
 	"edbox/backend/internal/chats"
 	"edbox/backend/internal/config"
 	"edbox/backend/internal/genie"
-	"edbox/backend/internal/kits"
 	"edbox/backend/internal/lessons"
 	"edbox/backend/internal/limit"
 	"edbox/backend/internal/supabase"
@@ -55,7 +54,6 @@ func run() error {
 		lessons.New(db, writer, limiter("ai", 60)),
 		chats.New(db),
 		genie.New(db, writer, limiter("ai", 60)),
-		kits.New(db, writer, limiter("study-kit", 20), kits.NewAdLimit(settings.RedisURL, settings.RedisToken)),
 	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) { web.JSON(w, http.StatusOK, map[string]bool{"ok": true}) })

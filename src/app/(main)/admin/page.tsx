@@ -10,8 +10,6 @@ import {
   PieChart, Pie, Cell, AreaChart, Area
 } from 'recharts';
 import ReactMarkdown from 'react-markdown';
-import { SkillConfigurationAdmin } from '@/components/admin/SkillConfigurationAdmin';
-import type { SkillGraph } from '@/lib/services/skill-progression-manager';
 
 interface Stats {
   users: {
@@ -73,8 +71,7 @@ export default function AdminDashboard() {
   const [error, setError] = useState('');
   const [currentPage, setCurrentPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'users' | 'settings' | 'skill-config'>('dashboard');
-  const [skillGraph, setSkillGraph] = useState<SkillGraph | null>(null);
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'users' | 'settings'>('dashboard');
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   
   // Modal states
@@ -85,7 +82,6 @@ export default function AdminDashboard() {
     fetchStats();
     if (activeTab === 'users') fetchUsers(currentPage);
     if (activeTab === 'settings') fetchSettings();
-    if (activeTab === 'skill-config') fetchSkillGraph();
   }, [currentPage, activeTab]);
 
   const toggleUserRole = async (userId: string, currentRole: string) => {
@@ -228,16 +224,6 @@ export default function AdminDashboard() {
     }
   };
 
-  const fetchSkillGraph = async () => {
-    // Mock for now
-    setSkillGraph({
-      nodes: [
-        { id: 'js-1', title: 'JS Basics', description: 'JS fundamentals', engine: 'codestudio', difficulty: 'Easy', prerequisites: [] }
-      ],
-      edges: []
-    });
-  };
-
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-950">
@@ -277,7 +263,6 @@ export default function AdminDashboard() {
                 { id: 'dashboard', label: 'Overview', icon: BarChart3 },
                 { id: 'users', label: 'Users', icon: Users },
                 { id: 'settings', label: 'System', icon: Settings },
-                { id: 'skill-config', label: 'Skills', icon: Cog },
               ].map((tab) => (
                 <button
                   key={tab.id}
@@ -520,18 +505,6 @@ export default function AdminDashboard() {
             </motion.div>
           )}
 
-          {activeTab === 'skill-config' && (
-            <motion.div key="skill-config" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-gray-900/50 backdrop-blur-md rounded-3xl p-8 border border-gray-800/50 shadow-2xl">
-              {skillGraph ? (
-                <SkillConfigurationAdmin skillGraph={skillGraph} onConfigurationUpdate={(id, config) => console.log(id, config)} />
-              ) : (
-                <div className="text-center py-20">
-                  <Cog className="w-16 h-16 text-gray-700 mx-auto mb-6 animate-spin" />
-                  <p className="text-gray-400 font-bold">Synchronizing skill clusters...</p>
-                </div>
-              )}
-            </motion.div>
-          )}
         </AnimatePresence>
 
         {/* Usage Editor Modal */}

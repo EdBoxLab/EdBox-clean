@@ -17,11 +17,11 @@ import (
 	"edbox/backend/internal/supabase"
 )
 
-const full = "@@say\nIce is roomier than water.\n\n@@lesson Why ice floats\n# Ice is mostly gaps\n\nAn email like a@@b.com stays. $x^2$\n@@activity Try it\n```jsx\n({ data }) => <div />\n```\n@@learned {\"action\":\"topic_covered\"}\n"
+const full = "@@say\nIce is roomier than water.\n\n@@lesson Why ice floats\n# Ice is mostly gaps\n\nAn email like a@@b.com stays. $x^2$\n@@activity Try it\n```jsx\n({ data }) => <div />\n```\n"
 
 func TestPartsAppearAsTheyAreWritten(t *testing.T) {
 	parts := parse(full, true)
-	if len(parts) != 4 || parts[1].Title != "Why ice floats" || !strings.Contains(parts[1].Text, "a@@b.com") || parts[2].Text != "({ data }) => <div />" || !strings.Contains(parts[3].Text, "topic_covered") {
+	if len(parts) != 3 || parts[1].Title != "Why ice floats" || !strings.Contains(parts[1].Text, "a@@b.com") || parts[2].Text != "({ data }) => <div />" {
 		t.Fatalf("%+v", parts)
 	}
 	for end := range len(full) {

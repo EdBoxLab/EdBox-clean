@@ -14,11 +14,8 @@ export const WIDGET_CONFIGS: Record<string, { defaultTitle: string, defaultWidth
   [WindowType.TEXT_NOTE]: createConfig('Quick Note', 300, 200),
   [WindowType.BLACKBOARD]: createConfig('Lesson', 600, 400),
   [WindowType.SMART_BOARD]: createConfig('Lesson', 600, 600),
-  [WindowType.STUDY_KIT]: createConfig('Study Kit', 800, 600),
   [WindowType.DASHBOARD_SUMMARY]: createConfig('Overview', 400, 500),
   [WindowType.NOTE_WRITER]: createConfig('Notes', 400, 500),
-  [WindowType.SKILL_GRAPH]: createConfig('Learning Path', 800, 600),
-  [WindowType.SKILL_SESSION]: createConfig('Skill Session', 800, 600),
 
   // Math
   [WindowType.MATH_GRAPHING_CALC]: createConfig('Graphing Calculator', 500, 400),

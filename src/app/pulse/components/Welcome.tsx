@@ -15,7 +15,6 @@ interface WelcomeProps {
   onAsk: (text: string) => void;
   onToggleLive: () => void;
   onOpenTool: (type: WindowType, label: string) => void;
-  onPickCourse: () => void;
   chats: SavedChat[];
   onOpenChat: (id: string) => Promise<boolean>;
   onBrowse: () => void;
@@ -39,7 +38,7 @@ const place = (width: number, height: number, portrait: boolean) => portrait
   ? { x: width / 2, y: height * 0.26, scale: Math.min(width * 0.27, height * 0.14) }
   : { x: width * 0.755, y: height * 0.5, scale: Math.min(width * 0.135, height * 0.27) };
 
-export const Welcome = ({ onOpenTool, onPickCourse, chats, onOpenChat, onBrowse, ...composer }: WelcomeProps) => {
+export const Welcome = ({ onOpenTool, chats, onOpenChat, onBrowse, ...composer }: WelcomeProps) => {
   const [text, setText] = useState('');
   const [spelled, setSpelled] = useState('');
 
@@ -74,7 +73,6 @@ export const Welcome = ({ onOpenTool, onPickCourse, chats, onOpenChat, onBrowse,
           <div className="mt-5 flex flex-wrap items-baseline gap-x-5 text-muted-foreground">
             <span>Or open</span>
             {TOOLS.map(([type, label]) => <button key={type} onClick={() => onOpenTool(type, label)} className={link}>{label}</button>)}
-            <button onClick={onPickCourse} className={link}>My courses</button>
           </div>
         </div>
       </main>

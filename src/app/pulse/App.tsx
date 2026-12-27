@@ -2,13 +2,12 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { BackIcon, ChatsIcon, CodeIcon, CourseIcon, NewIcon, NotesIcon, PencilIcon, PlusIcon } from '@/components/brand/icons';
+import { BackIcon, ChatsIcon, CodeIcon, NewIcon, NotesIcon, PencilIcon, PlusIcon } from '@/components/brand/icons';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Board } from './components/Board';
 import { Conversation } from './components/Conversation';
 import { History } from './components/History';
 import { Welcome } from './components/Welcome';
-import SkillPickerModal from './components/Widgets/SkillPickerModal';
 import styles from './pulse.module.css';
 import { WindowType } from './types';
 import { usePulse } from './usePulse';
@@ -22,7 +21,6 @@ const TOOLS = [
 const App = () => {
   const pulse = usePulse();
   const [view, setView] = useState<'chat' | 'board'>('chat');
-  const [isPicking, setIsPicking] = useState(false);
   const [isBrowsing, setIsBrowsing] = useState(false);
   const hasBoard = pulse.boards.length > 0;
 
@@ -42,13 +40,6 @@ const App = () => {
     />
   );
 
-  const picker = isPicking && (
-    <SkillPickerModal
-      onClose={() => setIsPicking(false)}
-      onOpenWidget={(type, data) => { pulse.openBoard(type, data); setIsPicking(false); }}
-    />
-  );
-
   if (!hasBoard && !pulse.messages.length && !pulse.isThinking) {
     return (
       <>
@@ -58,12 +49,10 @@ const App = () => {
           onAsk={pulse.ask}
           onToggleLive={pulse.toggleLive}
           onOpenTool={(type, label) => pulse.openBoard(type, {}, label)}
-          onPickCourse={() => setIsPicking(true)}
           chats={pulse.chats ?? []}
           onOpenChat={pulse.openChat}
           onBrowse={() => setIsBrowsing(true)}
         />
-        {picker}
         {history}
       </>
     );
@@ -100,9 +89,6 @@ const App = () => {
                   <Icon size={18} aria-hidden /> {label}
                 </DropdownMenuItem>
               ))}
-              <DropdownMenuItem onClick={() => setIsPicking(true)} className="h-10 gap-3 rounded-lg text-[15px]">
-                <CourseIcon size={18} aria-hidden /> My courses
-              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <button onClick={pulse.startOver} aria-label="Start something new" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
@@ -127,7 +113,6 @@ const App = () => {
           />
         )}
       </main>
-      {picker}
       {history}
     </div>
   );

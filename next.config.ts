@@ -12,6 +12,8 @@ const nextConfig: NextConfig = {
 
   devIndicators: false,
 
+  ...(process.env.CONTAINER_BUILD && { output: "standalone" as const }),
+
   experimental: { proxyTimeout: 5 * 60 * 1000, proxyClientMaxBodySize: "16mb" },
 
   // PostHog reverse proxy configuration
@@ -20,7 +22,6 @@ const nextConfig: NextConfig = {
       { source: "/api/genie", destination: `${BACKEND_URL}/api/genie` },
       { source: "/api/genie-chats", destination: `${BACKEND_URL}/api/genie-chats` },
       { source: "/api/genie-chats/:path*", destination: `${BACKEND_URL}/api/genie-chats/:path*` },
-      { source: "/api/study-kit/:path*", destination: `${BACKEND_URL}/api/study-kit/:path*` },
       { source: "/api/lessons", destination: `${BACKEND_URL}/api/lessons` },
       { source: "/api/lessons/:path*", destination: `${BACKEND_URL}/api/lessons/:path*` },
       {

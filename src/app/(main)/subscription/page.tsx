@@ -30,18 +30,6 @@ export default async function SubscriptionPage() {
 
     const featureList = [
         {
-            name: 'Courses per month',
-            description: 'AI generated course materials',
-            included: true,
-            value: plan.courses_per_month === 'unlimited' ? 'Unlimited' : plan.courses_per_month
-        },
-        {
-            name: 'Study kits per month',
-            description: 'Flashcards, quizzes and study tools',
-            included: true,
-            value: plan.study_kits_per_month === 'unlimited' ? 'Unlimited' : plan.study_kits_per_month
-        },
-        {
             name: 'Genie Messages',
             description: 'AI tutor conversations per day',
             included: true,
@@ -65,12 +53,6 @@ export default async function SubscriptionPage() {
             included: plan.advanced_notes_details,
             value: plan.advanced_notes_details ? 'Included' : false
         },
-        {
-            name: 'Generate More Batches',
-            description: 'Create extended study kit content',
-            included: plan.can_generate_more_batches,
-            value: plan.can_generate_more_batches ? 'Included' : false
-        }
     ];
 
     return (

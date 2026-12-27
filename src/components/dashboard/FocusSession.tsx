@@ -2,7 +2,15 @@ import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { PlayCircle } from 'lucide-react';
-import { DashboardItem } from '@/hooks/useDashboardData';
+
+interface DashboardItem {
+  id: string;
+  title: string;
+  type: string;
+  href?: string;
+  icon?: React.ReactNode;
+  progress?: number;
+}
 
 interface FocusSessionProps {
     recentCourse: DashboardItem;

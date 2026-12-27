@@ -11,22 +11,11 @@ import posthog from 'posthog-js';
 // --- Shared Components for Chat ---
 
 const SharedContentCard = ({ content }: { content: any }) => {
-  const router = useRouter();
-  const isStudyKit = content.type === 'study-kit';
   const isCourse = content.type === 'course';
-
-  const handleClick = () => {
-    if (isStudyKit && content.id) {
-      router.push(`/tools/study-kit?id=${content.id}`);
-    } else if (isCourse && content.id) {
-      router.push(`/pulse?type=COURSE&id=${content.id}`);
-    }
-  };
 
   return (
     <div
-      onClick={handleClick}
-      className="mt-2 bg-card border border-border rounded-xl overflow-hidden hover:bg-muted transition-colors group cursor-pointer max-w-full sm:max-w-sm"
+      className="mt-2 bg-card border border-border rounded-xl overflow-hidden max-w-full sm:max-w-sm"
     >
 
       <div className="flex gap-3 p-3">
@@ -40,7 +29,6 @@ const SharedContentCard = ({ content }: { content: any }) => {
             <span className={`text-xs font-bold px-1.5 py-0.5 rounded ${isCourse ? 'bg-purple-500/20 text-genie' : 'bg-primary-soft text-primary'}`}>
               {isCourse ? 'Course' : 'Study Kit'}
             </span>
-            <span className={`text-xs font-bold group-hover:underline ${isCourse ? 'text-genie' : 'text-primary'}`}>Tap to Open</span>
           </div>
         </div>
       </div>
@@ -452,12 +440,9 @@ const CircleChat = ({ circle, onBack, session }: {
   const [newMessage, setNewMessage] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [showInviteModal, setShowInviteModal] = useState(false);
-  const [showAttachMenu, setShowAttachMenu] = useState(false);
   const [showMentionSuggestions, setShowMentionSuggestions] = useState(false);
   const [members, setMembers] = useState<any[]>([]);
   const [filteredMembers, setFilteredMembers] = useState<any[]>([]);
-  const [userContent, setUserContent] = useState<{ courses: any[], kits: any[] }>({ courses: [], kits: [] });
-  const [selectedAttachments, setSelectedAttachments] = useState<any[]>([]);
   const [mentionSearch, setMentionSearch] = useState('');
   const [isLeaving, setIsLeaving] = useState(false);
   const [showMobileSidebar, setShowMobileSidebar] = useState(false);
@@ -509,19 +494,6 @@ const CircleChat = ({ circle, onBack, session }: {
         const memRes = await fetch(`/api/study-circles/${circle.id}/members`);
         const memData = await memRes.json();
         setMembers(Array.isArray(memData) ? memData : []);
-
-        const [kitsRes, coursesRes] = await Promise.all([
-          fetch('/api/study-kit/list'),
-          fetch('/api/courses')
-        ]);
-
-        const kitsData = await kitsRes.json();
-        const coursesData = await coursesRes.json();
-
-        setUserContent({
-          courses: Array.isArray(coursesData) ? coursesData : [],
-          kits: Array.isArray(kitsData.studyKits) ? kitsData.studyKits : []
-        });
 
       } catch (error) {
         console.error("Failed to fetch data:", error);
@@ -588,76 +560,30 @@ const CircleChat = ({ circle, onBack, session }: {
     inputRef.current?.focus();
   };
 
-  const toggleAttachment = (item: any, type: 'course' | 'study-kit') => {
-    const attachment = { id: item.id, title: item.title, type, description: item.description };
-    setSelectedAttachments(prev => {
-      const exists = prev.find(a => a.id === item.id);
-      if (exists) return prev.filter(a => a.id !== item.id);
-      return [...prev, attachment];
-    });
-  };
-
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newMessage.trim() && selectedAttachments.length === 0) return;
+    if (!newMessage.trim()) return;
 
     const mentions = members
       .filter(m => newMessage.includes(`@${m.full_name}`))
       .map(m => ({ id: m.id, name: m.full_name }));
 
     try {
-      // Step 1: Share each attachment first
-      let sharedContentIds: string[] = [];
-
-      for (const attachment of selectedAttachments) {
-        try {
-          const shareRes = await fetch('/api/shared-content/share', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contentType: attachment.type === 'study-kit' ? 'study_kit' : 'course',
-              contentId: attachment.id,
-              circleId: circle.id,
-              message: null
-            }),
-          });
-
-          if (shareRes.ok) {
-            const data = await shareRes.json();
-            if (data.sharedContent && data.sharedContent.id) {
-              sharedContentIds.push(data.sharedContent.id);
-            }
-          } else {
-            console.error('Failed to share:', attachment.title);
-          }
-        } catch (err) {
-          console.error('Error sharing attachment:', err);
-        }
-      }
-
-      // Step 2: Send message with share IDs AND legacy shared_content for immediate display
       await fetch(`/api/study-circles/${circle.id}/messages`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           content: newMessage,
-          username: session?.user?.user_metadata?.full_name || session?.user?.email || 'Anonymous',
-          shared_content_ids: sharedContentIds,
-          // Also send legacy shared_content for backward compat display
-          shared_content: selectedAttachments.length > 0 ? selectedAttachments : null,
           mentions: mentions.length > 0 ? mentions : null
         }),
       });
 
       posthog.capture('message_sent', {
         circle_id: circle.id,
-        circle_name: circle.name,
-        has_attachments: sharedContentIds.length > 0
+        circle_name: circle.name
       });
 
       setNewMessage('');
-      setSelectedAttachments([]);
-      setShowAttachMenu(false);
     } catch (error) {
       console.error("Error sending message:", error);
     }
@@ -965,130 +891,11 @@ const CircleChat = ({ circle, onBack, session }: {
             </div>
           )}
 
-          {showAttachMenu && (
-            <div className="mb-3 bg-card border border-border rounded-2xl overflow-hidden shadow-2xl animate-in fade-in slide-in-from-bottom-4 duration-300 max-w-lg">
-              <div className="p-4 border-b border-border bg-card flex items-center justify-between">
-                <span className="font-bold text-xs text-foreground ">Share Content</span>
-                <button onClick={() => setShowAttachMenu(false)} className="p-1 hover:bg-muted rounded-lg transition-colors text-muted-foreground hover:text-foreground">
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-              <div className="p-3 max-h-72 overflow-y-auto custom-scrollbar">
-
-                {/* Courses Section */}
-                <div className="text-xs font-bold text-muted-foreground mb-3 ml-2">Your Courses</div>
-                {userContent.courses.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-4 text-center px-4 mb-4">
-                    <GraduationCap className="w-6 h-6 text-muted-foreground mb-2" />
-                    <p className="text-xs text-muted-foreground font-medium">No courses found.</p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 gap-1.5 mb-6">
-                    {userContent.courses.map(course => (
-                      <div
-                        key={course.id}
-                        onClick={() => toggleAttachment(course, 'course')}
-                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border ${selectedAttachments.find(a => a.id === course.id)
-                          ? 'bg-purple-500/10 border-purple-500/50'
-                          : 'bg-card border-transparent hover:bg-muted hover:border-border'
-                          }`}
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${selectedAttachments.find(a => a.id === course.id) ? 'bg-purple-500 text-white' : 'bg-card text-purple-500'
-                            }`}>
-                            <GraduationCap className="w-5 h-5" />
-                          </div>
-                          <div className="min-w-0">
-                            <span className="text-sm font-bold text-foreground block truncate">{course.title}</span>
-                            <span className="text-xs text-muted-foreground font-medium">Updated recently</span>
-                          </div>
-                        </div>
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${selectedAttachments.find(a => a.id === course.id) ? 'bg-purple-500 border-purple-500' : 'border-border'
-                          }`}>
-                          {selectedAttachments.find(a => a.id === course.id) && <Check className="w-3 h-3 text-foreground" />}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {/* Study Kits Section */}
-                <div className="text-xs font-bold text-muted-foreground mb-3 ml-2">Your Study Kits</div>
-                {userContent.kits.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-4 text-center px-4">
-                    <BookOpen className="w-6 h-6 text-muted-foreground mb-2" />
-                    <p className="text-xs text-muted-foreground font-medium">No study kits found. Create one in Tools!</p>
-                  </div>
-                ) : (
-                  <div className="grid grid-cols-1 gap-1.5">
-                    {userContent.kits.map(kit => (
-                      <div
-                        key={kit.id}
-                        onClick={() => toggleAttachment(kit, 'study-kit')}
-                        className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition-all border ${selectedAttachments.find(a => a.id === kit.id)
-                          ? 'bg-primary-soft border-primary/50'
-                          : 'bg-card border-transparent hover:bg-muted hover:border-border'
-                          }`}
-                      >
-                        <div className="flex items-center gap-3 min-w-0">
-                          <div className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${selectedAttachments.find(a => a.id === kit.id) ? 'bg-primary text-white' : 'bg-card text-primary'
-                            }`}>
-                            <BookOpen className="w-5 h-5" />
-                          </div>
-                          <div className="min-w-0">
-                            <span className="text-sm font-bold text-foreground block truncate">{kit.title}</span>
-                            <span className="text-xs text-muted-foreground font-medium">Updated 2d ago</span>
-                          </div>
-                        </div>
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${selectedAttachments.find(a => a.id === kit.id) ? 'bg-primary border-primary text-white' : 'border-border'
-                          }`}>
-                          {selectedAttachments.find(a => a.id === kit.id) && <Check className="w-3 h-3 text-foreground" />}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {selectedAttachments.length > 0 && (
-                  <button
-                    onClick={handleSendMessage}
-                    className="w-full mt-4 py-3.5 bg-primary hover:bg-primary text-white rounded-xl font-bold text-sm transition-all shadow-xl flex items-center justify-center gap-2"
-                  >
-                    <Send className="w-4 h-4" />
-                    Share {selectedAttachments.length} Selected Item{selectedAttachments.length > 1 ? 's' : ''}
-                  </button>
-                )}
-              </div>
-            </div>
-          )}
-
           <div className="relative group/input">
-            {selectedAttachments.length > 0 && !showAttachMenu && (
-              <div className="absolute bottom-full left-0 right-0 mb-0.5 px-3 py-2 flex gap-2 overflow-x-auto bg-card border border-b-0 border-border rounded-t-2xl no-scrollbar ">
-                {selectedAttachments.map(a => (
-                  <div key={a.id} className="shrink-0 flex items-center gap-2 bg-primary-soft border border-primary/30 px-3 py-1.5 rounded-xl group/chip transition-all hover:bg-primary-soft">
-                    <span className="text-xs font-bold text-primary">{a.title}</span>
-                    <button onClick={() => toggleAttachment(a, a.type)} className="p-0.5 hover:bg-red-600 hover:text-foreground rounded transition-all">
-                      <X className="w-3.5 h-3.5 text-muted-foreground" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            )}
-
             <form
               onSubmit={handleSendMessage}
-              className={`flex items-center gap-2 sm:gap-3 bg-muted px-3 sm:px-4 py-1 shadow-2xl transition-all border-2 border-transparent focus-within:border-primary/30 ${selectedAttachments.length > 0 ? 'rounded-b-2xl rounded-t-none border-t-border' : 'rounded-2xl'
-                }`}
+              className="flex items-center gap-2 sm:gap-3 bg-muted px-3 sm:px-4 py-1 rounded-2xl"
             >
-              <button
-                type="button"
-                onClick={() => setShowAttachMenu(!showAttachMenu)}
-                className={`p-2 rounded-xl transition-all shrink-0 ${showAttachMenu ? 'bg-primary text-white rotate-45' : 'text-muted-foreground hover:text-foreground hover:bg-muted'
-                  }`}
-              >
-                <Plus className="w-5 h-5" />
-              </button>
-
               <div className="flex-1 relative min-w-0">
                 <input
                   ref={inputRef}
@@ -1109,7 +916,7 @@ const CircleChat = ({ circle, onBack, session }: {
                 </button>
                 <button
                   type="submit"
-                  disabled={!newMessage.trim() && selectedAttachments.length === 0}
+                  disabled={!newMessage.trim()}
                   className="p-2.5 bg-primary text-white rounded-xl disabled:bg-transparent disabled:text-muted-foreground disabled:cursor-not-allowed transition-all hover:bg-primary active:scale-90"
                 >
                   <Send className="w-5 h-5" />

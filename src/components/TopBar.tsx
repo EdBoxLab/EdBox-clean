@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { GenieMark, IslandIcon, KitIcon } from '@/components/brand/icons';
+import { GenieMark, IslandIcon } from '@/components/brand/icons';
 import { Logo } from '@/components/brand/Logo';
 import { useSubscription } from '@/lib/hooks/useSubscription';
 import { ContactSupport } from './ContactSupport';
@@ -11,7 +11,6 @@ import { UserMenu } from './UserMenu';
 
 const NAV_ITEMS = [
   { label: 'Island', icon: IslandIcon, href: '/dashboard' },
-  { label: 'Notes and kits', icon: KitIcon, href: '/tools/study-kit' },
   { label: 'Genie', icon: GenieMark, href: '/pulse' },
 ];
 
@@ -36,7 +35,7 @@ export const TopBar = () => {
         <div className="max-lg:ml-auto"><UserMenu isMobileHeader /></div>
       </header>
 
-      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
+      <nav className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden" aria-label="Main">
         {NAV_ITEMS.map(({ label, icon: Icon, href }, index) => (
           <Link
             key={href}

@@ -12,7 +12,7 @@ type Part struct {
 	Done  bool   `json:"done"`
 }
 
-var kinds = []string{"say", "lesson", "edit", "code", "output", "activity", "learned"}
+var kinds = []string{"say", "lesson", "edit", "code", "output", "activity"}
 
 func parse(answer string, finished bool) []Part {
 	parts := []Part{}
@@ -35,13 +35,7 @@ func parse(answer string, finished bool) []Part {
 			kind, rest, _ := strings.Cut(strings.TrimSpace(marker), " ")
 			if slices.Contains(kinds, kind) {
 				closePart(true)
-				rest = strings.TrimSpace(rest)
-				if kind == "learned" {
-					open(kind, "")
-					body.WriteString(rest)
-				} else {
-					open(kind, strings.Trim(clip(rest, 80), `"*`))
-				}
+				open(kind, strings.Trim(clip(strings.TrimSpace(rest), 80), `"*`))
 				continue
 			}
 		}

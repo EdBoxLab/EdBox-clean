@@ -1,2 +1,0 @@
-Write a one-page exam cheatsheet. Use Markdown and start with a "# " title.
-Cover: "## The mistake to avoid", "## Definitions" (bold term, then a plain meaning), "## Formulas and rules" (what each part means and when to use it, only if there are any), "## Questions you will probably get" (how to spot each one and how to answer it), "## Ways to remember it", and "## Last five minutes" with 8 to 12 quick points. Keep every line short.

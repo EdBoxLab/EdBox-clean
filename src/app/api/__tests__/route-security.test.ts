@@ -41,7 +41,7 @@ beforeEach(() => {
 
 const PUBLIC_ROUTES = [
   'analytics/share', 'analytics/share-count', 'beta-status', 'certificate/[id]', 'log-error',
-  'monitor/vercel-logs/drain', 'payments/paystack/webhook', 'study-kit/[id]', 'waitlist',
+  'monitor/vercel-logs/drain', 'payments/paystack/webhook', 'waitlist',
 ];
 
 it('has an auth check in every route that is not deliberately public', () => {
@@ -63,10 +63,10 @@ it('never returns the Gemini key', async () => {
 });
 
 it('blocks non-admins from admin routes', async () => {
-  const { POST } = await import('../admin/performance/route');
-  expect((await POST(post({ action: 'clear_cache' }))).status).toBe(401);
+  const { POST } = await import('../admin/analysis/route');
+  expect((await POST(post({ stats: {} }))).status).toBe(403);
   signIn();
-  expect((await POST(post({ action: 'clear_cache' }))).status).toBe(403);
+  expect((await POST(post({ stats: {} }))).status).toBe(403);
 });
 
 it('ignores a price sent by the browser', async () => {
@@ -77,14 +77,4 @@ it('ignores a price sent by the browser', async () => {
     'u1@example.com', 699, 'USD', 'premium_monthly', { user_id: 'u1', interval: 'monthly' }
   );
   expect((await POST(post({ amount: 1, plan: 'free', currency: 'USD' }))).status).toBe(400);
-});
-
-it('refuses to fetch arbitrary image URLs or touch sessions the user does not own', async () => {
-  const { POST } = await import('../genie/interactive-course/evaluate-challenge/route');
-  const fetchSpy = jest.spyOn(global, 'fetch');
-  signIn();
-  const challenge = { title: 't' };
-  expect((await POST(post({ challenge, imageUrl: 'http://169.254.169.254/latest' }))).status).toBe(400);
-  expect((await POST(post({ challenge, answer: 'a', sessionId: 'someone-elses' }))).status).toBe(404);
-  expect(fetchSpy).not.toHaveBeenCalled();
 });

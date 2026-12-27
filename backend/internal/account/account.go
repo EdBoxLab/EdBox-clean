@@ -21,10 +21,7 @@ type Allowance struct {
 	label string
 }
 
-var (
-	GenieMessage = Allowance{"genie_message", 50, "Genie messages today"}
-	StudyKit     = Allowance{"study_kit", 60, "study kits this month"}
-)
+var GenieMessage = Allowance{"genie_message", 50, "Genie messages today"}
 
 type Route func(w http.ResponseWriter, r *http.Request, user supabase.User) error
 

@@ -14,8 +14,6 @@ import { GenieMark } from '@/components/brand/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 
   interface StudyAnalytics {
-    totalKits: number;
-    studyKitsCreated: number;
     totalXP: number;
     currentStreak: number;
     skillsLearned: number;
@@ -122,16 +120,6 @@ import { motion, AnimatePresence } from 'framer-motion';
           }, () => fetchChatAnalytics(currentUser.id))
           .subscribe();
 
-        const studyKitSubscription = supabase
-          .channel('study-kit-analytics')
-          .on('postgres_changes', { 
-            event: '*', 
-            schema: 'public', 
-            table: 'study_kit_content',
-            filter: `user_id=eq.${currentUser.id}`
-          }, () => fetchStudyAnalytics(currentUser.id))
-          .subscribe();
-
         const learnerStateSubscription = supabase
           .channel('learner-analytics')
           .on('postgres_changes', { 
@@ -154,7 +142,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 
           return () => {
             supabase.removeChannel(messagesSubscription);
-            supabase.removeChannel(studyKitSubscription);
             supabase.removeChannel(learnerStateSubscription);
             supabase.removeChannel(skillProgressSubscription);
           };
@@ -241,12 +228,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 
     const fetchStudyAnalytics = async (userId: string) => {
       try {
-        // Get study kit content count
-        const { data: studyKits } = await supabase
-          .from('study_kit_content')
-          .select('id')
-          .eq('user_id', userId);
-
         // Get user skill progress (XP, mastery, etc.)
         const { data: skillProgress } = await supabase
           .from('user_skill_progress')
@@ -267,8 +248,6 @@ import { motion, AnimatePresence } from 'framer-motion';
           : 0;
 
         setStudyAnalytics({
-          totalKits: studyKits?.length || 0,
-          studyKitsCreated: studyKits?.length || 0,
           totalXP,
           currentStreak: learnerState?.streak || 0,
           badges: learnerState?.badges || [],
@@ -769,19 +748,6 @@ import { motion, AnimatePresence } from 'framer-motion';
               </Card>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
-                  <Card className="border-2 hover:border-primary/30 transition-all group overflow-hidden relative">
-                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                      <BookOpen className="w-24 h-24" />
-                    </div>
-                    <CardHeader>
-                      <BookOpen className="w-8 h-8 text-primary0 mb-2 group-hover:scale-110 transition-transform" />
-                      <CardTitle className="text-3xl font-bold">{studyAnalytics?.totalKits || 0}</CardTitle>
-                      <CardDescription className="font-medium">Study Kits Created</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </motion.div>
-
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
                   <Card className="border-2 hover:border-primary/30 transition-all group overflow-hidden relative">
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">

@@ -1,21 +1,14 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import type { StudyKitSummary } from '@/hooks/useDashboardData';
 import { createRoots, ROOTS } from '@/lib/art/roots';
-import { KitShelf } from './KitShelf';
+import { ChatShelf } from './ChatShelf';
 import { WeekSeeds } from './WeekSeeds';
 import styles from './underground.module.css';
 
-interface UndergroundProps {
-  kits: StudyKitSummary[];
-  status: 'loading' | 'ready' | 'error';
-  onDelete: (id: string) => Promise<boolean>;
-}
-
 const roots = createRoots();
 
-export const Underground = ({ kits, status, onDelete }: UndergroundProps) => {
+export const Underground = () => {
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -54,11 +47,11 @@ export const Underground = ({ kits, status, onDelete }: UndergroundProps) => {
         <div className="grid items-end gap-x-16 gap-y-10 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <h2 className="text-[clamp(2.3rem,5.4vw,4.6rem)] leading-none">What feeds your island</h2>
-            <p className="mt-4 max-w-md text-lg">{kits.length ? 'Your notes, turned into things you can practise with.' : 'Bring your class notes down here and they turn into flashcards, quizzes and a summary.'}</p>
+            <p className="mt-4 max-w-md text-lg">Every question you’ve asked Genie is kept down here.</p>
           </div>
           <WeekSeeds />
         </div>
-        <div className="mt-14"><KitShelf kits={kits} status={status} limit={9} newHref="/tools/study-kit" onDelete={onDelete} /></div>
+        <div className="mt-14"><ChatShelf /></div>
       </div>
     </section>
   );

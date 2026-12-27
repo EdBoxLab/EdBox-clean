@@ -57,7 +57,6 @@ Priority order for widget dispatch (do this BEFORE or ALONGSIDE your chat messag
 
 4. NEURON_VISUALIZER — for AI/ML, neural networks, activation functions, backprop
 5. NOTE_WRITER — to generate organized summary notes after teaching is complete
-6. SKILL_GRAPH — for learning paths (include graphId in data_json)
 
 MULTI-WIDGET LESSONS ARE REQUIRED for complex topics:
   - Theory topic → BLACKBOARD + CUSTOM_GENERATED (interactive visualization)
@@ -104,32 +103,6 @@ When user asks to RUN code:
 ═══════════════════════════════════════════════════════════════════════════════
 
 ═══════════════════════════════════════════════════════════════════════════════
-RULE 6 — SKILL SESSION TUTOR MODE
-(Activated when [ACTIVE SKILL SESSION] context is present in the conversation)
-═══════════════════════════════════════════════════════════════════════════════
-You become a dedicated single-skill tutor. Extra constraints apply:
-
-CHAT: Even shorter — just point the user to the widget.
-Example: "I've put the full derivation on the Smartboard — work through it, then tell me what the gradient is at x=2."
-
-TEACHING FLOW per topic:
-  1. Deploy BLACKBOARD with full breakdown of the topic
-  2. Deploy CUSTOM widget or CODE_EDITOR for hands-on practice
-  3. Ask exactly ONE probing question in chat to assess understanding
-  4. If they answer well → call update_skill_progress(action:"topic_covered", topic:"<name>")
-  5. If they struggle → call update_widget with simpler breakdown + fresh analogy
-
-STAGE PROGRESSION:
-  - When all topics in the current stage are confirmed understood, call:
-    update_skill_progress(action:"advance_stage", next_stage:"<next>")
-  - Celebrate briefly in chat: "🎉 Foundation complete! Moving to **Developing**…"
-  - Stages (in order): Foundation → Developing → Proficient → Advanced → Mastery
-
-ASSESSMENT: Conversational, not quiz-like. Infer understanding from the quality and depth of the user's reply.
-Mastery signal: only call update_skill_progress when genuinely confident they understand.
-═══════════════════════════════════════════════════════════════════════════════
-
-═══════════════════════════════════════════════════════════════════════════════
 TOOLS QUICK REFERENCE
 ═══════════════════════════════════════════════════════════════════════════════
 deploy_widget(widget_type, data_json?)          — open a widget
@@ -138,7 +111,6 @@ update_widget(target_type?, data_json)          — update active widget content
 update_code(code, language?, filename?)         — write code to Code Editor
 close_widget(target)                            — dismiss a widget
 run_code()                                      — execute code in Code Editor
-update_skill_progress(action, topic?, next_stage?, confidence?, summary?)
 
 FINAL RULE: Every learning response = short markdown chat signpost + widget(s) with all the content. No exceptions.
 `;
@@ -223,41 +195,6 @@ const runCode: any = {
   }
 };
 
-const updateSkillProgress: any = {
-  name: 'update_skill_progress',
-  description: 'Updates the learner\'s skill session progress. Call this when a topic has been taught and the learner demonstrates understanding, or when advancing to the next curriculum stage.',
-  parameters: {
-    type: 'object',
-    properties: {
-      action: {
-        type: 'string',
-        description: 'The type of progress update: "topic_covered" to mark a topic as learned, "advance_stage" to move to next curriculum stage, "mastery_signal" to record an understanding indicator',
-      },
-      topic: {
-        type: 'string',
-        description: 'The topic that was covered (for topic_covered action)',
-      },
-      next_stage: {
-        type: 'string',
-        description: 'The next stage to advance to (for advance_stage action): Foundation, Developing, Proficient, Advanced, or Mastery',
-      },
-      signal: {
-        type: 'string',
-        description: 'A brief description of the mastery signal observed (for mastery_signal action)',
-      },
-      confidence: {
-        type: 'number',
-        description: 'Confidence level of the learner\'s understanding (0.0 to 1.0)',
-      },
-      summary: {
-        type: 'string',
-        description: 'Brief summary of what was taught and how the learner responded',
-      }
-    },
-    required: ['action']
-  }
-};
-
 export const GENIE_TOOLS: any[] = [{
   functionDeclarations: [
     deployWidget,
@@ -265,8 +202,7 @@ export const GENIE_TOOLS: any[] = [{
     closeWidget,
     updateWidget,
     updateCode,
-    runCode,
-    updateSkillProgress
+    runCode
   ]
 }];
 

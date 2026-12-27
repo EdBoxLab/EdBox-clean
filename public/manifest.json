@@ -32,10 +32,10 @@
       "icons": [{ "src": "/icon-512.png", "sizes": "96x96", "type": "image/png" }]
     },
     {
-      "name": "Learning Tools",
-      "short_name": "Tools",
-      "description": "Access flashcards, quizzes, mind maps",
-      "url": "/tools",
+      "name": "Genie",
+      "short_name": "Genie",
+      "description": "Ask about anything",
+      "url": "/pulse",
       "icons": [{ "src": "/icon-512.png", "sizes": "96x96", "type": "image/png" }]
     }
   ]

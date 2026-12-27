@@ -1,4 +1,0 @@
-Write %d multiple choice questions.
-About a third should check knowledge, and the rest should need understanding: a new situation, a cause, a comparison or a worked result. Each has exactly 4 short options of similar length, and only one is right. The wrong ones should be mistakes people really make. Vary which position is right. No "all of the above".
-Return only a JSON object: {"items": [{"question": "", "options": ["", "", "", ""], "correctAnswer": 0, "explanation": "why it is right, and why the tempting wrong one is not", "difficulty": "Easy, Medium or Hard", "bloomLevel": "remember, understand, apply, analyze, evaluate or create"}]}
-"correctAnswer" is the position of the right option, counting from 0.

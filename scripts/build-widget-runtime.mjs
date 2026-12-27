@@ -8,6 +8,7 @@ await build({
   format: 'iife',
   target: 'es2022',
   legalComments: 'none',
+  jsx: 'transform',
   define: { 'process.env.NODE_ENV': '"production"' },
   loader: { '.woff2': 'dataurl', '.woff': 'empty', '.ttf': 'empty' },
 });

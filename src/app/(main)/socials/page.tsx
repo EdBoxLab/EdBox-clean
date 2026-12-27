@@ -2,7 +2,8 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { Users, ArrowRight, Trophy, Target, Sparkles, TrendingUp, Zap } from 'lucide-react';
+import { Users, ArrowRight, Trophy, Target, TrendingUp, Zap } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { motion } from 'framer-motion';
 
 const ComingSoonCard = ({ 
@@ -71,7 +72,7 @@ export default function SocialPage() {
           transition={{ duration: 0.8 }}
         >
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-500/10 border border-purple-500/30 text-foreground text-xs font-semibold mb-6 ">
-            <Sparkles className="w-3 h-3 text-genie" />
+            <GenieMark className="w-3 h-3 text-genie" />
             Social Learning
           </div>
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-bold text-foreground mb-6 tracking-tight leading-tight">

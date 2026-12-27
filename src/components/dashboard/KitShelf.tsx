@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Plus, Trash2 } from 'lucide-react';
+import { BinIcon, PlusIcon } from '@/components/brand/icons';
 import { KitCover } from '@/components/brand/KitCover';
 import type { StudyKitSummary } from '@/hooks/useDashboardData';
 
@@ -43,7 +43,7 @@ export const KitShelf = ({ kits, status, limit, newHref, onDelete }: KitShelfPro
           <li>
             <Link href={newHref} className="group grid aspect-[4/5] place-items-center rounded-[10px_26px_24px_12px] bg-white/55 transition-colors hover:bg-white">
               <span className="text-center">
-                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-foreground text-white transition-transform group-hover:rotate-90"><Plus size={26} aria-hidden /></span>
+                <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-foreground text-white transition-transform group-hover:rotate-90"><PlusIcon size={26} aria-hidden /></span>
                 <span className="mt-4 block text-lg font-semibold">Make a new one</span>
               </span>
             </Link>
@@ -66,7 +66,7 @@ export const KitShelf = ({ kits, status, limit, newHref, onDelete }: KitShelfPro
                 </div>
               </div>
             ) : (
-              <button onClick={() => setConfirming(id)} aria-label={`Delete ${title}`} className="absolute bottom-3 right-0 grid h-11 w-11 place-items-center rounded-full opacity-60 transition hover:bg-white hover:text-destructive hover:opacity-100"><Trash2 size={17} aria-hidden /></button>
+              <button onClick={() => setConfirming(id)} aria-label={`Delete ${title}`} className="absolute bottom-3 right-0 grid h-11 w-11 place-items-center rounded-full opacity-60 transition hover:bg-white hover:text-destructive hover:opacity-100"><BinIcon size={17} aria-hidden /></button>
             )}
           </li>
         ))}

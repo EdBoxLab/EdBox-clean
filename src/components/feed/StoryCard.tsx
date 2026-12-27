@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import type { StoryFeedItem } from '@/types/feed';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BookOpen, ChevronLeft, ChevronRight, Trophy, Sparkles } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, Trophy } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 
 interface StoryCardProps {
     item: StoryFeedItem;
@@ -126,7 +127,7 @@ export const StoryCard: React.FC<StoryCardProps> = ({ item, isActive, onSwipe })
                 className="mt-8 flex items-center gap-6 z-10"
             >
                 <div className="flex items-center gap-2.5 px-4 py-2 bg-muted rounded-full border border-border">
-                    <Sparkles className="w-3.5 h-3.5 text-genie" />
+                    <GenieMark className="w-3.5 h-3.5 text-genie" />
                     <span className="text-xs font-semibold text-foreground tabular-nums tracking-wide">
                         {isLastSlide ? 'TAP TO FINISH!' : 'TAP TO CONTINUE'}
                     </span>

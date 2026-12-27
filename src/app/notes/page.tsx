@@ -1,18 +1,8 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import {
-  Plus,
-  Book,
-  Trash,
-  Edit,
-  Save,
-  ChevronLeft,
-  AlertCircle,
-  X,
-Sparkles,
-Wand2,
-} from 'lucide-react';
+import { Plus, Book, Trash, Edit, Save, ChevronLeft, AlertCircle, X, Wand2 } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { useSubscription } from '@/lib/hooks/useSubscription';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -313,7 +303,7 @@ setIsGenerating(false);
 {isPremium && isEditing && (
 <div className="bg-blue-50/50 border border-blue-100 rounded-lg p-4 space-y-3">
 <div className="flex items-center gap-2 text-blue-800 font-medium text-sm">
-<Sparkles className="h-4 w-4" />
+<GenieMark className="h-4 w-4" />
 Premium AI Assistant
 </div>
 <Textarea

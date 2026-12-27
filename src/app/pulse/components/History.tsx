@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Trash2, X } from 'lucide-react';
+import { BinIcon, CloseIcon } from '@/components/brand/icons';
 import { Genie } from '@/components/brand/Genie';
 import type { SavedChat } from '../usePulse';
 
@@ -56,7 +56,7 @@ export const History = ({ chats, error, current, onLoad, onOpen, onDelete, onClo
       <div className="flex h-full flex-col">
         <div className="flex items-center justify-between px-6 pb-3 pt-6">
           <h2 className="text-4xl">Earlier chats</h2>
-          <button onClick={onClose} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-full bg-secondary hover:bg-accent"><X size={20} aria-hidden /></button>
+          <button onClick={onClose} aria-label="Close" className="grid h-11 w-11 place-items-center rounded-full bg-secondary hover:bg-accent"><CloseIcon size={20} aria-hidden /></button>
         </div>
         <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-8">
           {error && <p role="alert" className="px-2 py-3 text-destructive">{error}</p>}
@@ -82,7 +82,7 @@ export const History = ({ chats, error, current, onLoad, onOpen, onDelete, onClo
                     ) : (
                       <>
                         <button onClick={() => open(id)} disabled={!!opening} className="min-w-0 flex-1 truncate px-3 py-3 text-left font-medium">{opening === id ? 'Opening' : title}</button>
-                        <button onClick={() => setConfirming(id)} aria-label={`Delete ${title}`} className="grid h-11 w-11 shrink-0 place-items-center text-muted-foreground hover:text-destructive"><Trash2 size={17} aria-hidden /></button>
+                        <button onClick={() => setConfirming(id)} aria-label={`Delete ${title}`} className="grid h-11 w-11 shrink-0 place-items-center text-muted-foreground hover:text-destructive"><BinIcon size={17} aria-hidden /></button>
                       </>
                     )}
                   </li>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
+import { CloseIcon } from '@/components/brand/icons';
 import { Genie } from '@/components/brand/Genie';
 import { Markdown } from '@/components/Markdown';
 
@@ -38,7 +38,7 @@ const Explanation = ({ text, onClose }: { text: string; onClose: () => void }) =
       aria-label="Genie explains"
       className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-white p-6 text-foreground backdrop:bg-[#123f3b]/30 open:animate-in open:slide-in-from-right-24 open:fade-in sm:rounded-l-[32px]"
     >
-      <button onClick={onClose} aria-label="Close" className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-secondary hover:bg-accent"><X size={20} aria-hidden /></button>
+      <button onClick={onClose} aria-label="Close" className="absolute right-5 top-5 grid h-11 w-11 place-items-center rounded-full bg-secondary hover:bg-accent"><CloseIcon size={20} aria-hidden /></button>
       <Genie className="h-16 w-16" isThinking={!answer && !error} />
       <p className="mt-5 line-clamp-4 rounded-[22px_18px_24px_19px] bg-secondary px-4 py-3 font-medium">{text}</p>
       <div role="status" className="mt-5 text-lg">

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { Eraser, Pencil, Trash2 } from 'lucide-react';
+import { BinIcon, EraserIcon, PencilIcon } from '@/components/brand/icons';
 import { Sheet } from '@/components/Sheet';
 
 interface SmartBoardProps {
@@ -95,12 +95,12 @@ const SmartBoard = ({ data = {}, onUpdate }: SmartBoardProps) => {
                   <span className="h-4 w-4 rounded-full" style={{ backgroundColor: color }} />
                 </button>
               ))}
-              <button onClick={() => setTool('eraser')} aria-label="Eraser" aria-pressed={tool === 'eraser'} className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"><Eraser size={18} aria-hidden /></button>
-              <button onClick={clearInk} aria-label="Clear drawing" className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive"><Trash2 size={18} aria-hidden /></button>
+              <button onClick={() => setTool('eraser')} aria-label="Eraser" aria-pressed={tool === 'eraser'} className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground aria-pressed:bg-muted aria-pressed:text-foreground"><EraserIcon size={18} aria-hidden /></button>
+              <button onClick={clearInk} aria-label="Clear drawing" className="flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground hover:text-destructive"><BinIcon size={18} aria-hidden /></button>
             </>
           )}
           <button onClick={() => setTool(isDrawing ? 'read' : 'pen')} className="flex h-9 items-center gap-2 rounded-[22px_18px_24px_19px] px-3 font-semibold hover:bg-accent">
-            {isDrawing ? 'Done' : <><Pencil size={16} aria-hidden /> Draw</>}
+            {isDrawing ? 'Done' : <><PencilIcon size={16} aria-hidden /> Draw</>}
           </button>
         </div>
       </div>

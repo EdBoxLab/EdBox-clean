@@ -4,7 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { SkillGraphView } from '@/components/SkillGraphView';
 import { SkillGraph, SkillNode, CourseCategory, Challenge } from '@/lib/courseCreation/types';
 import { motion, AnimatePresence, useAnimation } from 'framer-motion';
-import { X, Sparkles, Trophy, Clock, Target, Zap } from 'lucide-react';
+import { X, Trophy, Clock, Target, Zap } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import dynamic from 'next/dynamic';
 
 
@@ -257,7 +258,7 @@ export default function DemoCourse() {
                                         ease: "easeInOut"
                                     }}
                                 >
-                                    <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-white" />
+                                    <GenieMark className="w-6 h-6 md:w-8 md:h-8 text-white" />
                                 </motion.div>
                                 <div className="flex-1">
                                     <motion.p
@@ -384,7 +385,7 @@ export default function DemoCourse() {
                 >
                     {[
                         { icon: Target, title: 'Click a Skill', description: 'Select any unlocked skill node from the graph above', color: 'from-blue-500 to-cyan-500' },
-                        { icon: Sparkles, title: 'Practice in Engine', description: 'Solve real challenges in our interactive coding environment', color: 'from-purple-500 to-pink-500' },
+                        { icon: GenieMark, title: 'Practice in Engine', description: 'Solve real challenges in our interactive coding environment', color: 'from-purple-500 to-pink-500' },
                         { icon: Trophy, title: 'Master & Progress', description: 'Unlock new skills as you demonstrate mastery', color: 'from-emerald-500 to-green-500' }
                     ].map((step, index) => (
                         <motion.div

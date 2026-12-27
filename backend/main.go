@@ -13,6 +13,7 @@ import (
 	"edbox/backend/internal/ai"
 	"edbox/backend/internal/chats"
 	"edbox/backend/internal/config"
+	"edbox/backend/internal/genie"
 	"edbox/backend/internal/kits"
 	"edbox/backend/internal/lessons"
 	"edbox/backend/internal/limit"
@@ -53,6 +54,7 @@ func run() error {
 	}{
 		lessons.New(db, writer, limiter("ai", 60)),
 		chats.New(db),
+		genie.New(db, writer, limiter("ai", 60)),
 		kits.New(db, writer, limiter("study-kit", 20), kits.NewAdLimit(settings.RedisURL, settings.RedisToken)),
 	}
 	mux := http.NewServeMux()

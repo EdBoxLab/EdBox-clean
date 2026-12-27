@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect, useRef, Suspense } from 'react';
 import { Session, AuthChangeEvent } from '@supabase/supabase-js';
-import { Users, Plus, MessageCircle, Video, Phone, Search, Send, Sparkles, ArrowLeft, MoreVertical, Share2, UserPlus, Clock, BookOpen, GraduationCap, X, AtSign, Link, Copy, Check, Hash, Settings, ChevronDown, Menu, Trash } from 'lucide-react';
+import { Users, Plus, MessageCircle, Video, Phone, Search, Send, ArrowLeft, MoreVertical, Share2, UserPlus, Clock, BookOpen, GraduationCap, X, AtSign, Link, Copy, Check, Hash, Settings, ChevronDown, Menu, Trash } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { supabase } from '@/lib/supabase/client';
 import { useSearchParams, useRouter } from 'next/navigation';
 import posthog from 'posthog-js';
@@ -856,7 +857,7 @@ const CircleChat = ({ circle, onBack, session }: {
                       <div className="flex items-start gap-3 sm:gap-4">
                         <div className={`w-10 h-10 shrink-0 rounded-2xl flex items-center justify-center font-bold text-sm shadow-lg transition-transform group-hover:scale-105 ${isAI ? 'bg-primary  text-white' : isUser ? 'bg-primary text-white' : 'bg-red-600 text-white'
                           }`}>
-                          {isAI ? <Sparkles className="w-5 h-5 text-foreground" /> : <span className="text-foreground">{msg.username?.[0]?.toUpperCase()}</span>}
+                          {isAI ? <GenieMark className="w-5 h-5 text-foreground" /> : <span className="text-foreground">{msg.username?.[0]?.toUpperCase()}</span>}
                         </div>
                         <div className="flex-1 min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
@@ -1104,7 +1105,7 @@ const CircleChat = ({ circle, onBack, session }: {
                   type="button"
                   className="p-2 text-muted-foreground hover:text-foreground hover:bg-muted rounded-xl transition-all hidden sm:flex"
                 >
-                  <Sparkles className="w-5 h-5" />
+                  <GenieMark className="w-5 h-5" />
                 </button>
                 <button
                   type="submit"

@@ -1,107 +1,52 @@
-import React from 'react';
-import { render } from '@testing-library/react';
-import { screen } from '@testing-library/dom';
-import '@testing-library/jest-dom';
-import SkillGraphRenderer from '../SkillGraphRenderer';
-import type { SkillGraph } from '@/lib/courseCreation/types';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
-// Mock the hooks and services
+const mockProgress = jest.fn();
 jest.mock('@/lib/hooks/useProgressTracker', () => ({
-  useMultipleSkillsProgress: () => ({
-    progressData: [],
-    loading: false,
-    error: null
-  })
+  useMultipleSkillsProgress: () => mockProgress(),
+  useProgressTracker: () => ({ recordChallengeAttempt: jest.fn() }),
 }));
+jest.mock('@/lib/hooks/usePerformanceMonitoring', () => ({ usePerformanceMonitoring: () => ({ timeAsync: jest.fn() }) }));
+jest.mock('../utils/sourceMapUtils', () => ({ performSourceMapHealthCheck: jest.fn(), enhanceConsoleLogging: jest.fn(), logComponentError: jest.fn() }));
 
-// Mock framer-motion
-jest.mock('framer-motion', () => ({
-  motion: {
-    div: ({ children, ...props }: any) => <div {...props}>{children}</div>,
-    button: ({ children, ...props }: any) => <button {...props}>{children}</button>
-  },
-  AnimatePresence: ({ children }: any) => <>{children}</>
-}));
+import SkillGraphRenderer from '../SkillGraphRenderer';
 
-// Mock dynamic imports
-jest.mock('next/dynamic', () => () => {
-  const DynamicComponent = () => <div>Mocked Engine</div>;
-  return DynamicComponent;
+const skill = (id: string, title: string, prerequisites: string[] = []) => ({ id, title, description: `About ${title}`, category: 'Science', prerequisites, engine: 'default', level: 'Beginner', estimatedMinutes: 30, xpReward: 100, masteryThreshold: { minSuccessRate: 0.8, challengesRequired: 3 } });
+const graph: any = { id: 'g1', goal: 'Learn biology', nodes: [skill('cells', 'Cells'), skill('tissues', 'Tissues', ['cells'])], edges: [] };
+const at = (skillId: string, state: string, changes = {}) => ({ skillId, title: skillId, progressData: { state, xpEarned: 0, masteryAchieved: state === 'mastered', challengesCompleted: 0, challengesRequired: 3, progressPercentage: 0, successRate: 0, totalAttempts: 0, recentPerformance: { trend: 'stable', streakLength: 0 }, ...changes } });
+const show = (progressData: object[], changes = {}) => {
+  mockProgress.mockReturnValue({ progressData, loading: false, error: null, refreshProgress: jest.fn(), ...changes });
+  return <SkillGraphRenderer graph={graph} />;
+};
+
+beforeEach(() => jest.spyOn(console, 'error').mockImplementation(() => undefined));
+afterEach(() => jest.restoreAllMocks());
+
+it('shows the goal and every skill in it', () => {
+  render(show([at('cells', 'unlocked'), at('tissues', 'locked')]));
+  expect(screen.getAllByText(/Learn biology/).length).toBeGreaterThan(0);
+  expect(screen.getByText('Cells')).toBeInTheDocument();
+  expect(screen.getByText('Tissues')).toBeInTheDocument();
 });
 
-describe('SkillGraphRenderer', () => {
-  const mockGraph: any = {
-    goal: 'Test Learning Path',
-    nodes: [
-      {
-        id: 'skill-1',
-        title: 'Basic Skill',
-        description: 'A basic skill for testing',
-        category: 'Technology' as any,
-        prerequisites: [],
-        engine: 'codestudio',
-        level: 'Beginner',
-        estimatedMinutes: 30,
-        masteryThreshold: {
-          minSuccessRate: 0.8,
-          challengesRequired: 3
-        },
-        xpReward: 100
-      },
-      {
-        id: 'skill-2',
-        title: 'Advanced Skill',
-        description: 'An advanced skill for testing',
-        category: 'Technology' as any,
-        prerequisites: ['skill-1'],
-        engine: 'mathlab',
-        level: 'Advanced',
-        estimatedMinutes: 45,
-        masteryThreshold: {
-          minSuccessRate: 0.8,
-          challengesRequired: 3
-        },
-        xpReward: 200
-      }
-    ],
-    edges: [
-      { from: 'skill-1', to: 'skill-2' }
-    ]
-  };
+it('explains what is missing when you open a locked skill', () => {
+  render(show([at('cells', 'unlocked'), at('tissues', 'locked')]));
+  const before = screen.getAllByText('Cells').length;
+  fireEvent.click(screen.getByText('Tissues'));
+  expect(screen.getAllByText('Cells').length).toBeGreaterThan(before);
+});
 
-  it('renders the skill graph with correct title', () => {
-    render(<SkillGraphRenderer graph={mockGraph} />);
-    
-    expect(screen.getByText('Test Learning Path')).toBeInTheDocument();
-  });
+it('tells you when you earn points and master something', () => {
+  jest.useFakeTimers();
+  const { rerender } = render(show([at('cells', 'unlocked'), at('tissues', 'locked')]));
+  act(() => { rerender(show([at('cells', 'mastered', { xpEarned: 50 }), at('tissues', 'unlocked')])); });
+  expect(screen.getByText(/cells mastered/i)).toBeInTheDocument();
+  expect(screen.getByText(/tissues unlocked/i)).toBeInTheDocument();
+  expect(screen.getByText(/\+50 XP/)).toBeInTheDocument();
+  jest.useRealTimers();
+});
 
-  it('displays skill nodes with correct information', () => {
-    render(<SkillGraphRenderer graph={mockGraph} />);
-    
-    expect(screen.getByText('Basic Skill')).toBeInTheDocument();
-    expect(screen.getByText('Advanced Skill')).toBeInTheDocument();
-    expect(screen.getByText('A basic skill for testing')).toBeInTheDocument();
-  });
-
-  it('shows progress indicators', () => {
-    render(<SkillGraphRenderer graph={mockGraph} />);
-    
-    // Check for progress-related text
-    expect(screen.getByText(/mastered/i)).toBeInTheDocument();
-    expect(screen.getByText(/unlocked/i)).toBeInTheDocument();
-  });
-
-  it('displays learning path section', () => {
-    render(<SkillGraphRenderer graph={mockGraph} />);
-    
-    expect(screen.getByText('Your Learning Path')).toBeInTheDocument();
-  });
-
-  it('shows how it works section', () => {
-    render(<SkillGraphRenderer graph={mockGraph} />);
-    
-    expect(screen.getByText('Click a Skill')).toBeInTheDocument();
-    expect(screen.getByText('Practice in Engine')).toBeInTheDocument();
-    expect(screen.getByText('Master & Progress')).toBeInTheDocument();
-  });
+it('offers a way out when progress will not load', () => {
+  render(show([], { error: 'Could not load your progress' }));
+  expect(screen.getByText('Could not load your progress')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
 });

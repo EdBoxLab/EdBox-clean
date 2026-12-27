@@ -3,16 +3,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { NotebookText, Sparkles, TreeDeciduous } from 'lucide-react';
+import { GenieMark, IslandIcon, KitIcon } from '@/components/brand/icons';
 import { Logo } from '@/components/brand/Logo';
 import { useSubscription } from '@/lib/hooks/useSubscription';
 import { ContactSupport } from './ContactSupport';
 import { UserMenu } from './UserMenu';
 
 const NAV_ITEMS = [
-  { label: 'Island', icon: TreeDeciduous, href: '/dashboard' },
-  { label: 'Notes and kits', icon: NotebookText, href: '/tools/study-kit' },
-  { label: 'Genie', icon: Sparkles, href: '/pulse' },
+  { label: 'Island', icon: IslandIcon, href: '/dashboard' },
+  { label: 'Notes and kits', icon: KitIcon, href: '/tools/study-kit' },
+  { label: 'Genie', icon: GenieMark, href: '/pulse' },
 ];
 
 export const TopBar = () => {

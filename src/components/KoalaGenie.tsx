@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { MessageCircle, Send, X, Sparkles, User, Bot, Plus, MessageSquare, Loader2, Trash2, Edit2, Check, Paperclip, File, Image as ImageIcon, FileText, ChevronRight, History } from 'lucide-react';
+import { MessageCircle, Send, X, User, Bot, Plus, MessageSquare, Loader2, Trash2, Edit2, Check, Paperclip, File, Image as ImageIcon, FileText, ChevronRight, History } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { supabase } from '@/lib/supabase/client';
 import { motion, AnimatePresence } from 'framer-motion';
 import { GenieIcon } from './GenieIcon';

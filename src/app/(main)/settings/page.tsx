@@ -9,7 +9,8 @@ import { useToast } from '@/components/ui/use-toast';
 import { type User } from '@supabase/supabase-js';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Share2, Copy, TrendingUp, MessageSquare, BookOpen, Award, Calendar, BarChart3, Settings2, Sparkles, Brain, Target, Plus, X, Check, ThumbsUp, HelpCircle, Lightbulb, Play, FileText, Zap, Bookmark } from 'lucide-react';
+import { Share2, Copy, TrendingUp, MessageSquare, BookOpen, Award, Calendar, BarChart3, Settings2, Brain, Target, Plus, X, Check, ThumbsUp, HelpCircle, Lightbulb, Play, FileText, Zap, Bookmark } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 
   interface StudyAnalytics {
@@ -441,7 +442,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                   <CardHeader>
                     <div className="flex items-center gap-2 mb-2">
                       <div className="p-2 bg-primary/10 rounded-lg text-primary">
-                        <Sparkles className="w-5 h-5" />
+                        <GenieMark className="w-5 h-5" />
                       </div>
                       <CardTitle>Interests</CardTitle>
                     </div>
@@ -504,7 +505,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                   <CardContent>
                     <div className="grid grid-cols-1 gap-3">
                       {[
-                        { id: 'visual', label: 'Visual', icon: Sparkles, desc: 'Learn through images, diagrams, and spatial understanding' },
+                        { id: 'visual', label: 'Visual', icon: GenieMark, desc: 'Learn through images, diagrams, and spatial understanding' },
                         { id: 'auditory', label: 'Auditory', icon: MessageSquare, desc: 'Learn through listening, discussion, and spoken word' },
                         { id: 'theoretical', label: 'Theoretical', icon: BookOpen, desc: 'Learn through reading, writing, and logic' },
                       ].map((style) => (
@@ -632,7 +633,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                         'fact': <Lightbulb className="w-4 h-4 text-yellow-700" />,
                         'article': <FileText className="w-4 h-4 text-primary" />,
                         'poll': <BarChart3 className="w-4 h-4 text-green-700" />,
-                        'meme': <Sparkles className="w-4 h-4 text-pink-700" />,
+                        'meme': <GenieMark className="w-4 h-4 text-pink-700" />,
                         'lesson': <BookOpen className="w-4 h-4 text-primary" />,
                         'debate': <MessageSquare className="w-4 h-4 text-orange-700" />,
                         'insight': <Brain className="w-4 h-4 text-primary" />,
@@ -761,7 +762,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                     transition={{ repeat: Infinity, duration: 1, ease: "linear" }}
                     className="inline-block"
                   >
-                    <Sparkles className="w-8 h-8 text-primary opacity-50" />
+                    <GenieMark className="w-8 h-8 text-primary opacity-50" />
                   </motion.div>
                   <p className="mt-2 text-muted-foreground">Loading study analytics...</p>
                 </CardContent>
@@ -934,10 +935,10 @@ import { motion, AnimatePresence } from 'framer-motion';
                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.6 }}>
                   <Card className="border-2 hover:border-primary/30 transition-all group overflow-hidden relative bg-primary-soft from-primary/5 ">
                     <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                      <Sparkles className="w-24 h-24" />
+                      <GenieMark className="w-24 h-24" />
                     </div>
                     <CardHeader>
-                      <Sparkles className="w-8 h-8 text-yellow-7000 mb-2 group-hover:scale-110 transition-transform" />
+                      <GenieMark className="w-8 h-8 text-yellow-7000 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-xl font-bold">Keep Chatting!</CardTitle>
                       <CardDescription className="font-medium">Engagement is key to learning</CardDescription>
                     </CardHeader>
@@ -961,7 +962,7 @@ import { motion, AnimatePresence } from 'framer-motion';
                     'fact': <Lightbulb className="w-5 h-5 text-yellow-700" />,
                     'article': <FileText className="w-5 h-5 text-primary" />,
                     'poll': <BarChart3 className="w-5 h-5 text-green-700" />,
-                    'meme': <Sparkles className="w-5 h-5 text-pink-700" />,
+                    'meme': <GenieMark className="w-5 h-5 text-pink-700" />,
                     'lesson': <BookOpen className="w-5 h-5 text-primary" />,
                     'debate': <MessageSquare className="w-5 h-5 text-orange-700" />,
                     'insight': <Brain className="w-5 h-5 text-primary" />,

@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { supabase } from '@/lib/supabase/client';
+import { runJob, SignedOut } from '@/lib/jobs';
 import { WIDGET_CONFIGS } from './constants';
-import { sendChatMessage } from './services/chat-client';
-import { interactionTracker } from './services/interaction-tracker';
 import { liveGenieService } from './services/live';
 import { upsertSessionProgress } from './services/widget-persistence';
 import { type ChatMessage, type PulseWindow, WindowType } from './types';
@@ -10,6 +9,7 @@ import { type ChatMessage, type PulseWindow, WindowType } from './types';
 type WidgetData = NonNullable<PulseWindow['data']>;
 type ToolArgs = Record<string, any>;
 
+const REAL_BOARDS = new Set([WindowType.BLACKBOARD, WindowType.SMART_BOARD, WindowType.CODE_EDITOR, WindowType.NOTE_WRITER, WindowType.NEURON_VISUALIZER, WindowType.SKILL_GRAPH, WindowType.SKILL_SESSION, WindowType.STUDY_KIT]);
 const STORAGE_KEY = 'pulse_session_v2';
 const LEARNING_LINKS: Record<string, (params: URLSearchParams) => [WindowType, WidgetData]> = {
   STUDY_KIT: (params) => [WindowType.STUDY_KIT, { kitId: params.get('id') }],
@@ -40,6 +40,13 @@ const toLesson = (data: WidgetData): WidgetData => {
   return content ? { ...data, content } : data;
 };
 
+interface Part {
+  kind: 'say' | 'lesson' | 'edit' | 'code' | 'output' | 'activity' | 'learned';
+  title?: string;
+  text: string;
+  done: boolean;
+}
+
 export interface SavedChat {
   id: string;
   title: string;
@@ -61,6 +68,7 @@ export const usePulse = () => {
   const [boards, setBoards] = useState<PulseWindow[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
   const [isThinking, setIsThinking] = useState(false);
+  const [isDrawing, setIsDrawing] = useState(false);
   const [live, setLive] = useState<'off' | 'on' | 'paused'>('off');
   const [isRestored, setIsRestored] = useState(false);
   const [chats, setChats] = useState<SavedChat[] | null>(null);
@@ -71,6 +79,7 @@ export const usePulse = () => {
   const boardsRef = useRef(boards);
   const activeRef = useRef(activeId);
   const hasStarted = useRef(false);
+  const asking = useRef<AbortController | null>(null);
 
   const commit = useCallback((next: PulseWindow[], nextActive = activeRef.current) => {
     boardsRef.current = next;
@@ -79,9 +88,10 @@ export const usePulse = () => {
     setActiveId(activeRef.current);
   }, []);
 
-  const openBoard = useCallback((type: WindowType, data?: WidgetData, title?: string) => {
+  const openBoard = useCallback((type: WindowType, data?: WidgetData, title?: string, isBehind = false) => {
     const board = createBoard(type, data, title);
-    commit([...boardsRef.current, board], board.id);
+    commit([...boardsRef.current, board], isBehind ? activeRef.current : board.id);
+    return board.id;
   }, [commit]);
 
   const closeBoard = useCallback((id: string) => commit(boardsRef.current.filter((board) => board.id !== id)), [commit]);
@@ -117,7 +127,7 @@ export const usePulse = () => {
         return openBoard(WindowType.CUSTOM_GENERATED, { code: args.react_code }, args.title);
       case 'deploy_widget': {
         const type = args.widget_type as WindowType;
-        if (!Object.values(WindowType).includes(type)) return;
+        if (!REAL_BOARDS.has(type)) return;
         const data = isLessonBoard(type) ? toLesson(parseData(args.data_json)) : parseData(args.data_json);
         return openBoard(type, data, data.title);
       }
@@ -149,41 +159,105 @@ export const usePulse = () => {
     }
   };
 
-  const ask = async (text: string, visibleText: string | null = text) => {
-    if (!text.trim() || isThinking) return;
-    if (visibleText) setMessages((list) => [...list, createMessage('user', visibleText)]);
-    setIsThinking(true);
-    const askedIn = sessionId.current;
-    interactionTracker.log({ type: 'type', details: `User sent message: ${text.slice(0, 50)}` });
+  const createReply = () => {
+    const replyId = crypto.randomUUID();
+    const opened = new Map<number, string>();
+    const finished = new Set<number>();
+    const before = new Map<string, WidgetData | undefined>();
+    let hasActivity = false;
 
+    const write = (index: number, part: Part) => {
+      const known = opened.get(index);
+      if (known) return updateBoard(known, { content: part.text });
+      const current = part.kind === 'edit' ? findBoard(WindowType.BLACKBOARD) : undefined;
+      if (current) {
+        before.set(current.id, current.data);
+        updateBoard(current.id, { content: part.text });
+        selectBoard(current.id);
+        opened.set(index, current.id);
+      } else {
+        opened.set(index, openBoard(WindowType.BLACKBOARD, { content: part.text }, part.title, hasActivity));
+      }
+    };
+
+    const finish = ({ kind, title, text }: Part) => {
+      if (kind === 'code') {
+        const language = title?.toLowerCase();
+        const editor = findBoard(WindowType.CODE_EDITOR);
+        const data = { code: text, files: undefined, language, logs: undefined };
+        if (editor) updateBoard(editor.id, data);
+        else openBoard(WindowType.CODE_EDITOR, data);
+      }
+      if (kind === 'output') {
+        const editor = findBoard(WindowType.CODE_EDITOR);
+        if (editor) updateBoard(editor.id, { logs: text.split('\n') });
+      }
+      if (kind === 'activity') {
+        hasActivity = true;
+        openBoard(WindowType.CUSTOM_GENERATED, { code: text }, title);
+      }
+      if (kind === 'learned') {
+        try { saveProgress(JSON.parse(text)); } catch { return; }
+      }
+    };
+
+    return {
+      show: (parts: Part[]) => parts.forEach((part, index) => {
+        if (!part.text) return;
+        if (part.kind === 'say') {
+          setMessages((list) => list.some(({ id }) => id === replyId)
+            ? list.map((message) => message.id === replyId ? { ...message, text: part.text } : message)
+            : [...list, { ...createMessage('model', part.text), id: replyId }]);
+        } else if (part.kind === 'lesson' || part.kind === 'edit') {
+          write(index, part);
+        } else if (part.done && !finished.has(index)) {
+          finished.add(index);
+          finish(part);
+        }
+      }),
+      undo: () => before.forEach((data, id) => updateBoard(id, { content: data?.content })),
+    };
+  };
+
+  const stopAsking = () => {
+    asking.current?.abort();
+    asking.current = null;
+    setIsThinking(false);
+    setIsDrawing(false);
+  };
+
+  const ask = async (text: string, visibleText = text, run?: { code: string; language: string }) => {
+    if (!text.trim() || isThinking) return;
+    const earlier = messagesRef.current.map(({ role, text: said }) => ({ role, text: said }));
+    const pages = boardsRef.current.map(({ id, type, title, data }) => ({ type, title, active: id === activeRef.current, data: { ...data, imageData: undefined } }));
+    const controller = new AbortController();
+    asking.current = controller;
+    setMessages((list) => [...list, createMessage('user', visibleText)]);
+    setIsThinking(true);
+
+    const reply = createReply();
+    const isCurrent = () => asking.current === controller;
+    const show = ({ parts }: { parts: Part[] }) => {
+      if (!isCurrent()) return;
+      setIsDrawing(parts.some(({ kind, done }) => kind === 'activity' && !done));
+      reply.show(parts);
+    };
     try {
-      const { response, toolCalls = [] } = await sendChatMessage({
-        message: text,
-        sessionId: sessionId.current,
-        currentWindows: boardsRef.current,
-        earlier: messagesRef.current.map(({ role, text: said }) => ({ role, text: said })),
-        activityContext: interactionTracker.getContextSummary(),
-      });
-      if (askedIn !== sessionId.current) return;
-      const known = new Set(boardsRef.current.map(({ id }) => id));
-      toolCalls.forEach(({ name, args }) => runTool(name, args));
-      const lesson = boardsRef.current.find(({ id, type }) => !known.has(id) && isLessonBoard(type));
-      if (lesson) selectBoard(lesson.id);
-      if (response) setMessages((list) => [...list, createMessage('model', response)]);
+      show(await runJob<{ parts: Part[] }, { parts: Part[] }>('/api/genie', { message: text, earlier, pages, run }, show, controller.signal));
     } catch (error) {
-      if (askedIn !== sessionId.current) return;
-      const reason = error instanceof Error ? error.message : '';
-      const isKnown = /limit|too many|sign|unauthorized|used all/i.test(reason);
-      setMessages((list) => [...list, createMessage('system', isKnown ? reason : 'Genie couldn’t answer that. Check your connection and ask again.')]);
+      if (!isCurrent()) return;
+      reply.undo();
+      const reason = error instanceof SignedOut ? 'You’ve been signed out. Sign in again to carry on.' : (error as Error).message;
+      setMessages((list) => [...list, createMessage('system', reason)]);
     } finally {
-      if (askedIn === sessionId.current) setIsThinking(false);
+      if (isCurrent()) {
+        setIsThinking(false);
+        setIsDrawing(false);
+      }
     }
   };
 
-  const runCode = (code: string, language: string, boardId: string) => ask(
-    `SYSTEM_COMMAND: Run code in Code Editor (ID: ${boardId}). Language: ${language}\nCode:\n\`\`\`${language}\n${code}\n\`\`\`\nTASK: Analyze, simulate, and update widget logs.`,
-    'Run my code'
-  );
+  const runCode = (code: string, language: string) => ask('Run my code', 'Run my code', { code, language });
 
   const toggleLive = async () => {
     if (live !== 'off') {
@@ -223,9 +297,9 @@ export const usePulse = () => {
 
   const startOver = async () => {
     if (live !== 'off') toggleLive();
+    stopAsking();
     const saving = keepCurrent();
     sessionId.current = crypto.randomUUID();
-    setIsThinking(false);
     setMessages([]);
     commit([]);
     await saving;
@@ -236,6 +310,7 @@ export const usePulse = () => {
     if (id === sessionId.current) return true;
     setHistoryError('');
     if (live !== 'off') toggleLive();
+    stopAsking();
     await keepCurrent();
     const chat = await fetch(`${CHATS}/${id}`).then(async (response) => response.ok ? (await response.json()).chat : null).catch(() => null);
     if (!chat) {
@@ -243,7 +318,6 @@ export const usePulse = () => {
       return false;
     }
     sessionId.current = id;
-    setIsThinking(false);
     setMessages(chat.messages ?? []);
     commit(chat.boards ?? []);
     return true;
@@ -254,8 +328,8 @@ export const usePulse = () => {
     if (!response?.ok && response?.status !== 404) return setHistoryError('That chat wasn’t deleted. Try again.');
     setChats((list) => list?.filter((chat) => chat.id !== id) ?? null);
     if (id !== sessionId.current) return;
+    stopAsking();
     sessionId.current = crypto.randomUUID();
-    setIsThinking(false);
     setMessages([]);
     commit([]);
   };
@@ -311,7 +385,10 @@ export const usePulse = () => {
 
   useEffect(() => { loadChats(); }, [loadChats]);
 
-  useEffect(() => () => liveGenieService.disconnect(), []);
+  useEffect(() => () => {
+    asking.current?.abort();
+    liveGenieService.disconnect();
+  }, []);
 
-  return { messages, boards, activeId, isThinking, live, ask, runCode, openBoard, closeBoard, selectBoard, updateBoard, toggleLive, startOver, chats, historyError, currentChat: sessionId.current, loadChats, openChat, deleteChat };
+  return { messages, boards, activeId, isThinking, isDrawing, live, ask, runCode, openBoard, closeBoard, selectBoard, updateBoard, toggleLive, startOver, chats, historyError, currentChat: sessionId.current, loadChats, openChat, deleteChat };
 };

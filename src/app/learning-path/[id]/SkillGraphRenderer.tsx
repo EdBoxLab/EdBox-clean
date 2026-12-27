@@ -3,7 +3,8 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { SkillGraph, SkillNode, Challenge } from '@/lib/courseCreation/types';
 import { motion } from 'framer-motion';
-import { Target, Sparkles, Trophy, AlertCircle } from 'lucide-react';
+import { Target, Trophy, AlertCircle } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { useMultipleSkillsProgress, useProgressTracker } from '@/lib/hooks/useProgressTracker';
 import { usePerformanceMonitoring } from '@/lib/hooks/usePerformanceMonitoring';
 import type { SkillState, DifficultyLevel } from '@/types/skill-progression';

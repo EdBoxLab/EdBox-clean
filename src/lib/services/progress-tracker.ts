@@ -566,7 +566,7 @@ export class ProgressTracker {
       return {
         skillId: progress.skillId,
         title: skillTitle,
-        progressPercentage: (progress.challengesCompleted / progress.challengesRequired) * 100,
+        progressPercentage: Math.min(100, (progress.challengesCompleted / Math.max(1, progress.challengesRequired)) * 100),
         challengesCompleted: progress.challengesCompleted,
         challengesRequired: progress.challengesRequired,
         successRate: progress.successRate,

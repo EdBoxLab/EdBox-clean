@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Loader2, Sparkles, BookOpen, Target } from 'lucide-react';
+import { Loader2, BookOpen, Target } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import type { UserPreferences } from '@/types/feed';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -95,7 +96,7 @@ const Onboarding: React.FC<OnboardingProps> = ({ onComplete }) => {
                             >
                                 <div className="relative z-10 flex items-center justify-center gap-2">
                                     {interest}
-                                    {isSelected && <Sparkles className="w-3.5 h-3.5 text-genie" />}
+                                    {isSelected && <GenieMark className="w-3.5 h-3.5 text-genie" />}
                                 </div>
                                 {isSelected && (
                                     <motion.div

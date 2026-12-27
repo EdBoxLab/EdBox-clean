@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, Sparkles, Heart, Zap, HelpCircle, Trophy } from 'lucide-react';
+import { X, ChevronLeft, Heart, Zap, HelpCircle, Trophy } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { Challenge } from '@/lib/courseCreation/types';
 
 interface UnifiedLearningShellProps {
@@ -104,7 +105,7 @@ export default function UnifiedLearningShell({
                             onClick={() => setIsGenieOpen(!isGenieOpen)}
                             className="w-14 h-14 bg-indigo-600 rounded-full flex items-center justify-center shadow-lg shadow-indigo-500/20 hover:scale-110 active:scale-95 transition-all group relative"
                         >
-                            <Sparkles className="w-7 h-7 text-white" />
+                            <GenieMark className="w-7 h-7 text-white" />
                             <div className="absolute inset-0 rounded-full bg-indigo-400 animate-ping opacity-20 group-hover:opacity-40 transition-opacity" />
                         </button>
                     </motion.div>
@@ -132,7 +133,7 @@ export default function UnifiedLearningShell({
                             <div className="p-4 border-b border-gray-800 flex items-center justify-between bg-indigo-950/20">
                                 <div className="flex items-center gap-3">
                                     <div className="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center">
-                                        <Sparkles className="w-6 h-6" />
+                                        <GenieMark className="w-6 h-6" />
                                     </div>
                                     <div>
                                         <h3 className="font-bold text-lg">Genie Coach</h3>

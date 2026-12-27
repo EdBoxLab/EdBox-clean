@@ -2,7 +2,7 @@
 
 import { useId, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Eye, EyeOff } from 'lucide-react';
+import { EyeIcon, EyeOffIcon } from '@/components/brand/icons';
 import { Logo } from '@/components/brand/Logo';
 
 export const authLink = 'font-semibold text-primary';
@@ -55,7 +55,7 @@ export const AuthField = ({ label, hint, type = 'text', ...props }: AuthFieldPro
             aria-label={isVisible ? 'Hide password' : 'Show password'}
             className="absolute inset-y-0 right-1 flex w-11 items-center justify-center text-muted-foreground hover:text-foreground"
           >
-            {isVisible ? <EyeOff size={19} aria-hidden /> : <Eye size={19} aria-hidden />}
+            {isVisible ? <EyeOffIcon size={19} aria-hidden /> : <EyeIcon size={19} aria-hidden />}
           </button>
         )}
       </div>

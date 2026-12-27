@@ -3,12 +3,8 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  Users, Activity, FileText, MessageSquare, TrendingUp, TrendingDown,
-  Shield, Eye, UserCog, BarChart3, Sparkles, Clock, AlertCircle, Settings, Cog,
-  Trash2, ShieldAlert, ShieldCheck, MoreVertical, Database, Globe, Lock, Save,
-  X, Check, Edit2, Zap
-} from 'lucide-react';
+import { Users, Activity, FileText, MessageSquare, TrendingUp, TrendingDown, Shield, Eye, UserCog, BarChart3, Clock, AlertCircle, Settings, Cog, Trash2, ShieldAlert, ShieldCheck, MoreVertical, Database, Globe, Lock, Save, X, Check, Edit2, Zap } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   PieChart, Pie, Cell, AreaChart, Area
@@ -272,7 +268,7 @@ export default function AdminDashboard() {
               disabled={loadingAnalysis}
               className="flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-500 disabled:bg-blue-800 rounded-xl transition-all font-bold shadow-lg shadow-blue-900/20"
             >
-              {loadingAnalysis ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <Sparkles className="w-5 h-5" />}
+              {loadingAnalysis ? <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" /> : <GenieMark className="w-5 h-5" />}
               AI Insights
             </button>
             
@@ -380,12 +376,12 @@ export default function AdminDashboard() {
               {analysis && (
                 <motion.div initial={{ opacity: 0, scale: 0.98 }} animate={{ opacity: 1, scale: 1 }} className="bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-pink-900/20 rounded-3xl p-8 border border-white/5 shadow-2xl relative overflow-hidden group">
                   <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
-                    <Sparkles className="w-32 h-32 text-white" />
+                    <GenieMark className="w-32 h-32 text-white" />
                   </div>
                   <div className="relative z-10">
                     <div className="flex items-center gap-4 mb-6">
                       <div className="p-3 rounded-2xl bg-white/10 backdrop-blur-md">
-                        <Sparkles className="w-6 h-6 text-purple-400" />
+                        <GenieMark className="w-6 h-6 text-purple-400" />
                       </div>
                       <h2 className="text-2xl font-black">Strategic AI Insights</h2>
                     </div>
@@ -449,7 +445,7 @@ export default function AdminDashboard() {
                         <td className="py-6 px-8">
                           <div className="flex items-center gap-4 text-xs font-bold text-gray-400">
                             <span title="Courses" className="flex items-center gap-1"><Zap className="w-3 h-3" /> {user.usage.coursesCreated}</span>
-                            <span title="Queries" className="flex items-center gap-1"><Sparkles className="w-3 h-3" /> {user.usage.researchQueries}</span>
+                            <span title="Queries" className="flex items-center gap-1"><GenieMark className="w-3 h-3" /> {user.usage.researchQueries}</span>
                             <button onClick={() => setEditingUsage(user)} className="p-1 hover:text-blue-400 transition-colors"><Edit2 className="w-3 h-3" /></button>
                           </div>
                         </td>

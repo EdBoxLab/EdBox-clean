@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { guard } from '@/lib/api/guard';
 import { FeedItem } from '@/types/feed';
-import { createSupabaseServerClient } from '@/lib/supabase/server';
 import { generateWithRetry } from '@/lib/ai-providers';
 import { getUnsplashImageUrl } from '@/lib/utils/unsplash';
 
@@ -225,6 +225,8 @@ Return a JSON object with an "items" array.`;
             throw new Error('AI returned empty array or invalid structure');
         }
 
+        items = items.filter((item: any) => item && (item.type !== 'quiz' || (Array.isArray(item.options) && item.options.length >= 2 && item.options[item.correctIndex] !== undefined)));
+
         console.log(`✅ Parsed ${items.length} feed items`);
 
         return items.map((item: any, idx: number) => {
@@ -259,7 +261,7 @@ Return a JSON object with an "items" array.`;
                 base.source = item.source || null;
             } else if (type === 'quiz') {
                 base.question = item.question || 'Test your understanding';
-                base.options = Array.isArray(item.options) && item.options.length >= 2 ? item.options : ['Option A', 'Option B', 'Option C', 'Option D'];
+                base.options = Array.isArray(item.options) ? item.options : [];
                 base.correctIndex = typeof item.correctIndex === 'number' ? item.correctIndex : 0;
                 base.answer = base.options[base.correctIndex];
                 base.explanation = item.explanation || 'Great reasoning!';
@@ -292,10 +294,11 @@ Return a JSON object with an "items" array.`;
 export const POST = async (request: NextRequest) => {
     try {
         const body = await request.json();
-        const { seenTitles = [] } = body;
+        const seenTitles: string[] = Array.isArray(body.seenTitles) ? body.seenTitles.filter((title: unknown) => typeof title === 'string') : [];
 
-        const supabase = await createSupabaseServerClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        const auth = await guard({ ai: true });
+        if (!auth.ok) return auth.response;
+        const { supabase, user } = auth;
 
         const userContext: UserContext = {
             courses: [],

@@ -5,7 +5,8 @@ import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { useRouter } from 'next/navigation';
 import posthog from 'posthog-js';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, GraduationCap, MapPin, Calendar, Sparkles, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { User, GraduationCap, MapPin, Calendar, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import type { User as SupabaseUser } from '@supabase/supabase-js';
 import Select from 'react-select';
 import countryList from 'react-select-country-list';
@@ -243,7 +244,7 @@ export default function OnboardingForm({ onComplete }: { onComplete?: (profile: 
                 animate={{ scale: 1 }}
                 className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-lg  text-white"
               >
-                <Sparkles className="w-8 h-8 text-white" />
+                <GenieMark className="w-8 h-8 text-white" />
               </motion.div>
               <h2 className="text-3xl sm:text-4xl font-bold mb-2 text-foreground">
                 Welcome to EdBox
@@ -389,7 +390,7 @@ export default function OnboardingForm({ onComplete }: { onComplete?: (profile: 
                 {step === 3 && (
                   <div>
                     <label className="flex items-center gap-2 text-sm font-medium text-foreground mb-4">
-                      <Sparkles className="w-4 h-4 text-primary" />
+                      <GenieMark className="w-4 h-4 text-primary" />
                       What interests you? (Select at least one)
                     </label>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -482,7 +483,7 @@ export default function OnboardingForm({ onComplete }: { onComplete?: (profile: 
                       animate={{ rotate: 360 }}
                       transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
                     >
-                      <Sparkles className="w-5 h-5" />
+                      <GenieMark className="w-5 h-5" />
                     </motion.span>
                     Setting up...
                   </>

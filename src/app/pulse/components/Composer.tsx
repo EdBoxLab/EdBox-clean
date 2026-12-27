@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { ArrowUp, Mic, Square } from 'lucide-react';
+import { MicIcon, StopIcon, UpIcon } from '@/components/brand/icons';
 
 interface ComposerProps {
   text: string;
@@ -52,10 +52,10 @@ export const Composer = ({ text, onChange, isThinking, live, onAsk, onToggleLive
         aria-label={live === 'off' ? 'Talk to Genie' : 'Stop talking'}
         className={`grid h-11 w-11 shrink-0 place-items-center rounded-full transition-colors ${live === 'off' ? 'hover:bg-accent' : 'bg-destructive text-white'}`}
       >
-        {live === 'off' ? <Mic size={20} aria-hidden /> : <Square size={15} fill="currentColor" aria-hidden />}
+        {live === 'off' ? <MicIcon size={20} aria-hidden /> : <StopIcon size={15} fill="currentColor" aria-hidden />}
       </button>
       <button type="submit" disabled={!canSend} aria-label="Send" className="grid h-11 w-12 shrink-0 place-items-center rounded-[22px_18px_24px_19px] bg-foreground text-white transition-colors hover:bg-genie disabled:bg-accent disabled:text-muted-foreground">
-        <ArrowUp size={20} strokeWidth={2.5} aria-hidden />
+        <UpIcon size={20} strokeWidth={2.5} aria-hidden />
       </button>
     </form>
   );

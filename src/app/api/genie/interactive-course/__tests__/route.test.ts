@@ -1,102 +1,67 @@
 /** @jest-environment node */
-// ============================================
-// Interactive Course Genie API Tests
-// Integration tests for the enhanced Genie API
-// ============================================
-
-import { POST } from '../route';
 import { NextRequest } from 'next/server';
+import { createFakeDb } from '@/test/fake-db';
 
-// Mock Supabase
-jest.mock('@/lib/supabase/server', () => ({
-  createSupabaseServerClient: jest.fn(() => ({
-    auth: {
-      getUser: jest.fn(() => ({
-        data: { user: null }
-      }))
-    }
-  }))
-}));
+const mockDb = createFakeDb();
+const mockDecide = jest.fn();
 
-// Mock AI providers
-jest.mock('@/lib/ai-providers', () => ({
-  generateWithRetry: jest.fn(() => Promise.resolve({
-    text: 'This is a test response from Genie about the interactive course topic.'
-  }))
-}));
+jest.mock('@/lib/supabase/server', () => ({ createSupabaseServerClient: async () => mockDb.client }));
+jest.mock('@supabase/supabase-js', () => ({ createClient: () => ({ from: (table: string) => mockDb.client.from(table) }) }));
+jest.mock('@/lib/genie/brain/reasoning', () => ({ CognitiveReasoning: { determineNextAction: (...args: unknown[]) => mockDecide(...args) } }));
 
-describe('/api/genie/interactive-course', () => {
-  it('should handle basic interactive course request', async () => {
-    const requestBody = {
-      userMessage: 'Can you explain functions?',
-      sessionId: 'test-session-123',
-      learningContext: {
-        currentConcepts: ['JavaScript', 'Functions'],
-        masteredConcepts: ['Variables'],
-        strugglingAreas: [],
-        comprehensionLevel: 0.6
-      }
-    };
+import { SessionManager } from '@/lib/genie/brain/session';
+import { MasteryTracker } from '@/lib/genie/brain/mastery';
+import { POST } from '../route';
 
-    const request = new NextRequest('http://localhost:3000/api/genie/interactive-course', {
-      method: 'POST',
-      body: JSON.stringify(requestBody),
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    });
+const decision = (changes: object) => ({ action: 'explain', evaluation_score: 40, sub_state: 'DISCOVERY', remediation_flag: false, feedback: 'Nearly there.', content: null, ...changes });
+const say = async (body: object) => {
+  const response = await POST(new NextRequest('http://localhost/api', { method: 'POST', body: JSON.stringify(body) }));
+  return { status: response.status, body: await response.json() };
+};
 
-    const response = await POST(request);
-    const data = await response.json();
-
-    expect(response.status).toBe(200);
-    expect(data.success).toBe(true);
-    expect(data.response).toBeDefined();
-    expect(data.responseType).toBeDefined();
-    expect(data.nextAction).toBeDefined();
+beforeEach(() => {
+  ['log', 'error', 'warn'].forEach((level) => jest.spyOn(console, level as 'log').mockImplementation(() => undefined));
+  mockDecide.mockReset().mockResolvedValue(decision({}));
+  jest.spyOn(SessionManager, 'saveMessage').mockResolvedValue(undefined as never);
+  jest.spyOn(SessionManager, 'updateCurrentNode').mockResolvedValue(undefined as never);
+  jest.spyOn(MasteryTracker, 'updateMastery').mockResolvedValue(true);
+  jest.spyOn(MasteryTracker, 'getEligibleNodes').mockResolvedValue(['n2']);
+  mockDb.reset({
+    interactive_course_sessions: [
+      { id: 's1', user_id: 'u1', course_id: 'c1', current_topic: 'n1', progress_state: { node_metadata: { n1: { explanation_count: 2, interaction_count: 0 } } } },
+      { id: 's2', user_id: 'u2', course_id: 'c1', current_topic: 'n1', progress_state: {} },
+    ],
+    genie_knowledge_nodes: [{ id: 'n1', course_id: 'c1', title: 'Cells' }],
+    genie_user_mastery: [],
   });
+  mockDb.signIn({ id: 'u1' });
+});
 
-  it('should return error for missing required fields', async () => {
-    const requestBody = {
-      // Missing userMessage and sessionId
-      learningContext: {
-        currentConcepts: ['JavaScript'],
-        comprehensionLevel: 0.5
-      }
-    };
+afterEach(() => jest.restoreAllMocks());
 
-    const request = new NextRequest('http://localhost:3000/api/genie/interactive-course', {
-      method: 'POST',
-      body: JSON.stringify(requestBody),
-      headers: {
-        'Content-Type': 'application/json'
-      }
-    });
+it('needs a message, a session and a signed-in learner', async () => {
+  expect((await say({ sessionId: 's1' })).status).toBe(400);
+  expect((await say({ userMessage: 'hi' })).status).toBe(400);
+  mockDb.signIn(null);
+  expect((await say({ userMessage: 'hi', sessionId: 's1' })).status).toBe(401);
+  expect(mockDecide).not.toHaveBeenCalled();
+});
 
-    const response = await POST(request);
-    const data = await response.json();
+it('will not open someone else’s course', async () => {
+  expect((await say({ userMessage: 'hi', sessionId: 's2' })).status).toBe(404);
+  expect(mockDecide).not.toHaveBeenCalled();
+});
 
-    expect(response.status).toBe(400);
-    expect(data.error).toBeDefined();
-  });
+it('answers and remembers how many times it has explained', async () => {
+  const { body } = await say({ userMessage: 'What is a cell?', sessionId: 's1' });
+  expect(body).toMatchObject({ success: true, response: 'Nearly there.', next_action: 'explain', current_node_id: 'n1' });
+  expect(mockDb.tables.interactive_course_sessions[0].progress_state.node_metadata.n1.explanation_count).toBe(3);
+  expect(SessionManager.saveMessage).toHaveBeenCalledTimes(2);
+});
 
-  it('should analyze response for next action correctly', async () => {
-    // Test the helper functions
-    const { analyzeResponseForNextAction, determineResponseType } = require('../route');
-
-    // Test assessment detection
-    const assessmentResponse = 'Great! Now let me ask you a question to check your understanding.';
-    const nextAction = analyzeResponseForNextAction(assessmentResponse, { comprehensionLevel: 0.6 });
-    expect(nextAction).toBe('assess_understanding');
-
-    // Test challenge detection
-    const challengeResponse = 'Perfect! Now let\'s practice with a coding challenge.';
-    const challengeAction = analyzeResponseForNextAction(challengeResponse, { comprehensionLevel: 0.7 });
-    expect(challengeAction).toBe('deliver_challenge');
-
-    // Test response type detection
-    const encouragementResponse = 'Excellent work! You\'re doing great!';
-    const responseType = determineResponseType(encouragementResponse);
-    expect(responseType).toBe('encouragement');
-  });
+it('moves on when you are ready, and back when you are stuck', async () => {
+  mockDecide.mockResolvedValue(decision({ action: 'advance', evaluation_score: 90 }));
+  expect((await say({ userMessage: 'Got it', sessionId: 's1' })).body.current_node_id).toBe('n2');
+  mockDecide.mockResolvedValue(decision({ action: 'remediate', remediation_node_id: 'n0' }));
+  expect((await say({ userMessage: 'Lost', sessionId: 's1' })).body.current_node_id).toBe('n0');
 });

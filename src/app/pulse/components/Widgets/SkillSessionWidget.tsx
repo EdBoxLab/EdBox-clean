@@ -4,7 +4,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import { PulseWindow } from '../../types';
 import { SkillGraph, SkillNode } from '@/lib/courseCreation/types';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
-import { Loader2, ArrowLeft, Sparkles, BookOpen, Target, Trophy, ChevronRight, Play, CheckCircle2, Circle } from 'lucide-react';
+import { Loader2, ArrowLeft, BookOpen, Target, Trophy, ChevronRight, Play, CheckCircle2, Circle } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { motion } from 'framer-motion';
 import { getSessionProgress, upsertSessionProgress, SkillSessionProgress } from '../../services/widget-persistence';
 import { RealtimeChannel } from '@supabase/supabase-js';
@@ -25,7 +26,7 @@ interface SkillCurriculum {
 
 interface SkillSessionWidgetProps {
     window: PulseWindow;
-    onSendGenieMessage?: (message: string) => void;
+    onSendGenieMessage?: (text: string, visibleText?: string) => void;
 }
 
 const STAGE_ORDER = ['Foundation', 'Developing', 'Proficient', 'Advanced', 'Mastery'];
@@ -33,8 +34,8 @@ const STAGE_ORDER = ['Foundation', 'Developing', 'Proficient', 'Advanced', 'Mast
 const stageLevelStyles: Record<string, { gradient: string; icon: React.ReactNode; border: string; accent: string }> = {
     'Foundation': { gradient: 'from-blue-500/20 to-cyan-500/20', icon: <BookOpen className="w-5 h-5" />, border: 'border-primary/40', accent: 'text-primary' },
     'Developing': { gradient: 'from-purple-500/20 to-indigo-500/20', icon: <Target className="w-5 h-5" />, border: 'border-purple-500/40', accent: 'text-genie' },
-    'Proficient': { gradient: 'from-amber-500/20 to-orange-500/20', icon: <Sparkles className="w-5 h-5" />, border: 'border-amber-500/40', accent: 'text-amber-700' },
-    'Advanced': { gradient: 'from-rose-500/20 to-pink-500/20', icon: <Sparkles className="w-5 h-5" />, border: 'border-rose-500/40', accent: 'text-rose-700' },
+    'Proficient': { gradient: 'from-amber-500/20 to-orange-500/20', icon: <GenieMark className="w-5 h-5" />, border: 'border-amber-500/40', accent: 'text-amber-700' },
+    'Advanced': { gradient: 'from-rose-500/20 to-pink-500/20', icon: <GenieMark className="w-5 h-5" />, border: 'border-rose-500/40', accent: 'text-rose-700' },
     'Mastery': { gradient: 'from-emerald-500/20 to-green-500/20', icon: <Trophy className="w-5 h-5" />, border: 'border-emerald-500/40', accent: 'text-emerald-700' },
 };
 
@@ -230,19 +231,14 @@ const SkillSessionWidget: React.FC<SkillSessionWidgetProps> = ({ window: pulseWi
             ? `\n\nI've already covered: ${topicsCovered.join(', ')}. I'm currently at the ${currentStage} stage. Continue from where I left off.`
             : '';
 
-        const message = `[SKILL_SESSION_ACTIVE]
-skillId: ${skillId}
-graphId: ${graphId}
-skillTitle: ${skill.title}
-
-I'm ready to learn "${skill.title}" — ${skill.description || ''}.
+        const message = `This is a course session. I'm ready to learn "${skill.title}" — ${skill.description || ''}.
 
 Here's my curriculum roadmap:
 ${stagesSummary}
 
-Start with the ${currentStage} stage. Use the blackboard to explain concepts visually and deploy interactive widgets when needed. Teach me thoroughly — when you think I understand a topic, call update_skill_progress to mark it as covered, then move to the next one dynamically.${resumeContext}`;
+Start with the ${currentStage} stage. Teach one topic at a time, then ask me one question about it. When I show that I understand, mark it with @@learned and move to the next one.${resumeContext}`;
 
-        onSendGenieMessage(message);
+        onSendGenieMessage(message, `Teach me ${skill.title}`);
     };
 
     const handleBackToPath = () => {
@@ -343,7 +339,7 @@ Start with the ${currentStage} stage. Use the blackboard to explain concepts vis
             ) : curriculum ? (
                 <div className="space-y-3 mb-6">
                     <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
-                        <Sparkles className="w-4 h-4 text-primary" />
+                        <GenieMark className="w-4 h-4 text-primary" />
                         Learning Roadmap
                     </h3>
 

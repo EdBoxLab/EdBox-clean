@@ -1,7 +1,8 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Target, Rocket, Zap, Users, Brain, Code, Sparkles } from 'lucide-react';
+import { Target, Rocket, Zap, Users, Brain, Code } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import Image from 'next/image';
 import Link from 'next/link';
 
@@ -132,7 +133,7 @@ export default function AboutPage() {
                         animate={{ opacity: 1, y: 0 }}
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary-soft mb-8"
                     >
-                        <Sparkles className="w-4 h-4 text-primary" />
+                        <GenieMark className="w-4 h-4 text-primary" />
                         <span className="text-sm font-semibold">ABOUT EDBOX</span>
                     </motion.div>
 
@@ -449,7 +450,7 @@ export default function AboutPage() {
                             className="inline-flex items-center gap-2 px-8 py-4 text-foreground font-bold rounded-xl hover:scale-105 transition-transform relative z-10"
                         >
                             Start Learning Free
-                            <Sparkles className="w-5 h-5" />
+                            <GenieMark className="w-5 h-5" />
                         </Link>
 
                         <p className="text-sm text-muted-foreground mt-6 relative z-10">

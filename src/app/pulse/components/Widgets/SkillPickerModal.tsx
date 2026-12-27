@@ -4,10 +4,8 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { createSupabaseBrowserClient } from '@/lib/supabase/client';
 import { WindowType } from '../../types';
-import {
-    X, ChevronRight, Loader2, Sparkles, BookOpen,
-    GraduationCap, ArrowLeft, ExternalLink, Search
-} from 'lucide-react';
+import { X, ChevronRight, Loader2, BookOpen, GraduationCap, ArrowLeft, ExternalLink, Search } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 
 interface SkillGraph {
     id: string;
@@ -161,7 +159,7 @@ const SkillPickerModal: React.FC<SkillPickerModalProps> = ({ onClose, onOpenWidg
                                     href="/generate"
                                     className="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-primary text-white text-sm rounded-xl font-semibold transition-colors"
                                 >
-                                    <Sparkles size={14} /> Create Learning Path
+                                    <GenieMark size={14} /> Create Learning Path
                                     <ExternalLink size={12} />
                                 </a>
                             </div>

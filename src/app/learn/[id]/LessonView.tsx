@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { BackIcon } from '@/components/brand/icons';
 import type { Lesson, Way } from '@/lib/lessons/schema';
 import { runJob } from '@/lib/jobs';
 import { AskGenie } from './AskGenie';
@@ -125,7 +125,7 @@ export const LessonView = ({ id }: { id: string }) => {
     <div className="flex h-full flex-col">
       <header className="z-10 flex shrink-0 items-center justify-between gap-3 px-[clamp(12px,3.4vw,44px)] py-3 sm:py-5">
         <Link href="/dashboard" className="flex h-11 items-center gap-2 font-semibold text-genie transition-colors hover:text-foreground">
-          <ArrowLeft size={20} aria-hidden /> <span className="max-sm:sr-only">My island</span>
+          <BackIcon size={20} aria-hidden /> <span className="max-sm:sr-only">My island</span>
         </Link>
         <div role="group" aria-label="How do you want to learn this?" className="flex rounded-[28px_23px_30px_25px] bg-accent p-1">
           {WAYS.map(([value, label]) => (
@@ -148,7 +148,7 @@ export const LessonView = ({ id }: { id: string }) => {
           </div>
           {way === 'try' && (
             <div className="h-full">
-              {play.code && <DynamicWidget code={play.code} />}
+              {play.code && <DynamicWidget key={play.code} code={play.code} onFix={() => build(true)} />}
               {play.isLoading && <div role="status" className="grid h-full place-items-center px-6 text-center"><div><div className="pen">Building you something to play with</div><p className="mt-2 text-muted-foreground">About a minute, only the first time.</p></div></div>}
               {play.error && <div role="alert" className="grid h-full place-items-center px-6 text-center"><div><p>{play.error}</p><button onClick={() => build()} className="btn btn-fill mt-4">Try again</button></div></div>}
             </div>

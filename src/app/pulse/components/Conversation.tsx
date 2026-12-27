@@ -10,6 +10,7 @@ import { Composer } from './Composer';
 interface ConversationProps {
   messages: ChatMessage[];
   isThinking: boolean;
+  isDrawing: boolean;
   live: 'off' | 'on' | 'paused';
   onAsk: (text: string) => void;
   onToggleLive: () => void;
@@ -44,14 +45,14 @@ const Message = ({ role, text }: ChatMessage) => {
   );
 };
 
-export const Conversation = ({ messages, ...composer }: ConversationProps) => {
+export const Conversation = ({ messages, isDrawing, ...composer }: ConversationProps) => {
   const { isThinking, onAsk } = composer;
   const [text, setText] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
-  }, [messages, isThinking]);
+  }, [messages, isThinking, isDrawing]);
 
   return (
     <>
@@ -61,7 +62,8 @@ export const Conversation = ({ messages, ...composer }: ConversationProps) => {
             <div className="flex items-end gap-3"><Genie className="h-14 w-14 shrink-0" /><span className="pen">I’m here if you get stuck</span></div>
           )}
           {messages.map((message) => <Message key={message.id} {...message} />)}
-          {isThinking && <Thinking />}
+          {isThinking && messages.at(-1)?.role !== 'model' && <Thinking />}
+          {isDrawing && <div role="status" className="flex items-end gap-3"><Genie className="h-14 w-14 shrink-0" isThinking /><span className="pen">Drawing you something to play with</span></div>}
         </div>
       </div>
       {!isThinking && messages.at(-1)?.role === 'model' && (

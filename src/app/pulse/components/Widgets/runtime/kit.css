@@ -1,0 +1,22 @@
+@font-face { font-family: Hedvig; src: url('../../../../../fonts/hedvig.woff2'); }
+@font-face { font-family: Onest; src: url('../../../../../fonts/onest.woff2'); font-weight: 100 900; }
+@font-face { font-family: Pen; src: url('../../../../../fonts/pen.woff2'); }
+body { font: 450 17px/1.5 Onest, sans-serif; color: #123f3b; }
+.kit { display: flex; min-height: 100%; box-sizing: border-box; flex-direction: column; justify-content: center; gap: clamp(14px, 2.6vh, 26px); max-width: 1080px; margin: 0 auto; padding: clamp(12px, 3vw, 32px); }
+.kit-stage { display: block; width: 100%; height: auto; max-height: 56vh; overflow: visible; font: 400 30px Pen; }
+.kit-say { margin: 0; min-height: 2.5em; font: 400 clamp(1.35rem, 3vw, 2rem)/1.2 Hedvig, serif; letter-spacing: -.02em; text-wrap: balance; }
+.kit-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 18px 36px; align-items: end; }
+.kit-label { display: flex; justify-content: space-between; gap: 12px; font-weight: 620; }
+.kit-label span { font-weight: 450; }
+.kit-slider { display: block; width: 100%; height: 44px; margin: 0; background: none; appearance: none; cursor: pointer; }
+.kit-slider::-webkit-slider-runnable-track { height: 16px; border-radius: 9px 7px 10px 8px; background: linear-gradient(var(--paint), var(--paint)) 0 / var(--filled) 100% no-repeat, #e4ede7; }
+.kit-slider::-moz-range-track { height: 16px; border-radius: 9px 7px 10px 8px; background: linear-gradient(var(--paint), var(--paint)) 0 / var(--filled) 100% no-repeat, #e4ede7; }
+.kit-slider::-webkit-slider-thumb { width: 36px; height: 36px; margin-top: -10px; border-radius: 52% 48% 55% 45%; background: #123f3b; appearance: none; transition: scale .2s; }
+.kit-slider::-moz-range-thumb { width: 36px; height: 36px; border: 0; border-radius: 52% 48% 55% 45%; background: #123f3b; }
+.kit-slider:active::-webkit-slider-thumb { scale: 1.15; }
+.kit-options { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.kit-button { min-height: 46px; padding: 8px 20px; border: 0; border-radius: 22px 18px 24px 19px; background: #e4ede7; color: #123f3b; font: 600 17px Onest, sans-serif; cursor: pointer; transition: background-color .2s; }
+.kit-button:hover { background: #d3e4dc; }
+.kit-button[aria-pressed=true], .kit-main { background: #123f3b; color: #fff; }
+.kit-main:hover { background: #1a584f; }
+.kit :focus-visible { outline: 3px solid #c24a33; outline-offset: 3px; }

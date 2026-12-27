@@ -2,7 +2,7 @@
 
 import { useRef, useState, type DragEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { Paperclip, X } from 'lucide-react';
+import { ClipIcon, CloseIcon } from '@/components/brand/icons';
 import posthog from 'posthog-js';
 import { Genie } from '@/components/brand/Genie';
 import { runJob, SignedOut } from '@/lib/jobs';
@@ -180,11 +180,11 @@ export const Maker = ({ initialTopic }: { initialTopic: string }) => {
           <div className="flex flex-wrap items-center gap-2">
             {file ? (
               <span className="flex h-12 max-w-full items-center gap-2 rounded-[22px_18px_24px_19px] bg-white pl-4 pr-1 font-semibold">
-                <Paperclip size={18} className="shrink-0" aria-hidden /> <span className="truncate">{file.name}</span>
-                <button onClick={() => setFile(null)} aria-label={`Remove ${file.name}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-secondary"><X size={17} aria-hidden /></button>
+                <ClipIcon size={18} className="shrink-0" aria-hidden /> <span className="truncate">{file.name}</span>
+                <button onClick={() => setFile(null)} aria-label={`Remove ${file.name}`} className="grid h-10 w-10 shrink-0 place-items-center rounded-full hover:bg-secondary"><CloseIcon size={17} aria-hidden /></button>
               </span>
             ) : (
-              <button onClick={() => inputRef.current?.click()} className="flex h-12 items-center gap-2 rounded-[22px_18px_24px_19px] bg-white px-5 font-semibold transition-colors hover:bg-accent"><Paperclip size={18} aria-hidden /> Add a file</button>
+              <button onClick={() => inputRef.current?.click()} className="flex h-12 items-center gap-2 rounded-[22px_18px_24px_19px] bg-white px-5 font-semibold transition-colors hover:bg-accent"><ClipIcon size={18} aria-hidden /> Add a file</button>
             )}
             <input ref={inputRef} type="file" accept={FILE_TYPES} className="hidden" onChange={(event) => { choose(event.target.files?.[0]); event.target.value = ''; }} />
           </div>

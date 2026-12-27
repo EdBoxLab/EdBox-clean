@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { X } from 'lucide-react';
+import { CloseIcon } from '@/components/brand/icons';
 import { type PulseWindow, WindowType } from '../types';
 import styles from '../pulse.module.css';
 import SmartBoard from './Widgets/SmartBoard';
@@ -14,7 +14,6 @@ const NoteWriter = dynamic(() => import('./Widgets/NoteWriter'), { loading: Load
 const PulseStudyKit = dynamic(() => import('./Widgets/PulseStudyKit'), { loading: Loading });
 const SkillGraphWidget = dynamic(() => import('./Widgets/SkillGraphWidget'), { loading: Loading });
 const SkillSessionWidget = dynamic(() => import('./Widgets/SkillSessionWidget'), { loading: Loading });
-const UniversalWidget = dynamic(() => import('./Widgets/UniversalWidget'), { loading: Loading });
 
 interface BoardProps {
   boards: PulseWindow[];
@@ -23,7 +22,7 @@ interface BoardProps {
   onClose: (id: string) => void;
   onUpdate: (id: string, data: Record<string, any>) => void;
   onRunCode: (code: string, language: string, id: string) => void;
-  onAsk: (text: string) => void;
+  onAsk: (text: string, visibleText?: string) => void;
 }
 
 type ContentProps = Pick<BoardProps, 'onUpdate' | 'onRunCode' | 'onAsk'> & { board: PulseWindow };
@@ -40,7 +39,7 @@ const Content = ({ board, onUpdate, onRunCode, onAsk }: ContentProps) => {
     case WindowType.SMART_BOARD:
       return <SmartBoard data={data} onUpdate={update} />;
     case WindowType.CUSTOM_GENERATED:
-      return <DynamicWidget code={data.code ?? ''} data={data} onUpdate={update} />;
+      return <DynamicWidget code={data.code ?? ''} data={data} onUpdate={update} onFix={(error) => onAsk(`The activity "${board.title}" crashed with this error: ${error.slice(0, 300)}. Make it again so that it works.`, 'That didn’t load. Can you make it again?')} />;
     case WindowType.CODE_EDITOR:
       return (
         <CodeEditor
@@ -63,7 +62,7 @@ const Content = ({ board, onUpdate, onRunCode, onAsk }: ContentProps) => {
     case WindowType.SKILL_SESSION:
       return <SkillSessionWidget window={board} onSendGenieMessage={onAsk} />;
     default:
-      return <UniversalWidget type={board.type} data={data} />;
+      return null;
   }
 };
 
@@ -76,7 +75,7 @@ export const Board = ({ boards, activeId, onSelect, onClose, ...actions }: Board
         {boards.map(({ id, title }) => (
           <div key={id} className={`${styles.tab} ${id === activeId ? styles.on : ''}`}>
             <button role="tab" aria-selected={id === activeId} onClick={() => onSelect(id)} className="h-11 max-w-52 truncate pl-4 pr-1 font-semibold">{title}</button>
-            <button onClick={() => onClose(id)} aria-label={`Close ${title}`} className="mr-1.5 grid h-8 w-8 place-items-center rounded-full hover:bg-accent"><X size={15} aria-hidden /></button>
+            <button onClick={() => onClose(id)} aria-label={`Close ${title}`} className="mr-1.5 grid h-8 w-8 place-items-center rounded-full hover:bg-accent"><CloseIcon size={15} aria-hidden /></button>
           </div>
         ))}
       </div>

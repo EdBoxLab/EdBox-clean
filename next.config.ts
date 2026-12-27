@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   // PostHog reverse proxy configuration
   async rewrites() {
     return [
+      { source: "/api/genie", destination: `${BACKEND_URL}/api/genie` },
       { source: "/api/genie-chats", destination: `${BACKEND_URL}/api/genie-chats` },
       { source: "/api/genie-chats/:path*", destination: `${BACKEND_URL}/api/genie-chats/:path*` },
       { source: "/api/study-kit/:path*", destination: `${BACKEND_URL}/api/study-kit/:path*` },

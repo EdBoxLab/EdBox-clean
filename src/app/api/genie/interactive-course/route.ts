@@ -27,6 +27,7 @@ export async function POST(request: NextRequest) {
       .from('interactive_course_sessions')
       .select('*')
       .eq('id', sessionId)
+      .eq('user_id', userId)
       .single();
 
     if (sessionError || !sessionData) {

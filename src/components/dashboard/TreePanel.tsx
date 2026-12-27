@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { BackIcon } from '@/components/brand/icons';
 import { daysUntended, THIRST_DAYS, type SubjectTree } from '@/hooks/useLessons';
 import type { Lesson, LessonContent, LessonSummary } from '@/lib/lessons/schema';
 
@@ -72,7 +72,7 @@ export const TreePanel = ({ tree, onBack, onWater }: TreePanelProps) => {
 
   return (
     <section>
-      <button onClick={onBack} className="mb-3 flex h-11 items-center gap-2 font-semibold text-genie transition-colors hover:text-foreground"><ArrowLeft size={19} aria-hidden /> Back to the island</button>
+      <button onClick={onBack} className="mb-3 flex h-11 items-center gap-2 font-semibold text-genie transition-colors hover:text-foreground"><BackIcon size={19} aria-hidden /> Back to the island</button>
       {review && (
         <Review
           lesson={review}

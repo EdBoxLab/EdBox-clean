@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import type { InsightFeedItem } from '@/types/feed';
-import { Sparkles, MessageSquare, Brain, Zap } from 'lucide-react';
+import { MessageSquare, Brain, Zap } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface InsightCardProps {
@@ -119,9 +120,9 @@ export const InsightCard: React.FC<InsightCardProps> = ({ item, isActive }) => {
                 transition={{ delay: 0.8 }}
                 className="mt-6 flex items-center gap-3 z-10 opacity-30"
             >
-                <Sparkles className="w-4 h-4 text-primary" />
+                <GenieMark className="w-4 h-4 text-primary" />
                 <span className="text-xs font-bold text-foreground">Analysis Active</span>
-                <Sparkles className="w-4 h-4 text-primary" />
+                <GenieMark className="w-4 h-4 text-primary" />
             </motion.div>
 
             {/* Background Decorations */}

@@ -2,22 +2,8 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-    Trophy,
-    Lightbulb,
-    CheckCircle2,
-    XCircle,
-    Clock,
-    ChevronRight,
-    ArrowLeft,
-    Sparkles,
-    Zap,
-    Code,
-    Camera,
-    Image as ImageIcon,
-    Upload,
-    X
-} from 'lucide-react';
+import { Trophy, Lightbulb, CheckCircle2, XCircle, Clock, ChevronRight, ArrowLeft, Zap, Code, Camera, Image as ImageIcon, Upload, X } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { GeneratedChallenge } from '@/types/skill-progression';
 import { supabase } from '@/lib/supabase/client';
 
@@ -198,7 +184,7 @@ export default function ChallengeView({
                     {/* Objective */}
                     <section className="space-y-4">
                         <div className="flex items-center gap-2 text-muted-foreground">
-                            <Sparkles className="w-4 h-4" />
+                            <GenieMark className="w-4 h-4" />
                             <h3 className="text-sm font-semibold ">Your Goal</h3>
                         </div>
                         <p className="text-lg text-foreground leading-relaxed font-medium">

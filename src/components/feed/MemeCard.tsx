@@ -2,7 +2,8 @@ import React from 'react';
 import type { MemeFeedItem } from '@/types/feed';
 import { CardImage } from './CardImage';
 import { motion } from 'framer-motion';
-import { Sparkles, Laugh } from 'lucide-react';
+import { Laugh } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 
 interface MemeCardProps {
     item: MemeFeedItem;
@@ -69,7 +70,7 @@ export const MemeCard: React.FC<MemeCardProps> = ({ item }) => {
                 className="mt-10 max-w-sm w-full px-6 py-4 bg-muted border border-border rounded-2xl z-10"
             >
                 <div className="flex items-center justify-center gap-2 mb-1.5">
-                    <Sparkles className="w-3.5 h-3.5 text-yellow-700" />
+                    <GenieMark className="w-3.5 h-3.5 text-yellow-700" />
                     <span className="text-xs font-bold text-foreground ">Learning Concept</span>
                 </div>
                 <p className="font-bold text-lg text-foreground tracking-tight">{item.concept}</p>

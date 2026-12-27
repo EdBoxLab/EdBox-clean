@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, Target, Zap, Trophy, Clock } from 'lucide-react';
+import { Target, Zap, Trophy, Clock } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { SkillGraph } from '@/lib/courseCreation/types';
 import SkillProgressBar from './SkillProgressBar';
 
@@ -103,7 +104,7 @@ export default function HeroSection({
               }}
               transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
             >
-              <Sparkles className="w-6 h-6 md:w-8 md:h-8 text-white" />
+              <GenieMark className="w-6 h-6 md:w-8 md:h-8 text-white" />
             </motion.div>
             <div className="flex-1">
               <p className="text-xs md:text-sm text-white/90 font-bold uppercase tracking-widest mb-1">

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft } from 'lucide-react';
+import { BackIcon } from '@/components/brand/icons';
 import { KitCover } from '@/components/brand/KitCover';
 import ShareButton from '@/components/ShareButton';
 import { Deck } from './Deck';
@@ -49,7 +49,7 @@ export const KitView = ({ kit, user, onChange }: KitViewProps) => {
   return (
     <div>
       <div className="flex items-center justify-between gap-4">
-        <Link href="/tools/study-kit" className="flex h-11 items-center gap-2 font-semibold text-genie hover:text-foreground"><ArrowLeft size={19} aria-hidden /> All kits</Link>
+        <Link href="/tools/study-kit" className="flex h-11 items-center gap-2 font-semibold text-genie hover:text-foreground"><BackIcon size={19} aria-hidden /> All kits</Link>
         <ShareButton
           content={{ type: 'studylist', id: kit.id, title: kit.title, description: 'A study kit made with EdBox', creatorName: user?.user_metadata?.full_name || 'EdBox learner' }}
           userId={user?.id}

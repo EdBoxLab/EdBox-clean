@@ -4,8 +4,8 @@ type JobEvent<T, P> = { type: 'progress'; progress: P } | { type: 'error'; error
 
 const LOST = 'The connection dropped. Try again.';
 
-export const runJob = async <T, P = unknown>(url: string, body: object, onProgress?: (progress: P) => void): Promise<T> => {
-  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+export const runJob = async <T, P = unknown>(url: string, body: object, onProgress?: (progress: P) => void, signal?: AbortSignal): Promise<T> => {
+  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal })
     .catch(() => { throw new Error('You seem to be offline. Try again when you’re back.'); });
   if (response.status === 401) throw new SignedOut();
   if (!response.ok || !response.body) {

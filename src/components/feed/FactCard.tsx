@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import type { FactFeedItem } from '@/types/feed';
 import { CardImage } from './CardImage';
-import { Lightbulb, Sparkles, BookOpen, Share2 } from 'lucide-react';
+import { Lightbulb, BookOpen, Share2 } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { motion } from 'framer-motion';
 
 interface FactCardProps {
@@ -77,7 +78,7 @@ export const FactCard: React.FC<FactCardProps> = ({ item, isActive }) => {
                 className="mt-10 flex items-center gap-4 z-10"
             >
                 <div className="h-px w-8 bg-primary/20" />
-                <Sparkles className="w-4 h-4 text-primary0/40 animate-pulse" />
+                <GenieMark className="w-4 h-4 text-primary0/40 animate-pulse" />
                 <div className="h-px w-8 bg-primary/20" />
             </motion.div>
 

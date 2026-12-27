@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 
 interface TextSelectionTooltipProps {
     onAskGenie: (text: string) => void;
@@ -83,7 +83,7 @@ export function TextSelectionTooltip({ onAskGenie }: TextSelectionTooltipProps) 
                     onMouseDown={handleMouseDown}
                     className="flex items-center gap-2 px-3 py-1.5 bg-primary hover:bg-primary text-white rounded-full text-xs font-bold shadow-lg transition-all hover:scale-105 active:scale-95"
                 >
-                    <Sparkles className="w-3 h-3" />
+                    <GenieMark className="w-3 h-3" />
                     Ask Genie
                 </button>
                 {/* Little triangle arrow at bottom */}

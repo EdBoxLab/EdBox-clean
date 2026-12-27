@@ -204,8 +204,7 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ files: propFiles, activeFileId:
 
     // Set immediate feedback logs
     setLogs([
-      `> Compiling ${activeFile.name}...`,
-      `> Sending to execution environment (${activeFile.language})...`
+      'Genie is working out what this prints'
     ]);
 
     // Trigger AI Execution via Parent

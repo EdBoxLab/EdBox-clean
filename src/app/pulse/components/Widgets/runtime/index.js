@@ -3,13 +3,12 @@ import 'katex/dist/katex.min.css';
 import { transform } from '@babel/standalone';
 import * as React from 'react';
 import { createRoot } from 'react-dom/client';
-import * as Recharts from 'recharts';
-import * as FramerMotion from 'framer-motion';
-import * as Lucide from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import './kit.css';
+import * as Kit from './kit.jsx';
 
 const h = React.createElement;
 const send = (message) => parent.postMessage(message, '*');
@@ -32,11 +31,8 @@ const pick = (library, keep = () => true) => Object.fromEntries(
   Object.entries(library).filter(([name]) => name !== 'default' && !(name in globalThis) && keep(name)));
 
 const scope = {
-  ...pick(Lucide),
-  ...pick(Recharts),
-  ...pick(FramerMotion),
   ...pick(React, (name) => /^[a-z]/.test(name) || name === 'Fragment'),
-  React, Lucide, LucideIcons: Lucide, Recharts, FramerMotion,
+  ...Kit, React,
   ReactMarkdown, remarkGfm, remarkMath, rehypeKatex, Markdown, Latex,
   MarkdownTools: { ReactMarkdown, remarkGfm, remarkMath, rehypeKatex, Markdown, Latex },
 };

@@ -1,84 +1,65 @@
 /** @jest-environment node */
-// Set dummy env vars for Supabase client initialization
-process.env.NEXT_PUBLIC_SUPABASE_URL = 'https://dummy.supabase.co';
-process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'dummy-key';
+import { createFakeDb } from '@/test/fake-db';
 
-import { sessionManager } from '@/lib/services/interactive-course-session-manager';
-import { createSupabaseBrowserClient } from '@/lib/supabase/client';
-import { mock, describe, it, expect, beforeEach } from 'bun:test';
+const mockDb = createFakeDb();
+jest.mock('@/lib/supabase/admin', () => ({ createServerSupabaseClient: () => mockDb.client }));
+jest.mock('@/lib/supabase/client', () => ({ createSupabaseBrowserClient: () => mockDb.client }));
 
-// Mock the Supabase client for Bun
-const mockSupabase: any = {
-  from: () => mockSupabase,
-  select: () => mockSupabase,
-  update: () => mockSupabase,
-  eq: () => mockSupabase,
-  single: async () => ({ data: {}, error: null }),
-  rpc: async () => ({ data: {}, error: null })
-};
+import { InteractiveCourseSessionManager } from '@/lib/services/interactive-course-session-manager';
 
-// Override the private property for testing if needed
-mock.module('@/lib/supabase/client', () => ({
-  createSupabaseBrowserClient: () => mockSupabase
-}));
+const row = (changes: object) => ({
+  id: 's1', user_id: 'u1', course_id: 'c1', is_active: true, current_topic: 'n1', learning_context: { pace: 'slow' }, progress_state: { step: 2 },
+  session_start_time: '2026-01-01T00:00:00Z', last_interaction: '2026-01-01T00:00:00Z', created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', ...changes,
+});
+let sessions: InteractiveCourseSessionManager;
 
-describe('InteractiveCourseSessionManager Persistence', () => {
-  beforeEach(() => {
-    // @ts-ignore - injecting mock directly into singleton for reliability in tests
-    sessionManager.supabase = mockSupabase;
+beforeEach(() => {
+  mockDb.reset({
+    interactive_course_sessions: [row({}), row({ id: 's2', user_id: 'u2' }), row({ id: 's3', course_id: 'c2', is_active: false })],
+    learning_loop_iterations: [],
+    understanding_assessments: [],
+    genie_atomic_nodes: [],
+    genie_knowledge_nodes: [{ id: 'n1', course_id: 'c1', title: 'Cells', order_index: 1 }, { id: 'n2', course_id: 'c1', title: 'Tissues', order_index: 2 }],
+    genie_user_mastery: [{ id: 1, user_id: 'u1', node_id: 'n1', status: 'mastered', mastery_score: 90 }, { id: 2, user_id: 'u2', node_id: 'n2', status: 'mastered', mastery_score: 99 }],
   });
+  sessions = new InteractiveCourseSessionManager(true);
+});
 
-  it('should save progress state and learning context correctly', async () => {
-    const mockSession = {
-      id: 'session-123',
-      userId: 'user-456',
-      courseId: 'course-789',
-      currentTopic: 'React Hooks',
-      learningContext: {
-        currentConcepts: ['useState', 'useEffect'],
-        masteredConcepts: [],
-        strugglingAreas: [],
-        comprehensionLevel: 0.7
-      },
-      progressState: {
-        completedTopics: [],
-        currentTopicProgress: 45,
-        overallCourseProgress: 10,
-        masteredSkills: ['JSX'],
-        strugglingSkills: [],
-        totalTimeSpent: 120,
-        challengesCompleted: 1,
-        assessmentsCompleted: 2
-      },
-      lastInteraction: new Date(),
-      isActive: true
-    };
+it('picks up your own course where you left it', async () => {
+  expect(await sessions.resumeSession('u1', 'c1')).toMatchObject({ id: 's1', userId: 'u1', currentTopic: 'n1', progressState: { step: 2 } });
+  expect(mockDb.tables.interactive_course_sessions[0].last_interaction).not.toBe('2026-01-01T00:00:00Z');
+});
 
-    await sessionManager.persistSession(mockSession as any);
-    // If it doesn't throw, the persistence logic is correctly calling the client
-  });
+it('has nothing to resume once a course has ended', async () => {
+  expect(await sessions.resumeSession('u1', 'c2')).toBeNull();
+});
 
-  it('should resume session with correct mapped data', async () => {
-    const dbSession = {
-      id: 'session-123',
-      user_id: 'user-456',
-      course_id: 'course-789',
-      current_topic: 'React Hooks',
-      learning_context: { comprehensionLevel: 0.8 },
-      progress_state: { overallCourseProgress: 20 },
-      session_start_time: new Date().toISOString(),
-      last_interaction: new Date().toISOString(),
-      is_active: true,
-      created_at: new Date().toISOString(),
-      updated_at: new Date().toISOString()
-    };
+it('does not start a second session for a course you are in', async () => {
+  mockDb.procedures.create_or_resume_session = jest.fn();
+  expect((await sessions.createSession('c1', 'u1')).id).toBe('s1');
+  expect(mockDb.procedures.create_or_resume_session).not.toHaveBeenCalled();
+});
 
-    mockSupabase.single = async () => ({ data: dbSession, error: null });
+it('saves progress so that it survives a reload', async () => {
+  const session = (await sessions.resumeSession('u1', 'c1'))!;
+  await sessions.persistSession({ ...session, currentTopic: 'n2', progressState: { step: 5 } as never });
+  expect(await sessions.resumeSession('u1', 'c1')).toMatchObject({ currentTopic: 'n2', progressState: { step: 5 } });
+  expect(mockDb.tables.interactive_course_sessions[1].current_topic).toBe('n1');
+});
 
-    const session = await sessionManager.resumeSession('user-456', 'course-789');
+it('says so when progress could not be saved', async () => {
+  const session = (await sessions.resumeSession('u1', 'c1'))!;
+  mockDb.fail('update', 'interactive_course_sessions');
+  await expect(sessions.persistSession(session)).rejects.toThrow('Failed to persist session');
+});
 
-    expect(session).toBeDefined();
-    expect(session?.id).toBe('session-123');
-    expect(session?.progressState.overallCourseProgress).toBe(20);
-  });
+it('returns the conversation oldest first', async () => {
+  mockDb.procedures.get_session_conversation = () => ['second', 'first'].map((content, i) => ({ message_id: i, role: 'genie', content, timestamp: '2026-01-01T00:00:00Z' }));
+  expect((await sessions.getSessionHistory('s1')).map(({ content }) => content)).toEqual(['first', 'second']);
+});
+
+it('builds goals from your own mastery, not a classmate’s', async () => {
+  const goals = await sessions.syncGoals('s1', 'c1', 'u1');
+  expect(goals.map(({ text, status }) => [text, status])).toEqual([['Cells', 'mastered'], ['Tissues', 'not_started']]);
+  expect(mockDb.tables.interactive_course_sessions[0].learning_context).toMatchObject({ pace: 'slow', goals });
 });

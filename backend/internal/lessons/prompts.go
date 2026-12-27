@@ -4,6 +4,8 @@ import (
 	_ "embed"
 	"fmt"
 	"strings"
+
+	"edbox/backend/internal/activity"
 )
 
 //go:embed prompts/lesson.txt
@@ -13,7 +15,9 @@ var lessonSystem string
 var askSystem string
 
 //go:embed prompts/play.txt
-var playSystem string
+var playRules string
+
+var playSystem = playRules + "\n" + activity.Guide
 
 type learner struct {
 	subjects    []string

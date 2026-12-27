@@ -1,59 +1,80 @@
 /** @jest-environment node */
-jest.mock('groq-sdk', () => {
-  return jest.fn().mockImplementation(() => ({
-    chat: {
-      completions: {
-        create: jest.fn().mockResolvedValue({ choices: [{ message: { content: '[]' } }] })
-      }
-    }
-  }));
+import { NextRequest } from 'next/server';
+import { createFakeDb } from '@/test/fake-db';
+
+const mockDb = createFakeDb();
+const mockGenerate = jest.fn();
+
+jest.mock('@/lib/supabase/server', () => ({ createSupabaseServerClient: async () => mockDb.client }));
+jest.mock('@/lib/ai-providers', () => ({ generateWithRetry: (...args: unknown[]) => mockGenerate(...args) }));
+
+import { POST } from '../generate/route';
+
+const fact = (title: string) => ({ type: 'fact', topic: 'Space', title, image_keywords: 'space, stars', explanation: 'Because.' });
+const quiz = (changes: object) => ({ type: 'quiz', topic: 'Space', title: 'Quick one', image_keywords: 'moon', question: 'Which is biggest?', options: ['Mars', 'Jupiter'], correctIndex: 1, explanation: 'Jupiter.', ...changes });
+const answer = (items: object[]) => mockGenerate.mockResolvedValue({ success: true, provider: 'test', text: JSON.stringify({ items }) });
+
+const generate = async (body: object = {}) => {
+  const response = await POST(new NextRequest('http://localhost/api', { method: 'POST', body: JSON.stringify(body) }));
+  return { status: response.status, body: await response.json() };
+};
+
+beforeEach(() => {
+  ['log', 'error', 'warn'].forEach((level) => jest.spyOn(console, level as 'log').mockImplementation(() => undefined));
+  mockGenerate.mockReset();
+  mockDb.reset({
+    skill_graphs: [{ id: 1, user_id: 'u1', goal: 'Learn Yoruba' }, { id: 2, user_id: 'u2', goal: 'Secret plan' }],
+    study_kit_content: [{ id: 1, user_id: 'u1', title: 'Photosynthesis', generated_content: {} }],
+    profiles: [{ id: 'u1', interests: ['football'], country: 'Nigeria' }],
+    user_preferences: [],
+    feed_items_history: [],
+  });
+  mockDb.signIn({ id: 'u1' });
 });
 
-// Mock Next.js runtime pieces that expect global Request/Response in Node test env
-jest.mock('next/server', () => ({
-  NextResponse: {
-    json: (body: any, opts?: any) => ({ status: opts?.status || 200, json: async () => body })
-  },
-  NextRequest: class {}
-}));
+afterEach(() => jest.restoreAllMocks());
 
-describe('Feed generate route - shorts inclusion', () => {
-  beforeAll(() => {
-    process.env.NEXT_PUBLIC_GOOGLE_API_KEY = 'test-key';
-    process.env.GROQ_API_KEY_8 = 'test-groq-key';
-  });
+it('does not spend AI on people who are not signed in', async () => {
+  mockDb.signIn(null);
+  answer([fact('Hello')]);
+  expect((await generate()).status).toBe(401);
+  expect(mockGenerate).not.toHaveBeenCalled();
+});
 
-  afterAll(() => {
-    delete process.env.NEXT_PUBLIC_GOOGLE_API_KEY;
-    jest.resetAllMocks();
-  });
+it('is built around the learner, and nobody else', async () => {
+  answer([fact('Hello')]);
+  await generate();
+  const { prompt } = mockGenerate.mock.calls[0][0];
+  ['Learn Yoruba', 'Photosynthesis', 'football', 'Nigeria'].forEach((mine) => expect(prompt).toContain(mine));
+  expect(prompt).not.toContain('Secret plan');
+});
 
-  it('includes video items when YouTube returns shorts', async () => {
-    // Mock fetch for YouTube API
-    global.fetch = jest.fn().mockImplementation((url: string) => {
-      if (url.includes('youtube')) {
-        return Promise.resolve({
-          json: async () => ({
-            items: [
-              { id: { videoId: 'vid123' }, snippet: { title: 'Short 1', description: 'desc', thumbnails: { high: { url: 'thumb1' } } } },
-              { id: { videoId: 'vid456' }, snippet: { title: 'Short 2', description: 'desc2', thumbnails: { high: { url: 'thumb2' } } } }
-            ]
-          })
-        } as any);
-      }
+it('leaves out things they have already seen', async () => {
+  answer([fact('Old news'), fact('Fresh')]);
+  const { body } = await generate({ seenTitles: ['OLD NEWS'] });
+  expect(body.map(({ title }: { title: string }) => title)).toEqual(['Fresh']);
+  expect(mockDb.tables.feed_items_history).toHaveLength(1);
+});
 
-      // default response for other fetches
-      return Promise.resolve({ json: async () => ({}) } as any);
-    });
+it('drops quizzes that have no real answer', async () => {
+  answer([quiz({ title: 'Good' }), quiz({ title: 'Out of range', correctIndex: 4 }), quiz({ title: 'No options', options: [] }), quiz({ title: 'No answer', correctIndex: undefined })]);
+  const { body } = await generate();
+  expect(body.map(({ title }: { title: string }) => title)).toEqual(['Good']);
+  expect(body[0].answer).toBe('Jupiter');
+});
 
-    const { POST } = require('../generate/route');
+it('copes with an answer wrapped in a code fence', async () => {
+  mockGenerate.mockResolvedValue({ success: true, provider: 'test', text: `\`\`\`json\n${JSON.stringify({ items: [fact('Fenced')] })}\n\`\`\`` });
+  expect((await generate()).body[0].title).toBe('Fenced');
+});
 
-    const req = { json: async () => ({ interests: ['JavaScript'], likedTopics: [], excludeTypes: [] }) };
-    const res = await POST(req as any);
-    const body = await res.json();
+it('still shows the feed when history cannot be saved', async () => {
+  answer([fact('Hello')]);
+  mockDb.fail('insert', 'feed_items_history');
+  expect((await generate()).status).toBe(200);
+});
 
-    expect(Array.isArray(body)).toBe(true);
-    const hasVideo = body.some((i: any) => i.type === 'video');
-    expect(hasVideo).toBe(true);
-  });
+it('reports a failure when the AI is down', async () => {
+  mockGenerate.mockRejectedValue(new Error('No keys left'));
+  expect((await generate()).status).toBe(500);
 });

@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Check, X, Info, Sparkles } from 'lucide-react';
+import { Check, X, Info } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 
 interface QuizBubbleProps {
     question: string;
@@ -46,7 +47,7 @@ export default function QuizBubble({
             <div className="p-5 bg-muted border border-border rounded-2xl shadow-xl">
                 <div className="flex items-center gap-2 mb-4">
                     <div className="p-1.5 bg-primary/20 rounded-lg">
-                        <Sparkles className="w-4 h-4 text-primary" />
+                        <GenieMark className="w-4 h-4 text-primary" />
                     </div>
                     <span className="text-xs font-bold text-muted-foreground ">Quick Check</span>
                 </div>

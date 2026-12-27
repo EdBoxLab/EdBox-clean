@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Code, GraduationCap, MessagesSquare, NotebookPen, Pencil, Plus, SquarePen } from 'lucide-react';
+import { BackIcon, ChatsIcon, CodeIcon, CourseIcon, NewIcon, NotesIcon, PencilIcon, PlusIcon } from '@/components/brand/icons';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import { Board } from './components/Board';
 import { Conversation } from './components/Conversation';
@@ -14,9 +14,9 @@ import { WindowType } from './types';
 import { usePulse } from './usePulse';
 
 const TOOLS = [
-  { label: 'Whiteboard', icon: Pencil, type: WindowType.SMART_BOARD },
-  { label: 'Notes', icon: NotebookPen, type: WindowType.NOTE_WRITER },
-  { label: 'Code editor', icon: Code, type: WindowType.CODE_EDITOR },
+  { label: 'Whiteboard', icon: PencilIcon, type: WindowType.SMART_BOARD },
+  { label: 'Notes', icon: NotesIcon, type: WindowType.NOTE_WRITER },
+  { label: 'Code editor', icon: CodeIcon, type: WindowType.CODE_EDITOR },
 ];
 
 const App = () => {
@@ -73,7 +73,7 @@ const App = () => {
     <div className={styles.room}>
       <header className="flex items-center justify-between gap-2 px-[clamp(8px,1.6vw,28px)] py-3">
         <Link href="/dashboard" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
-          <ArrowLeft size={20} aria-hidden /> <span className="max-sm:sr-only">My island</span>
+          <BackIcon size={20} aria-hidden /> <span className="max-sm:sr-only">My island</span>
         </Link>
 
         {hasBoard && (
@@ -88,11 +88,11 @@ const App = () => {
 
         <div className="flex">
           <button onClick={() => setIsBrowsing(true)} aria-label="Earlier chats" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
-            <MessagesSquare size={18} aria-hidden /> <span className="hidden lg:inline">Earlier chats</span>
+            <ChatsIcon size={18} aria-hidden /> <span className="hidden lg:inline">Earlier chats</span>
           </button>
           <DropdownMenu>
             <DropdownMenuTrigger className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white" aria-label="Open a tool">
-              <Plus size={18} aria-hidden /> <span className="hidden lg:inline">Open a tool</span>
+              <PlusIcon size={18} aria-hidden /> <span className="hidden lg:inline">Open a tool</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52 rounded-xl p-1.5">
               {TOOLS.map(({ label, icon: Icon, type }) => (
@@ -101,19 +101,19 @@ const App = () => {
                 </DropdownMenuItem>
               ))}
               <DropdownMenuItem onClick={() => setIsPicking(true)} className="h-10 gap-3 rounded-lg text-[15px]">
-                <GraduationCap size={18} aria-hidden /> My courses
+                <CourseIcon size={18} aria-hidden /> My courses
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
           <button onClick={pulse.startOver} aria-label="Start something new" className="flex h-11 items-center gap-2 rounded-full px-3 font-semibold transition-colors hover:bg-white">
-            <SquarePen size={18} aria-hidden /> <span className="hidden lg:inline">Start something new</span>
+            <NewIcon size={18} aria-hidden /> <span className="hidden lg:inline">Start something new</span>
           </button>
         </div>
       </header>
 
       <main className={`${styles.desk} ${hasBoard ? styles.split : ''} ${view === 'board' ? styles.reading : ''}`}>
         <section aria-label="Chat with Genie" className={styles.talk}>
-          <Conversation messages={pulse.messages} isThinking={pulse.isThinking} live={pulse.live} onAsk={pulse.ask} onToggleLive={pulse.toggleLive} />
+          <Conversation messages={pulse.messages} isThinking={pulse.isThinking} isDrawing={pulse.isDrawing} live={pulse.live} onAsk={pulse.ask} onToggleLive={pulse.toggleLive} />
         </section>
         {hasBoard && (
           <Board

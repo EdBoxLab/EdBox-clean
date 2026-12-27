@@ -66,7 +66,7 @@ export class SkillConfigurationManager {
     const warnings: string[] = [];
 
     // Validate mastery threshold values
-    if (config.masteryThreshold.minSuccessRate < 0 || config.masteryThreshold.minSuccessRate > 1) {
+    if (!(config.masteryThreshold.minSuccessRate >= 0 && config.masteryThreshold.minSuccessRate <= 1)) {
       errors.push('Minimum success rate must be between 0 and 1');
     }
 

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { AlertCircle, Loader2 } from 'lucide-react';
+import { Genie } from '@/components/brand/Genie';
 import { interactionTracker } from '../../services/interaction-tracker';
 import { WIDGET_DOCUMENT, loadWidgetRuntime, type WidgetMessage } from './widget-sandbox';
 
@@ -7,9 +7,10 @@ interface DynamicWidgetProps {
   code: string;
   data?: Record<string, unknown>;
   onUpdate?: (newData: Record<string, unknown>) => void;
+  onFix?: (error: string) => void;
 }
 
-export const DynamicWidget: React.FC<DynamicWidgetProps> = ({ code, data, onUpdate }) => {
+export const DynamicWidget: React.FC<DynamicWidgetProps> = ({ code, data, onUpdate, onFix }) => {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const onUpdateRef = useRef(onUpdate);
   const [isReady, setIsReady] = useState(false);
@@ -37,6 +38,7 @@ export const DynamicWidget: React.FC<DynamicWidgetProps> = ({ code, data, onUpda
         setError(null);
         break;
       case 'error':
+        console.error('Activity failed:', event.data.message);
         setError(String(event.data.message));
         break;
       case 'update': {
@@ -67,7 +69,7 @@ export const DynamicWidget: React.FC<DynamicWidgetProps> = ({ code, data, onUpda
   }, [isReady, code, data]);
 
   return (
-    <div className="relative h-full w-full overflow-hidden bg-card">
+    <div className="relative h-full w-full overflow-hidden bg-white">
       <iframe
         ref={frameRef}
         title="Interactive widget"
@@ -77,18 +79,14 @@ export const DynamicWidget: React.FC<DynamicWidgetProps> = ({ code, data, onUpda
         className="h-full w-full border-0"
       />
       {!isRendered && !error && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-card text-muted-foreground">
-          <Loader2 size={32} className="animate-spin" />
-          <span className="text-[15px]">Building your widget...</span>
-        </div>
+        <div role="status" className="absolute inset-0 grid place-items-center bg-white"><Genie className="h-20 w-20" isThinking /></div>
       )}
       {error && (
-        <div className="absolute inset-0 overflow-auto bg-card p-6 text-[15px]">
-          <div className="mb-3 flex items-center gap-2 text-destructive">
-            <AlertCircle size={18} />
-            <span className="font-semibold">This activity didn&apos;t load</span>
+        <div role="alert" className="absolute inset-0 grid place-items-center bg-white p-6 text-center">
+          <div>
+            <p className="text-lg font-semibold">This one didn’t come out right.</p>
+            {onFix && <button onClick={() => onFix(error)} className="btn btn-fill mt-4">Have another go</button>}
           </div>
-          <p className="whitespace-pre-wrap rounded-lg bg-muted p-4 font-mono text-sm">{error}</p>
         </div>
       )}
     </div>

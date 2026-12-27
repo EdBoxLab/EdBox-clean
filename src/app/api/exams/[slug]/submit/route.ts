@@ -4,6 +4,11 @@ import { createServerSupabaseClient } from '@/lib/supabase/admin';
 import { getExamRuntimeBySlug, scoreExamResponses } from '@/lib/exams/engine';
 import { applySm2 } from '@/lib/exams/sm2';
 
+const readDate = (value: unknown, fallback: Date) => {
+  const date = new Date(typeof value === 'string' || typeof value === 'number' ? value : NaN);
+  return Number.isNaN(date.getTime()) ? fallback : date;
+};
+
 export async function POST(request: NextRequest, context: { params: Promise<{ slug: string }> }) {
   try {
     const { slug } = await context.params;
@@ -17,8 +22,8 @@ export async function POST(request: NextRequest, context: { params: Promise<{ sl
     const body = await request.json();
     const responses = body.responses ?? {};
     const domainSlug = String(body.domainSlug ?? '').trim();
-    const startedAt = body.startedAt ? new Date(body.startedAt) : new Date();
-    const submittedAt = body.submittedAt ? new Date(body.submittedAt) : new Date();
+    const submittedAt = readDate(body.submittedAt, new Date());
+    const startedAt = readDate(body.startedAt, submittedAt);
     const durationSeconds = Math.max(0, Math.round((submittedAt.getTime() - startedAt.getTime()) / 1000));
 
     const runtime = await getExamRuntimeBySlug(slug);

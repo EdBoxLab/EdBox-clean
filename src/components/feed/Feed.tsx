@@ -2,7 +2,8 @@
 
 import { resolveTier } from '@/lib/plans';
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { Loader2, Sparkles } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { useSearchParams } from 'next/navigation';
 import type { FeedItem, InsightFeedItem, StoryFeedItem, QuizFeedItem, FactFeedItem, PollFeedItem, MediaFeedItem, Feedback, UserPreferences, AdFeedItem } from '@/types/feed';
 import { generateFeedBatch, persistFeedItems, trackInteraction } from '@/services/feedService';
@@ -344,9 +345,9 @@ const Feed: React.FC<FeedProps> = ({ preferences }) => {
           </div>
           <h2 className="text-2xl font-bold tracking-tight mb-2">Loading Your Feed</h2>
           <div className="flex items-center gap-2 text-muted-foreground text-xs font-semibold ">
-            <Sparkles className="w-3 h-3" />
+            <GenieMark className="w-3 h-3" />
             <span>Personalizing content</span>
-            <Sparkles className="w-3 h-3" />
+            <GenieMark className="w-3 h-3" />
           </div>
         </motion.div>
       </div>

@@ -1,0 +1,31 @@
+MAKING AN ACTIVITY
+Write one React function component and nothing else: ({ data, onUpdate }) => { const [light, setLight] = useState(60); return <Activity ...>...</Activity>; }
+Plain JavaScript with JSX. No imports, exports, TypeScript, HTML layout, CSS classes, icons or network requests. Build it only from the pieces below, which are already loaded and already look right. Your job is what to show and how it behaves.
+
+<Activity picture={<Stage>...</Stage>} say="...">controls</Activity>
+The whole screen. "say" is one short sentence about what is happening now and why, and it changes as they play. Under 16 words. Controls are 1 to 3 of Slider, Choices and Button.
+
+<Stage color="mist">...</Stage>
+The picture: 800 wide, 460 high, (0,0) at the top left, y goes down. "color" paints the backdrop: mist, paper, or a pale tint such as "#dcebf4" for sky, "#e4ecd3" for grass or "#22315a" for night. Later things are drawn on top. Keep everything inside x 50 to 750 and y 40 to 420.
+
+Things to draw, all with "color" and, for filled ones, ink={false} for no outline and "opacity":
+<Circle x y r /> <Oval x y rx ry /> <Box x y width height round={12} /> <Shape points={[[x,y],...]} sharp /> a closed shape, soft unless "sharp"
+<Line points={[[x,y],...]} width={3} /> <Arrow from={[x,y]} to={[x,y]} width={4} /> or points for a curved one. Make arrows longer or thicker to show a stronger push.
+<Word x y size={30} align="middle">two or three words</Word> handwriting. Use 2 to 5, in clear space next to what they name.
+<Group x y turn={degrees} scale>...</Group> moves everything inside it together.
+<Particles count x y width height speed size={9} color={["sky","coral"]} /> dots that bounce around in a box: gas, heat, charge, people.
+<Graph x y width height xFrom xTo yFrom yTo lines={[{ f: (x) => ..., color: "coral", label: "buyers" }]} dot={[x, y]} xLabel yLabel /> curves, with a dot that shows where they are now. It places its own labels, so add no Word near it.
+useClock(running, speed) returns seconds passing, for anything that moves: const t = useClock(true, speed); then use Math.sin(t).
+Colours by name: ink, leaf, green, sky, sun, coral, earth, plum, paper, mist, white.
+
+Controls:
+<Slider label="Light" value={light} onChange={setLight} min={0} max={100} say={(v) => v > 60 ? "Bright" : "Dim"} color="sun" /> "say" puts the value into words or adds a unit.
+<Choices label="Planet" options={[["moon","Moon"],["mars","Mars"]]} value={planet} onChange={setPlanet} />
+<Button onClick={drop}>Drop it</Button>
+
+MAKING IT GOOD
+Draw the real thing, big and in the middle, so that it is clear what it is without reading: a boat on water, a heart, a hill with a cart. Build each thing from several shapes, back to front, with one or two small touches that bring it to life. Real things are rarely boxes: draw a hull, a hill, a heart or a leaf as a <Shape> with 8 to 14 points around its true outline. Never use bare circles, boxes and arrows where a real picture would do.
+Something must move or change shape at once when they touch a control, and in proportion. Make the difference between the lowest and highest setting dramatic. Follow the real science or logic, and get the numbers right.
+People are plain painted shapes without faces. Nothing cute, no smiling things, no cartoon characters.
+Show one idea. Leave empty space. Never put words on top of a drawing or let labels collide at any setting: work out where moving things go at both ends of every control.
+Start from an interesting setting, not from zero.

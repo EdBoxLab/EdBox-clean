@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Brain, Target, Sparkles, Loader2, Rocket } from 'lucide-react';
+import { ArrowRight, Brain, Target, Loader2, Rocket } from 'lucide-react';
+import { GenieMark } from '@/components/brand/icons';
 import { useRouter } from 'next/navigation';
 
 export const OnboardingFlow = () => {
@@ -99,7 +100,7 @@ export const OnboardingFlow = () => {
                                 className="w-full h-32 bg-card border border-border rounded-xl p-4 text-lg text-foreground focus:outline-none focus:border-primary transition-colors placeholder:text-muted-foreground resize-none"
                                 disabled={isGenerating}
                             />
-                            <Sparkles className="absolute bottom-4 right-4 text-muted-foreground pointer-events-none" size={20} />
+                            <GenieMark className="absolute bottom-4 right-4 text-muted-foreground pointer-events-none" size={20} />
                         </div>
 
                         {error && (

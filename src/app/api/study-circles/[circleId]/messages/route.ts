@@ -142,7 +142,9 @@ export async function POST(
 
     if (!memberCheck) return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
 
-    const { content, username, shared_content, shared_content_ids, mentions } = await request.json();
+    const { data: profile } = await supabaseAdmin.from('profiles').select('full_name').eq('id', user.id).maybeSingle();
+    const username = profile?.full_name || user.user_metadata?.full_name || 'Anonymous';
+    const { content, shared_content, shared_content_ids, mentions } = await request.json();
 
     // 2. Insert the message
     const messageData: any = {
@@ -177,7 +179,7 @@ export async function POST(
         if (totalMessages && totalMessages % 5 === 0) {
           // Get circle name
           const { data: circle } = await supabaseAdmin
-            .from('circles')
+            .from('study_circles')
             .select('name')
             .eq('id', numericCircleId)
             .single();
@@ -241,18 +243,20 @@ export async function DELETE(
     }
 
     // Delete the message (only if it belongs to the user)
-    const { error: deleteError, count } = await supabaseAdmin
+    const { data: deleted, error: deleteError } = await supabaseAdmin
       .from('messages')
       .delete()
       .eq('id', messageId)
       .eq('user_id', user.id)
-      .eq('circle_id', numericCircleId);
+      .eq('circle_id', numericCircleId)
+      .select('id');
 
     if (deleteError) {
       console.error('Delete message error:', deleteError);
       throw deleteError;
     }
 
+    if (!deleted?.length) return NextResponse.json({ error: 'Message not found' }, { status: 404 });
     return NextResponse.json({ success: true, message: 'Message deleted' }, { status: 200 });
   } catch (error) {
     console.error('Delete message error:', error);

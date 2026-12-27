@@ -16,8 +16,8 @@ You need:
 Then:
 
 ```
-git clone -b rebuild-frontend-and-security https://github.com/EdBoxLab/EdBox-clean.git
-cd EdBox-clean
+git clone https://github.com/EdBoxLab/EdBox-clean.git edbox
+cd edbox
 npm install
 npm run local
 ```

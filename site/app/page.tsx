@@ -2,7 +2,7 @@ import { Story } from '@/app/(landing)/Story';
 import { Logo } from '@/components/brand/Logo';
 import { Commands } from './Commands';
 
-const SOURCE = 'https://github.com/EdBoxLab/EdBox-clean/tree/rebuild-frontend-and-security';
+const SOURCE = 'https://github.com/EdBoxLab/EdBox-clean';
 const NEEDS = [
   ['Node.js', 'https://nodejs.org'],
   ['Go', 'https://go.dev/dl'],

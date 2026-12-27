@@ -1,3 +1,5 @@
 {
-  "outputDirectory": ".next"
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": ".next",
+  "git": { "deploymentEnabled": false }
 }

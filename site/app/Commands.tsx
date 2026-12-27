@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 const COMMANDS = [
-  'git clone -b rebuild-frontend-and-security https://github.com/EdBoxLab/EdBox-clean.git edbox',
+  'git clone https://github.com/EdBoxLab/EdBox-clean.git edbox',
   'cd edbox',
   'npm install',
   'npm run local',

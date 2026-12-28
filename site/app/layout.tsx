@@ -8,7 +8,7 @@ const hedvig = localFont({ src: '../../src/fonts/hedvig.woff2', variable: '--fon
 const pen = localFont({ src: '../../src/fonts/pen.woff2', variable: '--font-pen', preload: false });
 
 const title = 'EdBox: what do you want to understand?';
-const description = 'Ask anything and Genie draws you something to play with until it makes sense. Free, open source, and run with your own Claude.';
+const description = 'Ask anything and Genie draws you something to play with until it makes sense. Free, open source, and powered by the Claude or ChatGPT plan you already have.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://edbox.rimbra.live'),

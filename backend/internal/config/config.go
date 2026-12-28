@@ -1,6 +1,7 @@
 package config
 
 import (
+	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -20,6 +21,7 @@ type Config struct {
 	RedisURL     string
 	RedisToken   string
 	LocalAI      bool
+	LocalCommand []string
 	LocalAIModel string
 }
 
@@ -36,11 +38,16 @@ func Load() (Config, error) {
 		GroqKeys:     numbered("GROQ_API_KEY", 38),
 		RedisURL:     strings.TrimRight(os.Getenv("UPSTASH_REDIS_REST_URL"), "/"),
 		RedisToken:   os.Getenv("UPSTASH_REDIS_REST_TOKEN"),
-		LocalAI:      os.Getenv("LOCAL_AI") == "claude" && os.Getenv("APP_ENV") == "development",
+		LocalAI:      os.Getenv("LOCAL_AI") != "" && os.Getenv("APP_ENV") == "development",
 		LocalAIModel: either(os.Getenv("LOCAL_AI_MODEL"), "sonnet"),
 	}
 	if c.LocalAI {
 		c.Addr = "127.0.0.1" + c.Addr
+	}
+	if c.LocalAI && os.Getenv("LOCAL_AI") == "command" {
+		if err := json.Unmarshal([]byte(os.Getenv("LOCAL_AI_COMMAND")), &c.LocalCommand); err != nil || len(c.LocalCommand) == 0 {
+			return c, errors.New("LOCAL_AI_COMMAND must be a JSON list, such as [\"codex\",\"exec\",\"-\"]")
+		}
 	}
 	if c.SupabaseURL == "" || c.AnonKey == "" || c.ServiceKey == "" {
 		return c, errors.New("set NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY")

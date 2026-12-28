@@ -29,6 +29,10 @@ const toBlock = ({ mimeType, data }: LocalAttachment) => ({
   source: { type: 'base64', media_type: mimeType, data },
 });
 
+const unfence = (text: string) => text.trim().replace(/^```\w*\n([\s\S]*?)\n```$/, '$1');
+
+const quote = (part: string) => /^[\w.,:/\\=@-]+$/.test(part) ? part : `"${part.replaceAll('"', '\\"')}"`;
+
 const canAttach = ({ mimeType }: LocalAttachment) =>
   mimeType === 'application/pdf' || /^image\/(png|jpeg|gif|webp)$/.test(mimeType);
 
@@ -91,16 +95,61 @@ async function* runClaude({ prompt, systemPrompt, schema, attachments = [] }: Lo
   }
 }
 
+async function* runCommand({ prompt, systemPrompt, schema, attachments = [] }: LocalOptions): AsyncGenerator<LocalEvent> {
+  if (process.env.NODE_ENV !== 'development') throw new Error('Local AI only runs in development');
+
+  const [program, ...args]: string[] = JSON.parse(process.env.LOCAL_AI_COMMAND ?? '[]');
+  const workspace = await mkdtemp(path.join(os.tmpdir(), 'edbox-ai-'));
+  const files = attachments.filter(canAttach).map(({ mimeType, data }, index) => ({ name: `file-${index + 1}.${mimeType.split('/')[1]}`, data }));
+  await Promise.all(files.map(({ name, data }) => writeFile(path.join(workspace, name), Buffer.from(data, 'base64'))));
+
+  const instructions = [
+    'Follow these instructions and print only the answer itself. Don’t use tools, except to look at files named below.',
+    systemPrompt || 'You are a helpful tutor.',
+    schema && 'Return only valid JSON with no markdown fences or commentary.',
+    isObjectSchema(schema) && `Match this JSON schema:\n${JSON.stringify(schema)}`,
+    ...files.map(({ name }) => `Look at the file ${name} in the current folder.`),
+  ].filter(Boolean).join('\n\n');
+
+  const child = process.platform === 'win32'
+    ? spawn([program, ...args].map(quote).join(' '), { cwd: workspace, windowsHide: true, shell: true })
+    : spawn(program, args, { cwd: workspace });
+  const timer = setTimeout(() => child.kill(), TIMEOUT_MS);
+  const closed = new Promise<number | null>((resolve) => child.once('close', resolve));
+  let failure = '';
+  child.once('error', (error) => { failure = error.message; });
+  child.stderr.on('data', (chunk) => { failure += chunk; });
+  child.stdin.on('error', () => undefined);
+
+  try {
+    child.stdin.end(`${instructions}\n\n---\n\n${prompt}`);
+    let answer = '';
+    for await (const chunk of child.stdout.setEncoding('utf8')) {
+      answer += chunk;
+      yield { text: chunk };
+    }
+    if (await closed !== 0 || !answer.trim()) throw new Error(`${program} failed: ${failure.trim() || 'no answer'}`);
+    yield { result: schema ? unfence(answer) : answer.trim() };
+  } finally {
+    clearTimeout(timer);
+    child.kill();
+    await closed;
+    await rm(workspace, { recursive: true, force: true }).catch(() => undefined);
+  }
+}
+
+const runLocal = (options: LocalOptions) => process.env.LOCAL_AI === 'command' ? runCommand(options) : runClaude(options);
+
 export const generateLocal = (options: LocalOptions) => queue(async () => {
   let text = '';
-  for await (const event of runClaude(options)) {
+  for await (const event of runLocal(options)) {
     if ('result' in event) text = event.result;
   }
   return text;
 });
 
 export async function* streamLocal(options: LocalOptions): AsyncGenerator<string> {
-  for await (const event of runClaude(options)) {
+  for await (const event of runLocal(options)) {
     if ('text' in event) yield event.text;
   }
 }

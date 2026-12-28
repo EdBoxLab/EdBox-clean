@@ -4,7 +4,6 @@ export interface PlanFeatures {
   genie_messages_per_day: number | 'unlimited';
   ads_in_feed: boolean;
   unlimited_notes: boolean;
-  circles_per_month: number | 'unlimited';
   advanced_notes_details: boolean;
 }
 
@@ -13,14 +12,12 @@ export const PLANS: Record<SubscriptionTier, PlanFeatures> = {
     genie_messages_per_day: 50,
     ads_in_feed: true,
     unlimited_notes: true,
-    circles_per_month: 10,
     advanced_notes_details: false,
   },
   premium: {
     genie_messages_per_day: 'unlimited',
     ads_in_feed: false,
     unlimited_notes: true,
-    circles_per_month: 'unlimited',
     advanced_notes_details: true,
   },
 };

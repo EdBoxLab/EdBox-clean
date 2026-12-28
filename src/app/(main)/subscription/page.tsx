@@ -36,12 +36,6 @@ export default async function SubscriptionPage() {
             value: plan.genie_messages_per_day === 'unlimited' ? 'Unlimited' : plan.genie_messages_per_day
         },
         {
-            name: 'Study Circles',
-            description: 'Collaborate with peers',
-            included: true,
-            value: plan.circles_per_month === 'unlimited' ? 'Unlimited' : plan.circles_per_month
-        },
-        {
             name: 'Ad-free Experience',
             description: 'No advertisements in your feed',
             included: !plan.ads_in_feed,

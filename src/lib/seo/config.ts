@@ -54,7 +54,6 @@ export const seoConfig = {
     'AI-powered personalized learning paths',
     'Genie explains ideas with activities you can play with',
     'Real-time AI tutoring and assistance',
-    'Collaborative study circles',
     'Gamified learning with XP and achievements',
     'Multi-subject engines: Math, Science, Coding, Languages, Finance, Arts',
     'Offline-capable PWA',

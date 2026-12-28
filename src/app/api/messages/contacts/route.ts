@@ -63,25 +63,6 @@ export async function GET(request: NextRequest) {
       }
     });
 
-    // Also get contacts from study circle members
-    const { data: circleMembers } = await supabase
-      .from('circle_members')
-      .select(`
-        user_id,
-        profiles(id, full_name, avatar_url)
-      `)
-      .neq('user_id', user.id);
-
-    circleMembers?.forEach((member: any) => {
-      if (!contactsMap.has(member.user_id) && member.profiles) {
-        contactsMap.set(member.user_id, {
-          id: member.user_id,
-          name: member.profiles.full_name || 'Unknown User',
-          avatar: member.profiles.avatar_url
-        });
-      }
-    });
-
     const contacts = Array.from(contactsMap.values());
 
     return NextResponse.json({ 

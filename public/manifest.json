@@ -18,20 +18,6 @@
   "categories": ["education", "productivity"],
   "shortcuts": [
     {
-      "name": "Create Course",
-      "short_name": "New Course",
-      "description": "Generate AI course instantly",
-      "url": "/creator",
-      "icons": [{ "src": "/icon-512.png", "sizes": "96x96", "type": "image/png" }]
-    },
-    {
-      "name": "Study Circles",
-      "short_name": "Circles",
-      "description": "Join study circles",
-      "url": "/socials/study-circles",
-      "icons": [{ "src": "/icon-512.png", "sizes": "96x96", "type": "image/png" }]
-    },
-    {
       "name": "Genie",
       "short_name": "Genie",
       "description": "Ask about anything",

@@ -11,6 +11,7 @@
     "type-check": "tsc --noEmit",
     "test": "jest",
     "vercel-build": "node scripts/build-widget-runtime.mjs && next build --webpack",
+    "setup": "node scripts/setup.mjs",
     "local": "node scripts/local.mjs",
     "build:widgets": "node scripts/build-widget-runtime.mjs",
     "studio": "node studio/server.mjs",

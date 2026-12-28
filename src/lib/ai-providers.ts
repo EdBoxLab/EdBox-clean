@@ -13,7 +13,7 @@ declare const process: { env: Record<string, string | undefined> };
 
 import { VoyageAIClient } from 'voyageai';
 
-export const isLocalAI = () => process.env.NODE_ENV === 'development' && process.env.LOCAL_AI === 'claude';
+export const isLocalAI = () => process.env.NODE_ENV === 'development' && !!process.env.LOCAL_AI;
 
 // ============= KEY HELPERS =============
 

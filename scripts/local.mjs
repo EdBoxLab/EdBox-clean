@@ -9,6 +9,7 @@ import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
 import { uuid_ossp } from '@electric-sql/pglite/contrib/uuid_ossp';
 import { vector } from '@electric-sql/pglite-pgvector';
 import { PGLiteSocketServer } from '@electric-sql/pglite-socket';
+import { readChoice, toEnv } from './ai.mjs';
 
 const HOST = '127.0.0.1';
 const PORTS = { app: 3000, api: 54321, rest: 54330, db: 54329, backend: 8787 };
@@ -330,6 +331,7 @@ const main = async () => {
     if (!await isPortFree(port)) throw new Error(`Port ${port} is busy. Close whatever is using it and try again.`);
   }
 
+  const ai = readChoice();
   fs.mkdirSync(HOME, { recursive: true });
   const secret = readSecret();
   const tokens = createTokens(secret);
@@ -348,7 +350,7 @@ const main = async () => {
   });
 
   const env = {
-    LOCAL_AI: 'claude',
+    ...toEnv(ai),
     NEXT_PUBLIC_APP_URL: `http://localhost:${PORTS.app}`,
     NEXT_PUBLIC_SUPABASE_URL: `http://${HOST}:${PORTS.api}`,
     NEXT_PUBLIC_SUPABASE_ANON_KEY: anonKey,
@@ -357,7 +359,7 @@ const main = async () => {
   await startBackend(env);
 
   execFileSync(process.execPath, ['scripts/build-widget-runtime.mjs'], { stdio: 'inherit' });
-  console.log(`\n  EdBox: http://localhost:${PORTS.app}\n  Login: ${DEV_USER.email} / ${DEV_USER.password}\n  AI:    your Claude Code login\n`);
+  console.log(`\n  EdBox: http://localhost:${PORTS.app}\n  Login: ${DEV_USER.email} / ${DEV_USER.password}\n  AI:    ${ai.name}, on your own login\n`);
 
   const app = spawn(process.execPath, ['node_modules/next/dist/bin/next', 'dev', '--turbo', '-H', 'localhost', '-p', String(PORTS.app)], {
     stdio: 'inherit',

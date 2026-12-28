@@ -23,6 +23,8 @@ type Allowance struct {
 
 var GenieMessage = Allowance{"genie_message", 50, "Genie messages today"}
 
+var Unlimited bool
+
 type Route func(w http.ResponseWriter, r *http.Request, user supabase.User) error
 
 func SignedIn(db *supabase.Client, next Route) http.Handler {
@@ -71,7 +73,7 @@ func IsPremium(ctx context.Context, db *supabase.Client, user supabase.User) boo
 }
 
 func Spend(ctx context.Context, db *supabase.Client, user supabase.User, allowance Allowance) error {
-	if IsPremium(ctx, db, user) {
+	if Unlimited || IsPremium(ctx, db, user) {
 		return nil
 	}
 	var allowed bool

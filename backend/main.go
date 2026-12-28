@@ -10,6 +10,7 @@ import (
 	"syscall"
 	"time"
 
+	"edbox/backend/internal/account"
 	"edbox/backend/internal/ai"
 	"edbox/backend/internal/chats"
 	"edbox/backend/internal/config"
@@ -37,8 +38,12 @@ func run() error {
 		return err
 	}
 	var writer ai.Writer = ai.NewRemote(settings.GeminiKeys, settings.GeminiModel, settings.GeminiFast, settings.GroqKeys)
+	account.Unlimited = settings.LocalAI
 	if settings.LocalAI {
 		writer = ai.NewClaude(settings.LocalAIModel)
+	}
+	if len(settings.LocalCommand) > 0 {
+		writer = ai.NewCommand(settings.LocalCommand)
 	}
 	if settings.RedisURL == "" {
 		slog.Warn("no Redis set, so rate limiting is off")

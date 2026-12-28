@@ -26,7 +26,6 @@ import { motion, AnimatePresence } from 'framer-motion';
     messagesLast7Days: number;
     averageMessagesPerDay: number;
     mostActiveDay: string;
-    totalCircles: number;
   }
 
   interface UserPreference {
@@ -266,7 +265,7 @@ import { motion, AnimatePresence } from 'framer-motion';
         // Get total messages for user
         const { data: allMessages, error: msgError } = await supabase
           .from('messages')
-          .select('id, created_at, circle_id')
+          .select('id, created_at')
           .eq('user_id', userId);
 
         if (msgError) throw msgError;
@@ -279,9 +278,6 @@ import { motion, AnimatePresence } from 'framer-motion';
         ).length || 0;
 
         const averageMessagesPerDay = allMessages?.length ? allMessages.length / 30 : 0;
-
-        // Unique circles
-        const uniqueCircles = new Set(allMessages?.map(m => m.circle_id).filter(Boolean));
 
         // Most active day
         const dayCount: Record<string, number> = {};
@@ -298,7 +294,6 @@ import { motion, AnimatePresence } from 'framer-motion';
           messagesLast7Days,
           averageMessagesPerDay,
           mostActiveDay,
-          totalCircles: uniqueCircles.size,
         });
       } catch (error) {
         console.error('Error fetching chat analytics:', error);
@@ -842,19 +837,6 @@ import { motion, AnimatePresence } from 'framer-motion';
                       <MessageSquare className="w-8 h-8 text-primary0 mb-2 group-hover:scale-110 transition-transform" />
                       <CardTitle className="text-3xl font-bold">{chatAnalytics?.totalMessages || 0}</CardTitle>
                       <CardDescription className="font-medium">Total Messages Sent</CardDescription>
-                    </CardHeader>
-                  </Card>
-                </motion.div>
-
-                <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-                  <Card className="border-2 hover:border-primary/30 transition-all group overflow-hidden relative">
-                    <div className="absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity">
-                      <Target className="w-24 h-24" />
-                    </div>
-                    <CardHeader>
-                      <Target className="w-8 h-8 text-green-7000 mb-2 group-hover:scale-110 transition-transform" />
-                      <CardTitle className="text-3xl font-bold">{chatAnalytics?.totalCircles || 0}</CardTitle>
-                      <CardDescription className="font-medium">Study Circles Joined</CardDescription>
                     </CardHeader>
                   </Card>
                 </motion.div>

@@ -1,5 +1,8 @@
+## Setting EdBox up
+Asked to set up, run or power EdBox? Follow "For the agent" in `README.md`. You become the AI. Never ask for API keys.
+
 ## Project Summary
-EdBox is a comprehensive educational platform designed to empower learners with AI-driven tools. Genie, the AI teacher, is the core. There is no course generation and there are no study kits. Around Genie sit drawn lessons, notes, exams and study circles.
+EdBox is a comprehensive educational platform designed to empower learners with AI-driven tools. Genie, the AI teacher, is the core. Around Genie sit drawn lessons, notes and exams. Course generation, study kits and study circles were removed on purpose: don't bring them back.
 
 ## Tech Stack
 - **Frontend**: Next.js 16 (App Router)

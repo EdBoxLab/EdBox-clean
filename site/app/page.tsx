@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Story } from '@/app/(landing)/Story';
 import { Logo } from '@/components/brand/Logo';
 import { Prompt } from './Prompt';
@@ -15,6 +16,7 @@ export default function SitePage() {
       <header className="fixed inset-x-0 top-0 z-20 flex items-center justify-between px-[clamp(20px,5vw,96px)] py-4 sm:py-6">
         <Logo />
         <nav className="flex items-center gap-2 font-medium sm:gap-5">
+          <Link href="/learn" className="flex h-11 items-center px-2">Try Genie</Link>
           <a href={SOURCE} className="flex h-11 items-center px-2">GitHub</a>
           <a href="#run" className="btn btn-fill min-h-11 px-4 py-2 max-[430px]:hidden">Get EdBox</a>
         </nav>

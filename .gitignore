@@ -304,3 +304,6 @@ public/widget-runtime.*
 /site/out
 /site/public
 /site/next-env.d.ts
+
+# Python cache from the Blender scripts
+__pycache__/

@@ -1,5 +1,6 @@
 'use client';
 
+import type { ComponentType } from 'react';
 import dynamic from 'next/dynamic';
 import { CloseIcon } from '@/components/brand/icons';
 import { type PulseWindow, WindowType } from '../types';
@@ -15,6 +16,7 @@ const NoteWriter = dynamic(() => import('./Widgets/NoteWriter'), { loading: Load
 interface BoardProps {
   boards: PulseWindow[];
   activeId: string | null;
+  scenes?: Record<string, ComponentType>;
   onSelect: (id: string) => void;
   onClose: (id: string) => void;
   onUpdate: (id: string, data: Record<string, any>) => void;
@@ -22,14 +24,17 @@ interface BoardProps {
   onAsk: (text: string, visibleText?: string) => void;
 }
 
-type ContentProps = Pick<BoardProps, 'onUpdate' | 'onRunCode' | 'onAsk'> & { board: PulseWindow };
+type ContentProps = Pick<BoardProps, 'scenes' | 'onUpdate' | 'onRunCode' | 'onAsk'> & { board: PulseWindow };
 
 const toFiles = ({ files, code, language = 'javascript' }: NonNullable<PulseWindow['data']>) =>
   files ?? (code ? [{ id: 'main', name: language === 'python' ? 'main.py' : 'script.js', language, content: code }] : undefined);
 
-const Content = ({ board, onUpdate, onRunCode, onAsk }: ContentProps) => {
+const Content = ({ board, scenes, onUpdate, onRunCode, onAsk }: ContentProps) => {
   const data = board.data ?? {};
+  const Scene = scenes?.[data.scene];
   const update = (changes: Record<string, any>) => onUpdate(board.id, changes);
+
+  if (Scene) return <Scene />;
 
   switch (board.type) {
     case WindowType.BLACKBOARD:

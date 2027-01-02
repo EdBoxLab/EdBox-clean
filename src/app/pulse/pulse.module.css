@@ -24,7 +24,7 @@
   .hello h1 { font-size: clamp(2.2rem, min(10.4vw, 6.6vh), 5rem); }
 }
 @media (max-width: 767px) {
-  .desk.split { grid-template-columns: minmax(0, 1fr); }
+  .desk.split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
   .desk.split.reading .talk, .desk.split:not(.reading) .stack { display: none; }
   .tabs { padding: 0 14px; }
 }
